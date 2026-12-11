@@ -122,7 +122,7 @@ export const services: Dict['services'] = {
     highlights: [
       { title: 'After OEM warranty', text: 'Keep equipment in service when the original maker’s cover has ended.' },
       { title: 'Onsite replacement', text: 'An engineer brings the part and replaces it at your site.' },
-      { title: 'Hong Kong warehouse', text: 'Local stock for the platforms under contract. Address: [HK WAREHOUSE ADDRESS].' },
+      { title: 'Hong Kong warehouse', text: 'Local stock for the platforms under contract.' },
       { title: 'Drive retention', text: 'Failed hard drives can stay on your premises.' },
     ],
     sections: [
@@ -130,7 +130,7 @@ export const services: Dict['services'] = {
         heading: 'What the contract covers',
         paragraphs: [
           'Server maintenance, network maintenance for routers and switches, and storage platforms from the brands on this site can sit on one agreement. The point of third party maintenance in Hong Kong is a local engineer and a local part, not a ticket that waits on an overseas depot.',
-          'Failed hard-drive retention is available so a failed disk does not leave your building. Engagements can be backed by commercial insurance. Insurer, limits and exclusions are [INSURANCE DETAILS – pending] and are confirmed in the agreement, not on this page.',
+          'Failed hard-drive retention is available so a failed disk does not leave your building. ONE LINK will take out appropriate commercial insurance for its maintenance services.',
         ],
       },
       {

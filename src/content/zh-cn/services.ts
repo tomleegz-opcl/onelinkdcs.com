@@ -121,7 +121,7 @@ export const services: Dict['services'] = {
     highlights: [
       { title: '原厂保养期之后', text: '原厂服务结束后，设备仍可继续运行。' },
       { title: '现场换件', text: '工程师带同零件，在你的机房更换。' },
-      { title: '香港备件仓', text: '合约平台的零件在本地存放。地址：[HK WAREHOUSE ADDRESS]。' },
+      { title: '香港备件仓', text: '合约平台的零件在本地存放。' },
       { title: '硬盘保留', text: '故障硬盘可以留在你的场地。' },
     ],
     sections: [
@@ -129,7 +129,7 @@ export const services: Dict['services'] = {
         heading: '合约涵盖甚么',
         paragraphs: [
           '服务器保养、路由器与交换机的网络维保，以及本网站所列品牌的储存平台，可以放在同一份协议。香港第三方维保的重点，是本地工程师与本地零件，而不是一张等海外仓库的工单。',
-          '可约定故障硬盘保留，坏碟不必离开你的建筑物。项目可以配备商业保险。承保人、限额与不保事项为 [INSURANCE DETAILS – pending]，写在协议内，不在本页公布。',
+          '可约定故障硬盘保留，坏碟不必离开你的建筑物。ONE LINK 会为维保服务购买相应的商业保险。',
         ],
       },
       {

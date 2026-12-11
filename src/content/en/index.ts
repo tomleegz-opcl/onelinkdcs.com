@@ -87,7 +87,7 @@ const en = {
   advantages: [
     {
       title: 'Hong Kong spare-parts warehouse',
-      text: 'Parts for contracted platforms are held locally. The street address is [HK WAREHOUSE ADDRESS].',
+      text: 'Parts for contracted platforms are held locally.',
     },
     {
       title: '2–4 hour onsite response',
@@ -99,7 +99,7 @@ const en = {
     },
     {
       title: 'Commercial insurance',
-      text: 'Engagements can be backed by commercial insurance. [INSURANCE DETAILS – pending].',
+      text: 'ONE LINK will take out appropriate commercial insurance for its maintenance services.',
     },
     {
       title: 'SLA packages',
@@ -305,7 +305,7 @@ const en = {
         {
           heading: 'Spare-parts warehouse',
           paragraphs: [
-            'Contracted parts are held in Hong Kong so an onsite replacement does not wait on a distant depot. The street address is [HK WAREHOUSE ADDRESS]. Visiting rules are confirmed with the agreement, not published here.',
+            'Contracted parts are held in Hong Kong so an onsite replacement does not wait on a distant depot. Visiting rules are confirmed with the agreement, not published here.',
           ],
         },
         {

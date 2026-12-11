@@ -6,9 +6,7 @@ The site does not publish an email address or a phone number. The inquiry form i
 
 | Token | Where it appears | What to supply |
 | --- | --- | --- |
-| `[HK WAREHOUSE ADDRESS]` | Home, maintenance, Hong Kong | Street address of the Hong Kong spare-parts warehouse |
 | `[ONSITE COVERAGE – Hong Kong; precise zones pending]` | Hong Kong location | Districts or sites included in the 2–4 hour attendance |
-| `[INSURANCE DETAILS – pending]` | Home, maintenance, Hong Kong | Insurer, limits, exclusions |
 | `[RENTAL TERMS – pending]` | Equipment rental | Term, deposit, failure arrangements, rate card if any |
 | `PUBLIC_FORM_ENDPOINT` | Optional override of the form action | Hashed FormSubmit alias, if the plain address should be replaced |
 | `[TURNSTILE SITE KEY]` | Forms, only when Turnstile is enabled | Cloudflare Turnstile site key. The widget is omitted until set |
