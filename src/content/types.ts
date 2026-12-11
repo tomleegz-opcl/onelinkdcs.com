@@ -101,9 +101,9 @@ export interface Dict {
     services: string;
     company: string;
     contact: string;
+    inquiry: string;
     rights: string;
     region: string;
-    legalLabel: string;
   };
   form: {
     name: string;
@@ -225,8 +225,6 @@ export interface Dict {
     eyebrow: string;
     title: string;
     lead: string;
-    directTitle: string;
-    emailLabel: string;
     addressLabel: string;
     reply: string;
     thanksTitle: string;

@@ -272,11 +272,6 @@ th { font-weight: 680; }
   outline: 2px solid var(--teal); outline-offset: 2px;
 }
 .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
-.direct { margin: 0 0 1rem; }
-.direct div { margin-bottom: 0.7rem; }
-.direct dt { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); }
-.direct dd { margin: 0.15rem 0 0; font-weight: 650; }
-
 .crumbs { padding: 0.7rem 0 0; font-size: 0.92rem; }
 .crumbs ol { display: flex; flex-wrap: wrap; gap: 0.35rem 0.5rem; list-style: none; margin: 0; padding: 0; }
 .crumbs li:not(:last-child)::after { content: "/"; margin-left: 0.5rem; color: var(--muted); }

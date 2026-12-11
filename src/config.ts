@@ -27,9 +27,6 @@ export function absoluteUrl(urlPath = '/'): string {
   return new URL(withBase(path), `${siteUrl}/`).href;
 }
 
-/** Published enquiry address. The only public contact on the site. */
-export const contactEmail = 'cs@one-link.net';
-
 /**
  * FormSubmit endpoint for GitHub Pages (no server functions).
  * Set PUBLIC_FORM_ENDPOINT to a hashed FormSubmit alias when the plain address

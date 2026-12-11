@@ -30,7 +30,7 @@ For a watch server while editing: `npm run dev`.
 - Locations, and Hong Kong
 - Free EOSL health check (booking form)
 - About
-- Contact (enquiry form and WhatsApp placeholder)
+- Contact (inquiry form)
 
 There is no equipment-sales page. Do not add one.
 
@@ -100,7 +100,7 @@ Forms cannot use Pages Functions here. Enquiry and EOSL forms POST to FormSubmit
 
 ## Open questions for the owner
 
-1. **Public contact.** The only published contact is `cs@one-link.net`. Phone and WhatsApp are not on the site. Enquiry forms post to FormSubmit for `tom@one-link.net`.
+1. **Public contact.** The site does not publish an email address or a phone number. The inquiry form is the only contact method. It posts to FormSubmit for `tom@one-link.net`.
 2. **Addresses.** The public site publishes a Hong Kong office (Kingsford Industrial Building, San Po Kong). This site uses `[OFFICE ADDRESS]` and `[HK WAREHOUSE ADDRESS]`. Confirm both, and whether that office is the warehouse.
 3. **Onsite map.** 2–4 hour attendance is stated for Hong Kong. Which districts or sites are inside it?
 4. **Insurance.** Commercial insurance is mentioned without an insurer or a limit. What may be said?

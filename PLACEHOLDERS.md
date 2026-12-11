@@ -2,7 +2,7 @@
 
 These tokens are visible on the site, or are configuration values with no live secret. Replace them before go-live. Do not invent the missing facts in copy.
 
-The public contact is `cs@one-link.net`. Phone and WhatsApp are not published. Enquiry and EOSL forms post to FormSubmit at `https://formsubmit.co/tom@one-link.net` unless `PUBLIC_FORM_ENDPOINT` overrides that with a hashed alias.
+The site does not publish an email address or a phone number. The inquiry form is the only contact method. Enquiry and EOSL forms post to FormSubmit at `https://formsubmit.co/tom@one-link.net` unless `PUBLIC_FORM_ENDPOINT` overrides that with a hashed alias.
 
 | Token | Where it appears | What to supply |
 | --- | --- | --- |
