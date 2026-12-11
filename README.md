@@ -90,9 +90,9 @@ A plain `npm run build` uses these defaults:
 
 `.github/workflows/deploy-github-pages.yml` is the only workflow that deploys. A push to `main` builds with `SITE_URL=https://www.onelinkdcs.com`, an empty `BASE_PATH`, `DEPLOY_ENV=production`, and `ALLOW_INDEXING=false`, then publishes the `dist` folder. The former test workflow (`.github/workflows/pages.yml`) is removed so a second deploy cannot race this one.
 
-Search engines stay out until contact details are filled in. To allow indexing later, change this line in `.github/workflows/deploy-github-pages.yml` from `ALLOW_INDEXING: false` to `ALLOW_INDEXING: true` and push. Content pages then send `index, follow`, and `robots.txt` allows crawling and names the sitemap. The root redirect and the 404 page stay `noindex`.
+Search engines stay out until the owner turns indexing on. To allow indexing later, change this line in `.github/workflows/deploy-github-pages.yml` from `ALLOW_INDEXING: false` to `ALLOW_INDEXING: true` and push. Content pages then send `index, follow`, and `robots.txt` allows crawling and names the sitemap. The root redirect, the 404 page, and each contact thank-you page stay `noindex`.
 
-Forms cannot use Pages Functions here. They POST to a third-party endpoint (`PUBLIC_FORM_ENDPOINT`). Web3Forms also needs `PUBLIC_FORM_ACCESS_KEY`. Formspree uses only the form URL. Turnstile loads only after `PUBLIC_TURNSTILE_SITE_KEY` is set. See `.env.example` and `PLACEHOLDERS.md`.
+Forms cannot use Pages Functions here. Enquiry and EOSL forms POST to FormSubmit. The default action is `https://formsubmit.co/tom@one-link.net`. Set `PUBLIC_FORM_ENDPOINT` to a hashed FormSubmit alias when that plain address should be replaced. FormSubmit’s captcha stays on. Turnstile loads only after `PUBLIC_TURNSTILE_SITE_KEY` is set. See `.env.example` and `PLACEHOLDERS.md`. The first real submission activates FormSubmit; do not send a test from this repository.
 
 ## Intro film
 
@@ -100,7 +100,7 @@ Forms cannot use Pages Functions here. They POST to a third-party endpoint (`PUB
 
 ## Open questions for the owner
 
-1. **Email and phone.** The public site shows `marketing@one-link.net` and a hotline field. Neither is copied. What should `[EMAIL]` and `[PHONE]` be for www.onelinkdcs.com? Leave the site on `[EMAIL]` until that is decided.
+1. **Public contact.** The only published contact is `cs@one-link.net`. Phone and WhatsApp are not on the site. Enquiry forms post to FormSubmit for `tom@one-link.net`.
 2. **Addresses.** The public site publishes a Hong Kong office (Kingsford Industrial Building, San Po Kong). This site uses `[OFFICE ADDRESS]` and `[HK WAREHOUSE ADDRESS]`. Confirm both, and whether that office is the warehouse.
 3. **Onsite map.** 2–4 hour attendance is stated for Hong Kong. Which districts or sites are inside it?
 4. **Insurance.** Commercial insurance is mentioned without an insurer or a limit. What may be said?
@@ -113,7 +113,7 @@ Forms cannot use Pages Functions here. They POST to a third-party endpoint (`PUB
 11. **H100 / H200 / H800.** Named from the brief. The deck describes chip-level repair without those model names. Confirm the list.
 12. **Rental.** Confirm categories, term lengths, and whether a rate card should replace `[RENTAL TERMS – pending]`.
 13. **Free EOSL check.** Included from the brief. Confirm the deliverable (the site promises a written view of exposure and options, with no fee and no obligation).
-14. **Case studies.** The deck has project references with sites and figures. None are published. `[CASE STUDY – pending]`. Which stories, names or numbers are approved?
+14. **Project references.** Home and About do not include a reference section. Do not add client names or campus figures unless the owner supplies an approved story.
 15. **GPU supply slide.** The deck has a slide on supplying GPUs, memory and drives. It is omitted because equipment sales is out of scope. Confirm delivery projects must not describe hardware sales.
 16. **“Five pillars” and network.** The public homepage says five lines and mentions a global network, but there is no network service page. This site does not add one. Should connectivity be its own page, and what exactly is offered?
 17. **IT asset disposition.** Not in the sources, so not offered. Say if a later page is required.

@@ -1,7 +1,7 @@
 ---
 import { serviceSlugs } from '../data/catalog';
 import type { Dict } from '../content/types';
-import { withBase } from '../config';
+import { contactEmail, withBase } from '../config';
 import { hrefFor } from '../i18n/href';
 
 interface Props {
@@ -46,8 +46,7 @@ const year = 2026;
     </div>
     <div>
       <h2>{dict.footer.contact}</h2>
-      <p>[EMAIL]</p>
-      <p>[PHONE]</p>
+      <p><a href={`mailto:${contactEmail}`}>{contactEmail}</a></p>
       <p>{dict.footer.region}</p>
     </div>
   </div>

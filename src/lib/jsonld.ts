@@ -1,4 +1,4 @@
-import { absoluteUrl } from '../config';
+import { absoluteUrl, contactEmail } from '../config';
 import type { Faq } from '../content/types';
 
 export function jsonLdScript(data: unknown): string {
@@ -26,6 +26,12 @@ export function organizationNode(description: string) {
       },
     ],
     logo: absoluteUrl('/logo.svg'),
+    email: contactEmail,
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'customer support',
+      email: contactEmail,
+    },
     description,
     areaServed: [
       { '@type': 'AdministrativeArea', name: 'Hong Kong' },

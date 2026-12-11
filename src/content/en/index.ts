@@ -32,7 +32,6 @@ const en = {
     contact: 'Contact the team',
     eosl: 'Book a free EOSL check',
     allServices: 'All services',
-    whatsapp: 'WhatsApp',
     discuss: 'Discuss a project',
   },
   footer: {
@@ -59,9 +58,6 @@ const en = {
     submitEosl: 'Request the health check',
     required: 'Required',
     honeypot: 'Company website',
-    deliveryNote:
-      'This form is not delivered yet. Set [FORM ENDPOINT] and, for Web3Forms, [FORM ACCESS KEY]. Bot check: [TURNSTILE SITE KEY].',
-    turnstile: 'Bot check placeholder. The Turnstile widget appears here when [TURNSTILE SITE KEY] is set.',
     topics: [
       { value: 'infrastructure', label: 'Data centre infrastructure maintenance' },
       { value: 'maintenance', label: 'Maintenance and spare parts' },
@@ -140,10 +136,6 @@ const en = {
       { title: 'Carriers and data centre operators', text: 'Colocation operators delivering capacity to their own customers.' },
       { title: 'Financial and enterprise IT', text: 'Infrastructure where the operating record matters as much as the fix.' },
     ],
-    caseEyebrow: 'References',
-    caseTitle: '[CASE STUDY – pending]',
-    caseBody:
-      'Named references are shared under NDA. Public case studies are not on this site yet.',
     faqTitle: 'Questions we hear first',
     faqs: [
       {
@@ -152,7 +144,7 @@ const en = {
       },
       {
         q: 'Is this a Hong Kong-only company?',
-        a: 'Hong Kong is the first market and the place the warehouse and the onsite commitment are published. The wider market is Asia. Further locations can be added without changing the structure of the site.',
+        a: 'No. ONE LINK Data Centre Service is based in Hong Kong and serves customers across Hong Kong and Asia. Hong Kong, with our local spare-parts warehouse and on-site service, is our first service hub. Requirements elsewhere in Asia are assessed and arranged project by project, and further service locations will be added as the business grows.',
       },
       {
         q: 'What is third party maintenance?',
@@ -422,9 +414,6 @@ const en = {
     regionTitle: 'Where we are',
     regionBody:
       'Based in Hong Kong and working across Asia. Further location pages are planned for Singapore, Malaysia, Thailand, Vietnam, Indonesia and the Philippines. Contracts are in the name of ONE LINK Data Centre Service Limited.',
-    caseEyebrow: 'References',
-    caseTitle: '[CASE STUDY – pending]',
-    caseBody: 'We do not publish client names or campus statistics on this site. References are available under NDA.',
   },
   contact: {
     seoTitle: 'Contact ONE LINK | Data centre services Hong Kong',
@@ -435,9 +424,11 @@ const en = {
     lead: 'Describe the estate, the site and the timing. We aim to reply within one business day. There is no call centre in front of the engineers.',
     directTitle: 'Direct',
     emailLabel: 'Email',
-    phoneLabel: 'Phone',
     addressLabel: 'Office',
     reply: 'We aim to reply within one business day.',
+    thanksTitle: 'Enquiry received',
+    thanksBody: 'Thank you. We have your enquiry and aim to reply within one business day.',
+    thanksBack: 'Back to contact',
   },
   notFound: {
     title: 'That page is not on this site.',

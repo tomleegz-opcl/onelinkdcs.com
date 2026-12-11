@@ -31,7 +31,6 @@ const zhHk = {
     contact: '联络团队',
     eosl: '预约免费 EOSL 检查',
     allServices: '全部服务',
-    whatsapp: 'WhatsApp',
     discuss: '谈谈项目',
   },
   footer: {
@@ -57,9 +56,6 @@ const zhHk = {
     submitEosl: '预约健康检查',
     required: '必填',
     honeypot: '公司网站',
-    deliveryNote:
-      '此表格尚未接通。请设定 [FORM ENDPOINT]；若使用 Web3Forms，亦需 [FORM ACCESS KEY]。人机验证：[TURNSTILE SITE KEY]。',
-    turnstile: '人机验证占位。设定 [TURNSTILE SITE KEY] 后，Turnstile 会显示在这里。',
     topics: [
       { value: 'infrastructure', label: '数据中心基础设施维保' },
       { value: 'maintenance', label: '维保与备件' },
@@ -117,9 +113,6 @@ const zhHk = {
       { title: '电讯商与数据中心营运商', text: '向自己的客户交付容量的托管营运商。' },
       { title: '金融与企业资讯部门', text: '修复过程的记录，与修复本身同样重要。' },
     ],
-    caseEyebrow: '参考个案',
-    caseTitle: '[CASE STUDY – pending]',
-    caseBody: '具名参考在保密协议下提供。本网站尚未刊登公开个案。',
     faqTitle: '最先会问的问题',
     faqs: [
       {
@@ -128,7 +121,7 @@ const zhHk = {
       },
       {
         q: '这是一家只做香港的公司吗？',
-        a: '香港是第一个市场，仓库与现场承诺在这里公布。服务范围涵盖香港及亚洲。网站的结构容许日后加入地点，而不必改版。',
+        a: '不是。ONE LINK Data Centre Service 立足香港，服务香港及亚洲客户。香港设有本地备件仓并提供上门服务，是我们的首个服务据点；亚洲其他地区的需求可按项目评估及安排，并会随业务拓展陆续增设服务据点。',
       },
       {
         q: '甚么是第三方维保？',
@@ -369,9 +362,6 @@ const zhHk = {
     ],
     regionTitle: '我们在哪里',
     regionBody: '以香港为基地，服务亚洲。地点专页将涵盖新加坡、马来西亚、泰国、越南、印尼与菲律宾。合约以 ONE LINK Data Centre Service Limited 的名义订立。',
-    caseEyebrow: '参考个案',
-    caseTitle: '[CASE STUDY – pending]',
-    caseBody: '本网站不刊登客户名称或园区数字。参考可在保密协议下提供。',
   },
   contact: {
     seoTitle: '联络 ONE LINK | 数据中心服务 香港',
@@ -381,9 +371,11 @@ const zhHk = {
     lead: '说明设备、场地与时间。我们力求一个工作天内回复。工程师前面没有呼叫中心。',
     directTitle: '直接联络',
     emailLabel: '电邮',
-    phoneLabel: '电话',
     addressLabel: '办公室',
     reply: '我们力求一个工作天内回复。',
+    thanksTitle: '已收到查询',
+    thanksBody: '谢谢。我们已收到你的查询，并会尽力在一个工作天内回复。',
+    thanksBack: '返回联络页',
   },
   notFound: {
     title: '这个页面不在本网站。',

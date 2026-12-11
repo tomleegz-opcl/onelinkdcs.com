@@ -25,6 +25,8 @@ interface Props {
   crumbs?: Crumb[];
   faqs?: Faq[];
   service?: { name: string; description: string; serviceType: string };
+  /** Always noindex, including after ALLOW_INDEXING is turned on. */
+  noindex?: boolean;
 }
 
 const {
@@ -39,6 +41,7 @@ const {
   crumbs = [],
   faqs = [],
   service,
+  noindex = false,
 } = Astro.props;
 
 function withSlash(pathname: string) {
@@ -95,7 +98,7 @@ const otherOg = localeDefs.filter((locale) => locale.ogLocale !== ogLocale);
     <link rel="canonical" href={canonical} />
     {alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
     <link rel="alternate" hreflang="x-default" href={xDefault} />
-    <meta name="robots" content={allowIndexing ? 'index, follow' : 'noindex, nofollow'} />
+    <meta name="robots" content={noindex || !allowIndexing ? 'noindex, nofollow' : 'index, follow'} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={dict.meta.siteName} />
     <meta property="og:title" content={title} />

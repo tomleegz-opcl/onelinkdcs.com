@@ -94,7 +94,6 @@ export interface Dict {
     contact: string;
     eosl: string;
     allServices: string;
-    whatsapp: string;
     discuss: string;
   };
   footer: {
@@ -120,8 +119,6 @@ export interface Dict {
     submitEosl: string;
     required: string;
     honeypot: string;
-    deliveryNote: string;
-    turnstile: string;
     topics: { value: string; label: string }[];
   };
   sla: {
@@ -150,9 +147,6 @@ export interface Dict {
     brandsLead: string;
     audiencesTitle: string;
     audiences: Card[];
-    caseEyebrow: string;
-    caseTitle: string;
-    caseBody: string;
     faqTitle: string;
     faqs: Faq[];
     ctaTitle: string;
@@ -224,9 +218,6 @@ export interface Dict {
     path: Step[];
     regionTitle: string;
     regionBody: string;
-    caseEyebrow: string;
-    caseTitle: string;
-    caseBody: string;
   };
   contact: {
     seoTitle: string;
@@ -236,9 +227,11 @@ export interface Dict {
     lead: string;
     directTitle: string;
     emailLabel: string;
-    phoneLabel: string;
     addressLabel: string;
     reply: string;
+    thanksTitle: string;
+    thanksBody: string;
+    thanksBack: string;
   };
   notFound: {
     title: string;

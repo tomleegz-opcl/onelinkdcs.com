@@ -50,7 +50,12 @@ export default defineConfig({
         const { pathname } = new URL(page);
         const normalized = pathname.replace(/\/+$/, '') || '/';
         const root = basePath || '/';
-        return normalized !== '/' && normalized !== root && !pathname.includes('/404');
+        return (
+          normalized !== '/' &&
+          normalized !== root &&
+          !pathname.includes('/404') &&
+          !pathname.includes('/contact/thanks')
+        );
       },
       serialize(item) {
         const { pathname } = new URL(item.url);

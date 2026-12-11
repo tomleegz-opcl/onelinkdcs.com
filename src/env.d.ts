@@ -2,9 +2,7 @@
 
 interface ImportMetaEnv {
   readonly PUBLIC_FORM_ENDPOINT?: string;
-  readonly PUBLIC_FORM_ACCESS_KEY?: string;
   readonly PUBLIC_TURNSTILE_SITE_KEY?: string;
-  readonly PUBLIC_WHATSAPP_E164?: string;
   readonly PUBLIC_INTRO_VIDEO_MODE?: string;
   readonly PUBLIC_INTRO_VIDEO_EN?: string;
   readonly PUBLIC_INTRO_VIDEO_YUE?: string;

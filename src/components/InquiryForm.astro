@@ -1,5 +1,5 @@
 ---
-import { formAccessKey, formEndpoint, turnstileSiteKey } from '../config';
+import { absoluteUrl, formEndpoint, turnstileSiteKey } from '../config';
 import type { Dict } from '../content/types';
 
 interface Props {
@@ -10,23 +10,22 @@ interface Props {
 }
 
 const { dict, localePath, variant, idPrefix } = Astro.props;
-const endpoint = formEndpoint || 'https://api.web3forms.com/submit';
-const usesWeb3Forms = endpoint.includes('web3forms.com');
-const delivered = Boolean(formEndpoint) && (!usesWeb3Forms || Boolean(formAccessKey));
-const subject = variant === 'eosl' ? 'EOSL health check' : 'Website enquiry';
+const subject = variant === 'eosl' ? 'ONE LINK EOSL health check' : 'ONE LINK website inquiry';
+const nextUrl = absoluteUrl(`/${localePath}/contact/thanks/`);
 const requestedTopic = Astro.url.searchParams.get('topic');
 ---
 
-<form class="form" method="post" action={endpoint} accept-charset="UTF-8">
-  {formAccessKey && <input type="hidden" name="access_key" value={formAccessKey} />}
-  <input type="hidden" name="subject" value={subject} />
+<form class="form" method="post" action={formEndpoint} accept-charset="UTF-8">
+  <input type="hidden" name="_subject" value={subject} />
+  <input type="hidden" name="_template" value="table" />
+  <input type="hidden" name="_next" value={nextUrl} />
   <input type="hidden" name="locale" value={localePath} />
   <input type="hidden" name="page" value={Astro.url.pathname} />
   <input type="hidden" name="form_type" value={variant} />
   <p class="hp">
     <label>
       {dict.form.honeypot}
-      <input name="company_website" tabindex="-1" autocomplete="off" />
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" />
     </label>
   </p>
   <div class="form-grid">
@@ -44,7 +43,7 @@ const requestedTopic = Astro.url.searchParams.get('topic');
     </label>
     <label>
       <span>{dict.form.phone}</span>
-      <input id={`${idPrefix}-phone`} name="phone" type="tel" autocomplete="tel" />
+      <input id={`${idPrefix}-phone`} name="phone" type="text" autocomplete="tel" inputmode="tel" />
     </label>
     {
       variant === 'inquiry' && (
@@ -89,18 +88,13 @@ const requestedTopic = Astro.url.searchParams.get('topic');
     </label>
   </div>
   {
-    turnstileSiteKey ? (
+    turnstileSiteKey && (
       <div class="cf-turnstile" data-sitekey={turnstileSiteKey}></div>
-    ) : (
-      <p class="turnstile" role="note">
-        {dict.form.turnstile}
-      </p>
     )
   }
   <button class="btn btn-primary" type="submit">
     {variant === 'eosl' ? dict.form.submitEosl : dict.form.submitInquiry}
   </button>
-  {!delivered && <p class="form-note">{dict.form.deliveryNote}</p>}
 </form>
 {
   turnstileSiteKey && (

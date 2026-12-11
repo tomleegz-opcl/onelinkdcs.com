@@ -191,8 +191,6 @@ p { margin: 0 0 0.9rem; }
 .btn-primary:hover { background: #d47a40; color: #1a120c; }
 .btn-ghost { background: transparent; color: var(--white); border-color: #8aa8a4; }
 .btn-ghost.dark, .page-hero .btn-ghost, .section .btn-ghost { color: var(--ink); border-color: var(--ink); }
-.btn-whatsapp { background: #145c45; color: var(--white); }
-.btn-whatsapp:hover { color: var(--white); }
 
 .section { padding: 3.2rem 0; }
 .section-tight { padding-top: 0.4rem; }
@@ -274,7 +272,6 @@ th { font-weight: 680; }
   outline: 2px solid var(--teal); outline-offset: 2px;
 }
 .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
-.turnstile, .form-note { color: var(--muted); font-size: 0.92rem; border: 1px dashed var(--line); padding: 0.7rem; }
 .direct { margin: 0 0 1rem; }
 .direct div { margin-bottom: 0.7rem; }
 .direct dt { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); }

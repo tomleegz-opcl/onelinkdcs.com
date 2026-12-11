@@ -1,0 +1,36 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { hrefFor } from '../../../i18n/href';
+import { loadLocale, localePaths } from '../../../i18n/load';
+
+export function getStaticPaths() {
+  return localePaths();
+}
+
+const page = loadLocale(Astro.params.locale);
+---
+
+<Base
+  dict={page.dict}
+  code={page.code}
+  localePath={page.localePath}
+  htmlLang={page.htmlLang}
+  ogLocale={page.ogLocale}
+  title={page.dict.contact.thanksTitle}
+  description={page.dict.contact.thanksBody}
+  crumbs={[
+    { name: page.dict.nav.contact, path: 'contact' },
+    { name: page.dict.contact.thanksTitle, path: 'contact/thanks' },
+  ]}
+  noindex
+>
+  <header class="page-hero">
+    <div class="wrap narrow">
+      <h1>{page.dict.contact.thanksTitle}</h1>
+      <p class="lede">{page.dict.contact.thanksBody}</p>
+      <p class="btn-row">
+        <a class="btn btn-primary" href={hrefFor(page.code, 'contact')}>{page.dict.contact.thanksBack}</a>
+      </p>
+    </div>
+  </header>
+</Base>

@@ -1,7 +1,7 @@
 ---
 import InquiryForm from '../InquiryForm.astro';
 import PageBanner from '../PageBanner.astro';
-import { whatsappE164, whatsappUrl } from '../../config';
+import { contactEmail } from '../../config';
 import type { Dict } from '../../content/types';
 
 interface Props {
@@ -10,7 +10,6 @@ interface Props {
 }
 
 const { dict, localePath } = Astro.props;
-const wa = whatsappUrl(whatsappE164);
 ---
 
 <PageBanner id="contact" locale={localePath} short />
@@ -28,11 +27,7 @@ const wa = whatsappUrl(whatsappE164);
       <dl class="direct">
         <div>
           <dt>{dict.contact.emailLabel}</dt>
-          <dd>[EMAIL]</dd>
-        </div>
-        <div>
-          <dt>{dict.contact.phoneLabel}</dt>
-          <dd>[PHONE]</dd>
+          <dd><a href={`mailto:${contactEmail}`}>{contactEmail}</a></dd>
         </div>
         <div>
           <dt>{dict.contact.addressLabel}</dt>
@@ -40,19 +35,6 @@ const wa = whatsappUrl(whatsappE164);
         </div>
       </dl>
       <p>{dict.contact.reply}</p>
-      {
-        wa ? (
-          <a class="btn btn-whatsapp" href={wa} target="_blank" rel="noopener noreferrer">
-            {dict.actions.whatsapp}
-          </a>
-        ) : (
-          <p id="whatsapp-placeholder">
-            <a class="btn btn-whatsapp" href="#whatsapp-placeholder">
-              {dict.actions.whatsapp} [WHATSAPP NUMBER]
-            </a>
-          </p>
-        )
-      }
     </div>
     <InquiryForm dict={dict} localePath={localePath} variant="inquiry" idPrefix="contact" />
   </div>
