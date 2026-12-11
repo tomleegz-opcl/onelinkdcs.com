@@ -38,6 +38,37 @@ export const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT?.trim() || defa
 /** Cloudflare Turnstile site key. Empty until the owner creates a widget. */
 export const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? '';
 
+/** Hong Kong office. Display text, the tel: link, and the schema.org number. */
+export const officePhone = {
+  display: '+852 2138 9377',
+  tel: '+85221389377',
+  schema: '+852-2138-9377',
+} as const;
+
+export type OfficeLocale = 'zh-hk' | 'zh-cn' | 'en';
+
+/** Full office address, one string per locale. */
+export const officeAddress: Record<OfficeLocale, string> = {
+  'zh-hk': '香港九龍黃大仙新蒲崗六合街8號六合工業大廈7樓F15室',
+  'zh-cn': '香港九龙黄大仙新蒲岗六合街8号六合工业大厦7楼F15室',
+  en: 'Room F15, 7/F, Luk Hop Industrial Building, 8 Luk Hop Street, San Po Kong, Wong Tai Sin, Kowloon, Hong Kong',
+};
+
+/** PostalAddress fields for JSON-LD. streetAddress is the English building line. */
+export const officePostalAddress = {
+  streetAddress: 'Room F15, 7/F, Luk Hop Industrial Building, 8 Luk Hop Street',
+  addressLocality: 'San Po Kong, Wong Tai Sin',
+  addressRegion: 'Kowloon',
+  addressCountry: 'HK',
+} as const;
+
+export function officeLocale(code: string): OfficeLocale {
+  const key = code.trim().toLowerCase();
+  if (key === 'zh-cn' || key === 'zh-hans-cn') return 'zh-cn';
+  if (key === 'en' || key.startsWith('en-')) return 'en';
+  return 'zh-hk';
+}
+
 /**
  * Intro film. `file` serves self-hosted MP4s (default). `youtube` swaps in a
  * click-to-load embed and does not request YouTube until the visitor presses play.

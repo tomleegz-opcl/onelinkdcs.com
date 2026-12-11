@@ -100,8 +100,8 @@ Forms cannot use Pages Functions here. Enquiry and EOSL forms POST to FormSubmit
 
 ## Open questions for the owner
 
-1. **Public contact.** The site does not publish an email address or a phone number. The inquiry form is the only contact method. It posts to FormSubmit for `tom@one-link.net`.
-2. **Addresses.** The public site publishes a Hong Kong office (Kingsford Industrial Building, San Po Kong). This site uses `[OFFICE ADDRESS]` and `[HK WAREHOUSE ADDRESS]`. Confirm both, and whether that office is the warehouse.
+1. **Public contact.** The inquiry form is the main contact method and posts to FormSubmit for `tom@one-link.net`. The Hong Kong office phone is +852 2138 9377. No email address is published.
+2. **Addresses.** The Hong Kong office address is published on the contact page and in the footer. The warehouse is still `[HK WAREHOUSE ADDRESS]`. Confirm whether that office is the warehouse.
 3. **Onsite map.** 2–4 hour attendance is stated for Hong Kong. Which districts or sites are inside it?
 4. **Insurance.** Commercial insurance is mentioned without an insurer or a limit. What may be said?
 5. **China Telecom Hong Kong.** The sentence is neutral and there is no logo. Confirm the approved wording, and whether a logo will be licensed.

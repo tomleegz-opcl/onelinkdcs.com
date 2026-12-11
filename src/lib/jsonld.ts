@@ -1,4 +1,4 @@
-import { absoluteUrl } from '../config';
+import { absoluteUrl, officePhone, officePostalAddress } from '../config';
 import type { Faq } from '../content/types';
 
 export function jsonLdScript(data: unknown): string {
@@ -7,7 +7,7 @@ export function jsonLdScript(data: unknown): string {
 
 export function organizationNode(description: string) {
   return {
-    '@type': 'Organization',
+    '@type': ['Organization', 'LocalBusiness'],
     '@id': `${absoluteUrl('/')}#organization`,
     name: 'ONE LINK Data Centre Service',
     legalName: 'ONE LINK Data Centre Service Limited',
@@ -26,6 +26,11 @@ export function organizationNode(description: string) {
       },
     ],
     logo: absoluteUrl('/logo.svg'),
+    telephone: officePhone.schema,
+    address: {
+      '@type': 'PostalAddress',
+      ...officePostalAddress,
+    },
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer support',

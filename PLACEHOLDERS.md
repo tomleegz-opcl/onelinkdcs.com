@@ -6,7 +6,6 @@ The site does not publish an email address or a phone number. The inquiry form i
 
 | Token | Where it appears | What to supply |
 | --- | --- | --- |
-| `[OFFICE ADDRESS]` | Contact | Office address, if it should be published |
 | `[HK WAREHOUSE ADDRESS]` | Home, maintenance, Hong Kong | Street address of the Hong Kong spare-parts warehouse |
 | `[ONSITE COVERAGE – Hong Kong; precise zones pending]` | Hong Kong location | Districts or sites included in the 2–4 hour attendance |
 | `[INSURANCE DETAILS – pending]` | Home, maintenance, Hong Kong | Insurer, limits, exclusions |

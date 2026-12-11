@@ -225,6 +225,8 @@ export interface Dict {
     eyebrow: string;
     title: string;
     lead: string;
+    officeTitle: string;
+    phoneLabel: string;
     addressLabel: string;
     reply: string;
     thanksTitle: string;

@@ -1,6 +1,7 @@
 ---
 import InquiryForm from '../InquiryForm.astro';
 import PageBanner from '../PageBanner.astro';
+import { officeAddress, officeLocale, officePhone } from '../../config';
 import type { Dict } from '../../content/types';
 
 interface Props {
@@ -9,6 +10,7 @@ interface Props {
 }
 
 const { dict, localePath } = Astro.props;
+const address = officeAddress[officeLocale(localePath)];
 ---
 
 <PageBanner id="contact" locale={localePath} short />
@@ -22,8 +24,17 @@ const { dict, localePath } = Astro.props;
 <section class="section">
   <div class="wrap split">
     <div>
-      <h2>{dict.contact.addressLabel}</h2>
-      <p>[OFFICE ADDRESS]</p>
+      <h2>{dict.contact.officeTitle}</h2>
+      <dl class="direct">
+        <div>
+          <dt>{dict.contact.phoneLabel}</dt>
+          <dd><a href={`tel:${officePhone.tel}`}>{officePhone.display}</a></dd>
+        </div>
+        <div>
+          <dt>{dict.contact.addressLabel}</dt>
+          <dd>{address}</dd>
+        </div>
+      </dl>
       <p>{dict.contact.reply}</p>
     </div>
     <InquiryForm dict={dict} localePath={localePath} variant="inquiry" idPrefix="contact" />
