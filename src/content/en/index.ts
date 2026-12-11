@@ -122,7 +122,7 @@ const en = {
       'Operations, the facility systems that keep the hall running, and the IT equipment that stays in service after the OEM warranty ends.',
     hkTitle: 'Hong Kong maintenance, for production sites',
     hkLead:
-      'Phase one is deepest on IT hardware in Hong Kong: a local warehouse, a stated onsite target, and service levels you can put in a contract. ONE LINK works with carrier partners in Hong Kong, including China Telecom Hong Kong.',
+      'Phase one is deepest on IT hardware in Hong Kong: a local warehouse, a stated onsite target, and service levels you can put in a contract. ONE LINK works with local telecom partners in Hong Kong.',
     whyTitle: 'Why ONE LINK',
     whyBody:
       'ONE LINK Data Centre Service Limited is a joint venture between Shenzhen Vode Communications Co., Ltd. and ONE LINK (HK) Technology Co., Limited. For IT equipment maintenance, we draw on Vode’s experience in mainland China to serve customers across Hong Kong and Asia.',
@@ -317,7 +317,7 @@ const en = {
         {
           heading: 'Carrier partners',
           paragraphs: [
-            'ONE LINK works with carrier partners in Hong Kong, including China Telecom Hong Kong. No partner logo is shown until permission to use it is confirmed.',
+            'ONE LINK works with local telecom partners in Hong Kong.',
           ],
         },
       ],

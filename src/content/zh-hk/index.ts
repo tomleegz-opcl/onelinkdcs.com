@@ -100,7 +100,7 @@ const zhHk = {
     lifecycleLead: '目錄涵蓋日常營運、維持機房運行的設施系統，以及原廠保養期結束後仍要維持的 IT 設備。',
     hkTitle: '為生產機房而設的香港維保',
     hkLead:
-      '第一階段在香港的硬件服務最完整：本地倉庫、寫明的到場目標，以及可以寫進合約的服務水平。ONE LINK 與香港的電訊夥伴合作，包括中國電信香港。',
+      '第一階段在香港的硬件服務最完整：本地倉庫、寫明的到場目標，以及可以寫進合約的服務水平。ONE LINK 與香港本地電訊夥伴合作。',
     whyTitle: '關於 ONE LINK',
     whyBody:
       'ONE LINK Data Centre Service Limited 是深圳網度科技有限公司與 ONE LINK (HK) TECHNOLOGY CO., LIMITED 成立的合資公司，依託深圳網度在中國內地的 IT 設備維保經驗，為香港及亞洲客戶提供服務。',
@@ -283,7 +283,7 @@ const zhHk = {
         {
           heading: '電訊夥伴',
           paragraphs: [
-            'ONE LINK 與香港的電訊夥伴合作，包括中國電信香港。在獲准使用標誌之前，不會展示任何夥伴標誌。',
+            'ONE LINK 與香港本地電訊夥伴合作。',
           ],
         },
       ],

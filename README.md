@@ -42,7 +42,7 @@ Copy is taken from the 2026 AIDC service deck (English “Full-Lifecycle AIDC Se
 | --- | --- | --- |
 | Operations and facilities | `/services/operations-and-maintenance/` | Deck “Data Center Operations”; public page “Operations & Maintenance” (facility and IT operations, remote hands, site manager, ITIL-style control, colocation support, audit) |
 | Data centre infrastructure maintenance | `/services/infrastructure-maintenance/` | Owner brief for facility M&E (power, cooling, fire protection, water). Listed before IT equipment maintenance |
-| Third-party maintenance and spare parts | `/services/maintenance-and-spare-parts/` | Deck “Warranty & Maintenance” and facility warranty; public page “After-Sales Maintenance”. Hong Kong warehouse, 2–4 hour onsite attendance, failed-drive retention, commercial insurance, SLA packages and China Telecom Hong Kong: owner brief |
+| Third-party maintenance and spare parts | `/services/maintenance-and-spare-parts/` | Deck “Warranty & Maintenance” and facility warranty; public page “After-Sales Maintenance”. Hong Kong warehouse, 2–4 hour onsite attendance, failed-drive retention, commercial insurance, and SLA packages: owner brief |
 | GPU and compute server repair | `/services/gpu-compute-repair/` | Deck chip-level / BGA repair sequence. H100, H200 and H800: owner brief. No repair location and no transport details |
 | Equipment rental | `/services/equipment-rental/` | Owner brief. The deck and the public site do not describe a rate card. Terms stay `[RENTAL TERMS – pending]` |
 | Multi-vendor technical support | `/services/technical-support/` | Owner brief, read against the deck’s engineering and firmware support. Separate from a parts contract and from resident operations |
@@ -104,7 +104,7 @@ Forms cannot use Pages Functions here. Enquiry and EOSL forms POST to FormSubmit
 2. **Addresses.** The Hong Kong office address is published on the contact page and in the footer. The warehouse is still `[HK WAREHOUSE ADDRESS]`. Confirm whether that office is the warehouse.
 3. **Onsite map.** 2–4 hour attendance is stated for Hong Kong. Which districts or sites are inside it?
 4. **Insurance.** Commercial insurance is mentioned without an insurer or a limit. What may be said?
-5. **China Telecom Hong Kong.** The sentence is neutral and there is no logo. Confirm the approved wording, and whether a logo will be licensed.
+5. **Telecom partners.** The site says ONE LINK works with local telecom partners in Hong Kong. It does not name a carrier and does not show a partner logo.
 6. **Figures.** The public site and the deck quote years of operation, cabinets, devices under maintenance, points of presence and depot counts (including 18+, 375K+, 670K+, 250+, 40+). None are on this site. Which figures belong to this company and may be published?
 7. **Licences and ISO.** The public site refers to telecom licences (IDC, CDN, ISP, data transmission) and to ISO/IEC 20000 and ISO/IEC 27001 alignment. This site does not claim them. What, if anything, may ONE LINK Data Centre Service say?
 8. **Incident clock.** The deck shows indicative priority times, including a 15-minute response. The site uses only the Hong Kong packages you specified (5×8 NBD, 7×24×4, custom, 2–4 hour onsite). Should the indicative tiers be added?
