@@ -1,5 +1,5 @@
 ---
-import { isTestDeploy, withBase } from '../config';
+import { allowIndexing, withBase } from '../config';
 ---
 
 <!doctype html>
@@ -8,7 +8,7 @@ import { isTestDeploy, withBase } from '../config';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>找不到頁面 | ONE LINK</title>
-    <meta name="robots" content={isTestDeploy ? 'noindex, nofollow' : 'noindex'} />
+    <meta name="robots" content={allowIndexing ? 'noindex' : 'noindex, nofollow'} />
     <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
   </head>
   <body>

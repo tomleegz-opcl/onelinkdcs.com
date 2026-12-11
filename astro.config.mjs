@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { localeDefs } from './src/i18n/locales.ts';
 import { readSiteEnv } from './src/site-env.mjs';
 
-const { siteUrl, basePath, isTestDeploy } = readSiteEnv();
+const { siteUrl, basePath, isTestDeploy, allowIndexing } = readSiteEnv();
 
 function prefixPublicCssUrls() {
   return {
@@ -73,11 +73,13 @@ export default defineConfig({
       hooks: {
         'astro:build:done': async ({ dir }) => {
           const outDir = dir instanceof URL ? fileURLToPath(dir) : String(dir);
-          const robots = isTestDeploy
-            ? 'User-agent: *\nDisallow: /\n'
-            : `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}${basePath}/sitemap-index.xml\n`;
+          const robots = allowIndexing
+            ? `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}${basePath}/sitemap-index.xml\n`
+            : 'User-agent: *\nDisallow: /\n';
           await fs.writeFile(path.join(outDir, 'robots.txt'), robots);
-          if (isTestDeploy) await fs.rm(path.join(outDir, 'CNAME'), { force: true });
+          const cnamePath = path.join(outDir, 'CNAME');
+          if (isTestDeploy) await fs.rm(cnamePath, { force: true });
+          else await fs.writeFile(cnamePath, 'www.onelinkdcs.com\n');
         },
       },
     },

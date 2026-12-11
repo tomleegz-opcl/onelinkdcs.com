@@ -10,6 +10,8 @@ export const siteUrl = siteEnv.siteUrl;
 export const basePath = siteEnv.basePath;
 export const deployEnv = siteEnv.deployEnv;
 export const isTestDeploy = siteEnv.isTestDeploy;
+/** Search engines are allowed only when ALLOW_INDEXING is exactly `true`. */
+export const allowIndexing = siteEnv.allowIndexing;
 export const siteDomain = new URL(siteUrl).host;
 
 /** Root-relative URL, prefixed when BASE_PATH is set. */

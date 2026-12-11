@@ -4,7 +4,7 @@ import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import type { Dict, Faq } from '../content/types';
 import { localeDefs } from '../i18n/locales';
-import { absoluteUrl, basePath, isTestDeploy, siteUrl, withBase } from '../config';
+import { absoluteUrl, allowIndexing, basePath, siteUrl, withBase } from '../config';
 import { altFor } from '../data/images';
 import { breadcrumbNode, faqNode, graph, jsonLdScript, organizationNode, serviceNode } from '../lib/jsonld';
 
@@ -95,7 +95,7 @@ const otherOg = localeDefs.filter((locale) => locale.ogLocale !== ogLocale);
     <link rel="canonical" href={canonical} />
     {alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
     <link rel="alternate" hreflang="x-default" href={xDefault} />
-    <meta name="robots" content={isTestDeploy ? 'noindex, nofollow' : 'index, follow'} />
+    <meta name="robots" content={allowIndexing ? 'index, follow' : 'noindex, nofollow'} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={dict.meta.siteName} />
     <meta property="og:title" content={title} />

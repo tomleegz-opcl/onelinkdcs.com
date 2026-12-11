@@ -1,6 +1,6 @@
 # ONE LINK Data Centre Service
 
-Preview site for [www.onelinkdcs.com](https://www.onelinkdcs.com). Hong Kong is the first market, and the wider market is Asia. The domain is registered and **not live**. This repository does not change DNS.
+Site for [www.onelinkdcs.com](https://www.onelinkdcs.com). Hong Kong is the first market, and the wider market is Asia. This repository does not change DNS and does not change GitHub Pages settings.
 
 ONE LINK Data Centre Service Limited is a joint venture between Shenzhen Vode Communications Co., Ltd. (深圳網度科技有限公司) and ONE LINK (HK) TECHNOLOGY CO., LIMITED. After the first mention, the short forms are 深圳網度, 深圳网度, and Vode. The public brand remains ONE LINK Data Centre Service.
 
@@ -78,29 +78,19 @@ Locations are data in `src/data/catalog.ts`.
 
 ## Production site
 
-The registered domain is [https://www.onelinkdcs.com](https://www.onelinkdcs.com). It is not live. Do not create DNS records from this repository.
+The public address is [https://www.onelinkdcs.com](https://www.onelinkdcs.com). This repository does not create DNS records and does not change the GitHub Pages custom domain. The owner points the domain at Pages.
 
 A plain `npm run build` uses these defaults:
 
-- `SITE_URL` is `https://www.onelinkdcs.com` (origin only, no path).
-- `BASE_PATH` is empty, so pages are served from `/`.
-- `public/CNAME` contains `www.onelinkdcs.com` for a later custom-domain deploy.
+- `SITE_URL` is `https://www.onelinkdcs.com` (origin only, no path). Canonical, hreflang, Open Graph, and JSON-LD use that origin.
+- `BASE_PATH` is empty, so pages and assets are served from `/`.
+- `ALLOW_INDEXING` is off unless the value is exactly `true`. Every page sends `noindex, nofollow`. `robots.txt` is `Disallow: /` and does not name the sitemap.
+- `public/CNAME` contains `www.onelinkdcs.com`. The production build keeps that file in the output. A build with `DEPLOY_ENV=test` removes it.
 - `public/.nojekyll` is present so a branch deploy would not drop `_astro`.
-- `.github/workflows/deploy-github-pages.yml` is the production workflow and is **not enabled**. Push does not run it. A manual run also does nothing unless the repository variable `ENABLE_GITHUB_PAGES_DEPLOY` is `true`.
 
-Do not enable that workflow until the owner says the production site is finished. When that day comes:
+`.github/workflows/deploy-github-pages.yml` is the only workflow that deploys. A push to `main` builds with `SITE_URL=https://www.onelinkdcs.com`, an empty `BASE_PATH`, `DEPLOY_ENV=production`, and `ALLOW_INDEXING=false`, then publishes the `dist` folder. The former test workflow (`.github/workflows/pages.yml`) is removed so a second deploy cannot race this one.
 
-1. Push this project to GitHub.
-2. Settings → Pages → Source: GitHub Actions.
-3. Settings → Secrets and variables → Actions → Variables → `ENABLE_GITHUB_PAGES_DEPLOY` = `true`.
-4. Uncomment the `push` trigger in the workflow if deploys should follow `main`.
-5. Only then add DNS at the registrar. GitHub’s current apex records are the four A records `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`. A `www` name is a CNAME to `<user>.github.io`. Confirm those addresses in GitHub’s own Pages docs before using them. Enabling the custom domain in the GitHub UI is separate from this repo and should wait with the DNS change.
-
-## Test site on GitHub Pages
-
-`.github/workflows/pages.yml` deploys a test build of `main` to [tomleegz-opcl/onelinkdcs.com](https://github.com/tomleegz-opcl/onelinkdcs.com). The address is [https://tomleegz-opcl.github.io/onelinkdcs.com/](https://tomleegz-opcl.github.io/onelinkdcs.com/).
-
-That build sets `SITE_URL=https://tomleegz-opcl.github.io`, `BASE_PATH=/onelinkdcs.com`, and `DEPLOY_ENV=test`. Pages send `noindex, nofollow`. `robots.txt` is `Disallow: /`. The `CNAME` file is left out, so the test site does not claim `www.onelinkdcs.com`. No DNS records are created.
+Search engines stay out until contact details are filled in. To allow indexing later, change this line in `.github/workflows/deploy-github-pages.yml` from `ALLOW_INDEXING: false` to `ALLOW_INDEXING: true` and push. Content pages then send `index, follow`, and `robots.txt` allows crawling and names the sitemap. The root redirect and the 404 page stay `noindex`.
 
 Forms cannot use Pages Functions here. They POST to a third-party endpoint (`PUBLIC_FORM_ENDPOINT`). Web3Forms also needs `PUBLIC_FORM_ACCESS_KEY`. Formspree uses only the form URL. Turnstile loads only after `PUBLIC_TURNSTILE_SITE_KEY` is set. See `.env.example` and `PLACEHOLDERS.md`.
 

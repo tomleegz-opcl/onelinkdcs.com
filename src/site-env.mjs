@@ -15,10 +15,13 @@ export function readSiteEnv(env = process.env) {
     basePath = basePath.replace(/\/+$/, '');
   }
   const deployEnv = filled(env.DEPLOY_ENV) || 'production';
+  // Indexing stays off unless ALLOW_INDEXING is exactly "true".
+  const allowIndexing = filled(env.ALLOW_INDEXING).toLowerCase() === 'true';
   return {
     siteUrl,
     basePath,
     deployEnv,
     isTestDeploy: deployEnv === 'test',
+    allowIndexing,
   };
 }
