@@ -1,0 +1,104 @@
+---
+import IntroVideo from '../IntroVideo.astro';
+import PageBanner from '../PageBanner.astro';
+import type { Dict } from '../../content/types';
+import { hrefFor } from '../../i18n/href';
+
+interface Props {
+  dict: Dict;
+  code: string;
+  localePath: string;
+}
+
+const { dict, code, localePath } = Astro.props;
+---
+
+<PageBanner id="about" locale={localePath} />
+<header class="page-hero">
+  <div class="wrap narrow">
+    <p class="eyebrow">{dict.about.eyebrow}</p>
+    <h1>{dict.about.title}</h1>
+    <p class="lede">{dict.about.lead}</p>
+  </div>
+</header>
+<section class="section section-tight">
+  <div class="wrap split about-split">
+    <div class="prose">
+      <h2>{dict.about.jvTitle}</h2>
+      <p>{dict.about.jvBody}</p>
+    </div>
+    <PageBanner id="about" locale={localePath} eager={false} />
+  </div>
+</section>
+<IntroVideo dict={dict} localePath={localePath} id="about-intro" />
+<section class="section">
+  <div class="wrap split">
+    <article>
+      <h2>{dict.about.visionTitle}</h2>
+      <p>{dict.about.vision}</p>
+    </article>
+    <article>
+      <h2>{dict.about.missionTitle}</h2>
+      <p>{dict.about.mission}</p>
+    </article>
+  </div>
+</section>
+<section class="section section-tight">
+  <div class="wrap">
+    <h2>{dict.about.valuesTitle}</h2>
+    <ul class="card-grid four">
+      {
+        dict.about.values.map((item) => (
+          <li class="card">
+            <strong>{item.title}</strong>
+            <span>{item.text}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <h2>{dict.about.pathTitle}</h2>
+    <p class="lede">{dict.about.pathLead}</p>
+    <ol class="steps">
+      {
+        dict.about.path.map((step, index) => (
+          <li>
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            <strong>{step.title}</strong>
+            <p>{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+<section class="section section-tight">
+  <div class="wrap">
+    <h2>{dict.about.audiencesTitle}</h2>
+    <ul class="card-grid four">
+      {
+        dict.about.audiences.map((item) => (
+          <li class="card">
+            <strong>{item.title}</strong>
+            <span>{item.text}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap narrow">
+    <h2>{dict.about.regionTitle}</h2>
+    <p>{dict.about.regionBody}</p>
+    <p class="eyebrow">{dict.about.caseEyebrow}</p>
+    <h3>{dict.about.caseTitle}</h3>
+    <p>{dict.about.caseBody}</p>
+    <p class="btn-row">
+      <a class="btn btn-primary" href={hrefFor(code, 'contact')}>{dict.actions.contact}</a>
+    </p>
+  </div>
+</section>

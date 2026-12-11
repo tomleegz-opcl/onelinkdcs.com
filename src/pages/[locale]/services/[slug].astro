@@ -1,0 +1,36 @@
+---
+import ServicePage from '../../../components/pages/ServicePage.astro';
+import Base from '../../../layouts/Base.astro';
+import { isServiceSlug } from '../../../data/catalog';
+import { loadLocale, servicePaths } from '../../../i18n/load';
+
+export function getStaticPaths() {
+  return servicePaths();
+}
+
+const page = loadLocale(Astro.params.locale);
+const slug = Astro.params.slug;
+if (!isServiceSlug(slug)) {
+  throw new Error('Unknown service');
+}
+const service = page.dict.services[slug];
+---
+
+<Base
+  dict={page.dict}
+  code={page.code}
+  localePath={page.localePath}
+  htmlLang={page.htmlLang}
+  ogLocale={page.ogLocale}
+  title={service.seoTitle}
+  description={service.seoDescription}
+  keywords={service.keywords}
+  crumbs={[
+    { name: page.dict.crumbs.services, path: 'services' },
+    { name: service.name, path: `services/${slug}` },
+  ]}
+  faqs={service.faqs}
+  service={{ name: service.name, description: service.seoDescription, serviceType: service.name }}
+>
+  <ServicePage dict={page.dict} code={page.code} slug={slug} />
+</Base>

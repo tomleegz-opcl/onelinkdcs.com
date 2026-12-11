@@ -1,0 +1,24 @@
+---
+import AboutPage from '../../components/pages/AboutPage.astro';
+import Base from '../../layouts/Base.astro';
+import { loadLocale, localePaths } from '../../i18n/load';
+
+export function getStaticPaths() {
+  return localePaths();
+}
+
+const page = loadLocale(Astro.params.locale);
+---
+
+<Base
+  dict={page.dict}
+  code={page.code}
+  localePath={page.localePath}
+  htmlLang={page.htmlLang}
+  ogLocale={page.ogLocale}
+  title={page.dict.about.seoTitle}
+  description={page.dict.about.seoDescription}
+  crumbs={[{ name: page.dict.nav.about, path: 'about' }]}
+>
+  <AboutPage dict={page.dict} code={page.code} localePath={page.localePath} />
+</Base>

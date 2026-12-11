@@ -1,0 +1,40 @@
+---
+import type { Dict } from '../content/types';
+
+interface Props {
+  dict: Dict;
+}
+
+const { dict } = Astro.props;
+---
+
+<section class="section" aria-labelledby="sla-heading">
+  <div class="wrap narrow">
+    <h2 id="sla-heading">{dict.sla.heading}</h2>
+    <p class="lede">{dict.sla.intro}</p>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">{dict.sla.heading}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{dict.sla.package}</th>
+            <th scope="col">{dict.sla.hours}</th>
+            <th scope="col">{dict.sla.response}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            dict.sla.rows.map((row) => (
+              <tr>
+                <th scope="row">{row.code}</th>
+                <td>{row.hours}</td>
+                <td>{row.response}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">{dict.sla.footnote}</p>
+  </div>
+</section>

@@ -1,0 +1,96 @@
+---
+import FacilityIcon from '../FacilityIcon.astro';
+import FaqList from '../FaqList.astro';
+import PageBanner from '../PageBanner.astro';
+import ServiceCard from '../ServiceCard.astro';
+import SlaTable from '../SlaTable.astro';
+import { serviceImage } from '../../data/images';
+import { serviceSlugs, slaServiceSlugs, type ServiceSlug } from '../../data/catalog';
+import type { Dict } from '../../content/types';
+import { hrefFor } from '../../i18n/href';
+
+interface Props {
+  dict: Dict;
+  code: string;
+  slug: ServiceSlug;
+}
+
+const { dict, code, slug } = Astro.props;
+const service = dict.services[slug];
+const related = serviceSlugs.filter((item) => item !== slug).slice(0, 3);
+const contactHref =
+  hrefFor(code, 'contact') + (slug === 'infrastructure-maintenance' ? '?topic=infrastructure' : '');
+const showSla = (slaServiceSlugs as readonly string[]).includes(slug);
+---
+
+<PageBanner id={serviceImage(slug).id} locale={code} />
+<header class="page-hero">
+  <div class="wrap narrow">
+    {slug === 'infrastructure-maintenance' && <FacilityIcon />}
+    <p class="eyebrow">{service.eyebrow}</p>
+    <h1>{service.title}</h1>
+    {service.subtitle && <p class="subtitle">{service.subtitle}</p>}
+    <p class="lede">{service.lead}</p>
+  </div>
+</header>
+<section class="section">
+  <div class="wrap">
+    <ul class="card-grid">
+      {
+        service.highlights.map((item) => (
+          <li class="card">
+            <strong>{item.title}</strong>
+            <span>{item.text}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+{
+  service.sections.map((section) => (
+    <section class="section section-tight">
+      <div class="wrap narrow prose">
+        <h2>{section.heading}</h2>
+        {section.paragraphs.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+      </div>
+    </section>
+  ))
+}
+<section class="section">
+  <div class="wrap">
+    <h2>{service.stepsTitle}</h2>
+    <ol class="steps">
+      {
+        service.steps.map((step, index) => (
+          <li>
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            <strong>{step.title}</strong>
+            <p>{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+{showSla && <SlaTable dict={dict} />}
+<FaqList title={dict.home.faqTitle} faqs={service.faqs} />
+<section class="section">
+  <div class="wrap">
+    <h2>{dict.actions.allServices}</h2>
+    <ul class="card-grid">
+      {
+        related.map((item) => (
+          <li>
+            <ServiceCard dict={dict} code={code} slug={item} variant="related" />
+          </li>
+        ))
+      }
+    </ul>
+    <p class="btn-row">
+      <a class="btn btn-primary" href={contactHref}>{dict.actions.discuss}</a>
+    </p>
+  </div>
+</section>

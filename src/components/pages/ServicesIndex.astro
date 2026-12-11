@@ -1,0 +1,37 @@
+---
+import ServiceCard from '../ServiceCard.astro';
+import { serviceGroups } from '../../data/catalog';
+import type { Dict } from '../../content/types';
+
+interface Props {
+  dict: Dict;
+  code: string;
+}
+
+const { dict, code } = Astro.props;
+---
+
+<header class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">{dict.servicesIndex.eyebrow}</p>
+    <h1>{dict.servicesIndex.title}</h1>
+    <p class="lede">{dict.servicesIndex.lead}</p>
+  </div>
+</header>
+{
+  serviceGroups.map((group) => (
+    <section class="section">
+      <div class="wrap">
+        <h2>{dict.servicesIndex.groups[group.id].title}</h2>
+        <p class="lede">{dict.servicesIndex.groups[group.id].text}</p>
+        <ul class="card-grid">
+          {group.slugs.map((slug) => (
+            <li>
+              <ServiceCard dict={dict} code={code} slug={slug} variant="index" />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))
+}

@@ -1,0 +1,254 @@
+import type {
+  ActiveLocationId,
+  BrandId,
+  LocationId,
+  ServiceGroupId,
+  ServiceSlug,
+} from '../data/catalog';
+
+export interface Card {
+  title: string;
+  text: string;
+}
+
+export interface Faq {
+  q: string;
+  a: string;
+}
+
+export interface Step {
+  title: string;
+  text: string;
+}
+
+export interface ProseSection {
+  heading: string;
+  paragraphs: string[];
+}
+
+export interface ServiceCopy {
+  name: string;
+  menu: string;
+  seoTitle: string;
+  seoDescription: string;
+  eyebrow: string;
+  title: string;
+  subtitle?: string;
+  keywords?: string;
+  lead: string;
+  highlights: Card[];
+  sections: ProseSection[];
+  stepsTitle: string;
+  steps: Step[];
+  faqs: Faq[];
+}
+
+export interface BrandCopy {
+  name: string;
+  short: string;
+  heading: string;
+  text: string;
+  points: string[];
+}
+
+export interface LocationCopy {
+  name: string;
+  seoTitle: string;
+  seoDescription: string;
+  eyebrow: string;
+  title: string;
+  lead: string;
+  sections: ProseSection[];
+  faqs: Faq[];
+}
+
+export interface IntroVideoCopy {
+  eyebrow: string;
+  title: string;
+  lead: string;
+  pendingFile: string;
+  pendingYoutube: string;
+  play: string;
+  captions: string;
+}
+
+export interface Dict {
+  introVideo: IntroVideoCopy;
+  meta: {
+    siteName: string;
+    legalName: string;
+    description: string;
+  };
+  nav: {
+    primary: string;
+    services: string;
+    brands: string;
+    locations: string;
+    eosl: string;
+    about: string;
+    contact: string;
+    menu: string;
+    language: string;
+  };
+  actions: {
+    contact: string;
+    eosl: string;
+    allServices: string;
+    whatsapp: string;
+    discuss: string;
+  };
+  footer: {
+    blurb: string;
+    services: string;
+    company: string;
+    contact: string;
+    rights: string;
+    region: string;
+    legalLabel: string;
+  };
+  form: {
+    name: string;
+    company: string;
+    email: string;
+    phone: string;
+    topic: string;
+    message: string;
+    equipment: string;
+    city: string;
+    window: string;
+    submitInquiry: string;
+    submitEosl: string;
+    required: string;
+    honeypot: string;
+    deliveryNote: string;
+    turnstile: string;
+    topics: { value: string; label: string }[];
+  };
+  sla: {
+    heading: string;
+    intro: string;
+    package: string;
+    hours: string;
+    response: string;
+    rows: { code: string; hours: string; response: string }[];
+    footnote: string;
+  };
+  advantages: Card[];
+  home: {
+    seoTitle: string;
+    seoDescription: string;
+    eyebrow: string;
+    title: string;
+    lead: string;
+    lifecycleTitle: string;
+    lifecycleLead: string;
+    hkTitle: string;
+    hkLead: string;
+    whyTitle: string;
+    whyBody: string;
+    brandsTitle: string;
+    brandsLead: string;
+    audiencesTitle: string;
+    audiences: Card[];
+    caseEyebrow: string;
+    caseTitle: string;
+    caseBody: string;
+    faqTitle: string;
+    faqs: Faq[];
+    ctaTitle: string;
+    ctaBody: string;
+  };
+  servicesIndex: {
+    seoTitle: string;
+    seoDescription: string;
+    eyebrow: string;
+    title: string;
+    lead: string;
+    groups: Record<ServiceGroupId, { title: string; text: string }>;
+  };
+  services: Record<ServiceSlug, ServiceCopy>;
+  brandsPage: {
+    seoTitle: string;
+    seoDescription: string;
+    eyebrow: string;
+    title: string;
+    lead: string;
+    jump: string;
+    disclaimer: string;
+  };
+  brands: Record<BrandId, BrandCopy>;
+  locationsIndex: {
+    seoTitle: string;
+    seoDescription: string;
+    eyebrow: string;
+    title: string;
+    lead: string;
+    activeLabel: string;
+    plannedLabel: string;
+    plannedNote: string;
+    view: string;
+  };
+  marketNames: Record<LocationId, string>;
+  locations: Record<ActiveLocationId, LocationCopy>;
+  eosl: {
+    seoTitle: string;
+    seoDescription: string;
+    eyebrow: string;
+    title: string;
+    lead: string;
+    points: Card[];
+    expectTitle: string;
+    expect: string[];
+    formTitle: string;
+    formLead: string;
+    faqs: Faq[];
+  };
+  about: {
+    seoTitle: string;
+    seoDescription: string;
+    eyebrow: string;
+    title: string;
+    lead: string;
+    jvTitle: string;
+    jvBody: string;
+    visionTitle: string;
+    vision: string;
+    missionTitle: string;
+    mission: string;
+    valuesTitle: string;
+    values: Card[];
+    audiencesTitle: string;
+    audiences: Card[];
+    pathTitle: string;
+    pathLead: string;
+    path: Step[];
+    regionTitle: string;
+    regionBody: string;
+    caseEyebrow: string;
+    caseTitle: string;
+    caseBody: string;
+  };
+  contact: {
+    seoTitle: string;
+    seoDescription: string;
+    eyebrow: string;
+    title: string;
+    lead: string;
+    directTitle: string;
+    emailLabel: string;
+    phoneLabel: string;
+    addressLabel: string;
+    reply: string;
+  };
+  notFound: {
+    title: string;
+    body: string;
+    home: string;
+  };
+  crumbs: {
+    home: string;
+    services: string;
+    locations: string;
+    brands: string;
+  };
+}

@@ -1,0 +1,24 @@
+---
+import ContactPage from '../../components/pages/ContactPage.astro';
+import Base from '../../layouts/Base.astro';
+import { loadLocale, localePaths } from '../../i18n/load';
+
+export function getStaticPaths() {
+  return localePaths();
+}
+
+const page = loadLocale(Astro.params.locale);
+---
+
+<Base
+  dict={page.dict}
+  code={page.code}
+  localePath={page.localePath}
+  htmlLang={page.htmlLang}
+  ogLocale={page.ogLocale}
+  title={page.dict.contact.seoTitle}
+  description={page.dict.contact.seoDescription}
+  crumbs={[{ name: page.dict.nav.contact, path: 'contact' }]}
+>
+  <ContactPage dict={page.dict} localePath={page.localePath} />
+</Base>

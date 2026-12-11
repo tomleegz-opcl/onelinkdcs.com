@@ -1,0 +1,55 @@
+---
+import PageBanner from '../PageBanner.astro';
+import { activeLocationIds, locationIds } from '../../data/catalog';
+import type { Dict } from '../../content/types';
+import { hrefFor } from '../../i18n/href';
+
+interface Props {
+  dict: Dict;
+  code: string;
+}
+
+const { dict, code } = Astro.props;
+const planned = locationIds.filter((id) => !(activeLocationIds as readonly string[]).includes(id));
+---
+
+<PageBanner id="locations" locale={code} />
+<header class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">{dict.locationsIndex.eyebrow}</p>
+    <h1>{dict.locationsIndex.title}</h1>
+    <p class="lede">{dict.locationsIndex.lead}</p>
+  </div>
+</header>
+<section class="section">
+  <div class="wrap">
+    <h2>{dict.locationsIndex.activeLabel}</h2>
+    <ul class="card-grid">
+      {
+        activeLocationIds.map((id) => (
+          <li>
+            <a class="card" href={hrefFor(code, `locations/${id}`)}>
+              <strong>{dict.marketNames[id]}</strong>
+              <span>{dict.locations[id].lead}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <h2>{dict.locationsIndex.plannedLabel}</h2>
+    <ul class="card-grid">
+      {
+        planned.map((id) => (
+          <li class="card">
+            <strong>{dict.marketNames[id]}</strong>
+            <span>{dict.locationsIndex.plannedNote}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,32 @@
+---
+import LocationPage from '../../../components/pages/LocationPage.astro';
+import Base from '../../../layouts/Base.astro';
+import { isActiveLocation } from '../../../data/catalog';
+import { loadLocale, locationPaths } from '../../../i18n/load';
+
+export function getStaticPaths() {
+  return locationPaths();
+}
+
+const page = loadLocale(Astro.params.locale);
+const slug = Astro.params.slug;
+if (!isActiveLocation(slug)) throw new Error('Unknown location');
+const location = page.dict.locations[slug];
+---
+
+<Base
+  dict={page.dict}
+  code={page.code}
+  localePath={page.localePath}
+  htmlLang={page.htmlLang}
+  ogLocale={page.ogLocale}
+  title={location.seoTitle}
+  description={location.seoDescription}
+  crumbs={[
+    { name: page.dict.crumbs.locations, path: 'locations' },
+    { name: location.name, path: `locations/${slug}` },
+  ]}
+  faqs={location.faqs}
+>
+  <LocationPage dict={page.dict} code={page.code} slug={slug} />
+</Base>

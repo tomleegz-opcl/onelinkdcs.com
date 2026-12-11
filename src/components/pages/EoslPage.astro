@@ -1,0 +1,52 @@
+---
+import FaqList from '../FaqList.astro';
+import PageBanner from '../PageBanner.astro';
+import InquiryForm from '../InquiryForm.astro';
+import type { Dict } from '../../content/types';
+
+interface Props {
+  dict: Dict;
+  localePath: string;
+}
+
+const { dict, localePath } = Astro.props;
+---
+
+<PageBanner id="eosl-health-check" locale={localePath} />
+<header class="page-hero">
+  <div class="wrap narrow">
+    <p class="eyebrow">{dict.eosl.eyebrow}</p>
+    <h1>{dict.eosl.title}</h1>
+    <p class="lede">{dict.eosl.lead}</p>
+  </div>
+</header>
+<section class="section">
+  <div class="wrap">
+    <ul class="card-grid">
+      {
+        dict.eosl.points.map((item) => (
+          <li class="card">
+            <strong>{item.title}</strong>
+            <span>{item.text}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+<section class="section section-tight">
+  <div class="wrap split">
+    <div>
+      <h2>{dict.eosl.expectTitle}</h2>
+      <ul class="plain">
+        {dict.eosl.expect.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+    <div>
+      <h2>{dict.eosl.formTitle}</h2>
+      <p>{dict.eosl.formLead}</p>
+      <InquiryForm dict={dict} localePath={localePath} variant="eosl" idPrefix="eosl" />
+    </div>
+  </div>
+</section>
+<FaqList title={dict.home.faqTitle} faqs={dict.eosl.faqs} />

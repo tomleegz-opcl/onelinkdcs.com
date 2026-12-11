@@ -1,0 +1,27 @@
+---
+import { withBase } from '../config';
+import { altFor, images, type ImageId } from '../data/images';
+
+interface Props {
+  id: ImageId;
+  locale: string;
+  /** The first picture on a page. Later pictures stay lazy. */
+  eager?: boolean;
+  short?: boolean;
+}
+
+const { id, locale, eager = true, short = false } = Astro.props;
+const image = images[id];
+---
+
+<div class:list={['banner', { 'banner-short': short }]}>
+  <img
+    src={withBase(image.src)}
+    alt={altFor(id, locale)}
+    width={image.width}
+    height={image.height}
+    loading={eager ? 'eager' : 'lazy'}
+    decoding="async"
+    fetchpriority={eager ? 'high' : undefined}
+  />
+</div>

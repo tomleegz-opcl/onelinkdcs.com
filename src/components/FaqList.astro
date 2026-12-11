@@ -1,0 +1,26 @@
+---
+import type { Faq } from '../content/types';
+
+interface Props {
+  title: string;
+  faqs: Faq[];
+}
+
+const { title, faqs } = Astro.props;
+---
+
+<section class="section" aria-labelledby="faq-heading">
+  <div class="wrap">
+    <h2 id="faq-heading">{title}</h2>
+    <div class="faqs">
+      {
+        faqs.map((faq) => (
+          <details>
+            <summary>{faq.q}</summary>
+            <p>{faq.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

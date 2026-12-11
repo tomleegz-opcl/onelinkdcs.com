@@ -1,0 +1,57 @@
+---
+import { serviceSlugs } from '../data/catalog';
+import type { Dict } from '../content/types';
+import { withBase } from '../config';
+import { hrefFor } from '../i18n/href';
+
+interface Props {
+  dict: Dict;
+  code: string;
+}
+
+const { dict, code } = Astro.props;
+const year = 2026;
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="logo logo-reverse" href={hrefFor(code, '')}>
+        <img src={withBase('/brand/logo-lockup-reverse.svg')} alt="ONE LINK" width="180" height="44" />
+      </a>
+      <p>{dict.footer.blurb}</p>
+      <p class="fine">{dict.footer.legalLabel}: {dict.meta.legalName}</p>
+    </div>
+    <div>
+      <h2>{dict.footer.services}</h2>
+      <ul>
+        {
+          serviceSlugs.map((slug) => (
+            <li>
+              <a href={hrefFor(code, `services/${slug}`)}>{dict.services[slug].name}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div>
+      <h2>{dict.footer.company}</h2>
+      <ul>
+        <li><a href={hrefFor(code, 'about')}>{dict.nav.about}</a></li>
+        <li><a href={hrefFor(code, 'brands')}>{dict.nav.brands}</a></li>
+        <li><a href={hrefFor(code, 'locations')}>{dict.nav.locations}</a></li>
+        <li><a href={hrefFor(code, 'eosl-health-check')}>{dict.nav.eosl}</a></li>
+        <li><a href={hrefFor(code, 'contact')}>{dict.nav.contact}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>{dict.footer.contact}</h2>
+      <p>[EMAIL]</p>
+      <p>[PHONE]</p>
+      <p>{dict.footer.region}</p>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <p>© {year} {dict.footer.rights}</p>
+  </div>
+</footer>

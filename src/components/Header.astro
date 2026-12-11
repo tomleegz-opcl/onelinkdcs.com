@@ -1,0 +1,104 @@
+---
+import { serviceSlugs } from '../data/catalog';
+import type { Dict } from '../content/types';
+import { basePath, withBase } from '../config';
+import { hrefFor } from '../i18n/href';
+import { localeDefs } from '../i18n/locales';
+
+interface Props {
+  dict: Dict;
+  code: string;
+  localePath: string;
+}
+
+const { dict, code, localePath } = Astro.props;
+const here = Astro.url.pathname;
+const rest = here
+  .split('/')
+  .filter(Boolean)
+  .slice(basePath.split('/').filter(Boolean).length + 1)
+  .join('/');
+
+const home = hrefFor(code, '');
+const services = hrefFor(code, 'services');
+const brands = hrefFor(code, 'brands');
+const locations = hrefFor(code, 'locations');
+const eosl = hrefFor(code, 'eosl-health-check');
+const about = hrefFor(code, 'about');
+const contact = hrefFor(code, 'contact');
+
+function current(href: string, prefix = false) {
+  if (prefix) return here === href || here.startsWith(href);
+  return here === href;
+}
+---
+
+<a class="skip" href="#content">{dict.nav.primary}</a>
+<header class="site-header">
+  <div class="utility">
+    <div class="wrap utility-row">
+      <p>{dict.footer.region}</p>
+      <nav aria-label={dict.nav.language}>
+        <ul class="lang">
+          {
+            localeDefs.map((locale) => {
+              const href = hrefFor(locale.code, rest);
+              const active = locale.path === localePath;
+              return (
+                <li>
+                  <a href={href} hreflang={locale.hreflang} lang={locale.htmlLang} aria-current={active ? 'true' : undefined} aria-label={locale.switchLabel}>
+                    {locale.label}
+                  </a>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </nav>
+    </div>
+  </div>
+  <div class="wrap header-row">
+    <a class="logo" href={home}>
+      <img src={withBase('/brand/logo-lockup.svg')} alt="ONE LINK" width="196" height="48" />
+    </a>
+    <nav class="nav-desktop" aria-label={dict.nav.primary}>
+      <div class="nav-item">
+        <a href={services} aria-current={current(services, true) ? 'page' : undefined}>{dict.nav.services}</a>
+        <div class="nav-sub">
+          <ul>
+            {
+              serviceSlugs.map((slug) => (
+                <li>
+                  <a href={hrefFor(code, `services/${slug}`)}>{dict.services[slug].menu}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+      <a href={brands} aria-current={current(brands) ? 'page' : undefined}>{dict.nav.brands}</a>
+      <a href={locations} aria-current={current(locations, true) ? 'page' : undefined}>{dict.nav.locations}</a>
+      <a href={eosl} aria-current={current(eosl) ? 'page' : undefined}>{dict.nav.eosl}</a>
+      <a href={about} aria-current={current(about) ? 'page' : undefined}>{dict.nav.about}</a>
+      <a class="nav-cta" href={contact}>{dict.nav.contact}</a>
+    </nav>
+    <details class="nav-drawer">
+      <summary>{dict.nav.menu}</summary>
+      <nav aria-label={dict.nav.primary}>
+        <a href={services}>{dict.nav.services}</a>
+        {
+          serviceSlugs.map((slug) => (
+            <a class="sub" href={hrefFor(code, `services/${slug}`)}>
+              {dict.services[slug].menu}
+            </a>
+          ))
+        }
+        <a href={brands}>{dict.nav.brands}</a>
+        <a href={locations}>{dict.nav.locations}</a>
+        <a href={eosl}>{dict.nav.eosl}</a>
+        <a href={about}>{dict.nav.about}</a>
+        <a href={contact}>{dict.nav.contact}</a>
+      </nav>
+    </details>
+  </div>
+</header>

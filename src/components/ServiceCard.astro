@@ -1,0 +1,36 @@
+---
+import { withBase } from '../config';
+import { altFor, serviceImage } from '../data/images';
+import type { ServiceSlug } from '../data/catalog';
+import type { Dict } from '../content/types';
+import { hrefFor } from '../i18n/href';
+
+interface Props {
+  dict: Dict;
+  code: string;
+  slug: ServiceSlug;
+  variant?: 'home' | 'index' | 'related';
+}
+
+const { dict, code, slug, variant = 'index' } = Astro.props;
+const service = dict.services[slug];
+const image = serviceImage(slug);
+---
+
+<a class="card card-media" href={hrefFor(code, `services/${slug}`)}>
+  <img
+    class="card-thumb"
+    src={withBase(image.src)}
+    alt={altFor(image.id, code)}
+    width={image.width}
+    height={image.height}
+    loading="lazy"
+    decoding="async"
+  />
+  <span class="card-copy">
+    {variant !== 'related' && <span class="eyebrow">{service.eyebrow}</span>}
+    <strong>{service.name}</strong>
+    {variant === 'home' && service.subtitle && <span class="card-sub">{service.subtitle}</span>}
+    <span class="card-lead">{variant === 'related' ? service.menu : service.lead}</span>
+  </span>
+</a>

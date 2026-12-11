@@ -1,0 +1,45 @@
+---
+import { absoluteUrl, isTestDeploy, withBase } from '../config';
+import { localeDefs, defaultLocalePath } from '../i18n/locales';
+
+const pages = localeDefs.map((locale) => ({
+  ...locale,
+  href: absoluteUrl(`/${locale.path}/`),
+  local: withBase(`/${locale.path}/`),
+}));
+const primary = pages.find((locale) => locale.path === defaultLocalePath) ?? pages[0];
+---
+
+<!doctype html>
+<html lang={primary.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <title>ONE LINK</title>
+    <link rel="canonical" href={primary.href} />
+    {pages.map((locale) => <link rel="alternate" hreflang={locale.hreflang} href={locale.href} />)}
+    <link rel="alternate" hreflang="x-default" href={primary.href} />
+    <meta name="robots" content={isTestDeploy ? 'noindex, nofollow' : 'noindex'} />
+    <meta http-equiv="refresh" content={`0;url=${primary.local}`} />
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <script is:inline define:vars={{ target: primary.local }}>
+      location.replace(target);
+    </script>
+  </head>
+  <body>
+    <p>
+      <a href={primary.local}><img src={withBase('/brand/logo-lockup.svg')} alt="ONE LINK" width="168" height="44" /></a>
+    </p>
+    <p>
+      {
+        pages.map((locale, index) => (
+          <>
+            {index > 0 && ' · '}
+            <a href={locale.local} lang={locale.htmlLang}>
+              {locale.switchLabel}
+            </a>
+          </>
+        ))
+      }
+    </p>
+  </body>
+</html>

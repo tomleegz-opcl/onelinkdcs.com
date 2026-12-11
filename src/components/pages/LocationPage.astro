@@ -1,0 +1,58 @@
+---
+import FaqList from '../FaqList.astro';
+import PageBanner from '../PageBanner.astro';
+import SlaTable from '../SlaTable.astro';
+import type { ActiveLocationId } from '../../data/catalog';
+import type { Dict } from '../../content/types';
+import { hrefFor } from '../../i18n/href';
+
+interface Props {
+  dict: Dict;
+  code: string;
+  slug: ActiveLocationId;
+}
+
+const { dict, code, slug } = Astro.props;
+const location = dict.locations[slug];
+---
+
+{slug === 'hong-kong' && <PageBanner id="about" locale={code} />}
+<header class="page-hero">
+  <div class="wrap narrow">
+    <p class="eyebrow">{location.eyebrow}</p>
+    <h1>{location.title}</h1>
+    <p class="lede">{location.lead}</p>
+  </div>
+</header>
+{
+  location.sections.map((section) => (
+    <section class="section section-tight">
+      <div class="wrap narrow prose">
+        <h2>{section.heading}</h2>
+        {section.paragraphs.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+      </div>
+    </section>
+  ))
+}
+<SlaTable dict={dict} />
+<section class="section">
+  <div class="wrap narrow">
+    <ul class="card-grid">
+      {
+        dict.advantages.map((item) => (
+          <li class="card">
+            <strong>{item.title}</strong>
+            <span>{item.text}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="btn-row">
+      <a class="btn btn-primary" href={hrefFor(code, 'contact')}>{dict.actions.contact}</a>
+      <a class="btn btn-ghost dark" href={hrefFor(code, 'eosl-health-check')}>{dict.actions.eosl}</a>
+    </p>
+  </div>
+</section>
+<FaqList title={dict.home.faqTitle} faqs={location.faqs} />

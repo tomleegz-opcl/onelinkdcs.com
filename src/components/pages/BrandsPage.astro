@@ -1,0 +1,61 @@
+---
+import PageBanner from '../PageBanner.astro';
+import { brandIds } from '../../data/catalog';
+import type { Dict } from '../../content/types';
+import { hrefFor } from '../../i18n/href';
+
+interface Props {
+  dict: Dict;
+  code: string;
+}
+
+const { dict, code } = Astro.props;
+---
+
+<PageBanner id="brands" locale={code} />
+<header class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">{dict.brandsPage.eyebrow}</p>
+    <h1>{dict.brandsPage.title}</h1>
+    <p class="lede">{dict.brandsPage.lead}</p>
+    <p>{dict.brandsPage.disclaimer}</p>
+    <h2 class="jump-label">{dict.brandsPage.jump}</h2>
+    <ul class="jump">
+      {
+        brandIds.map((id) => (
+          <li>
+            <a href={`#${id}`}>{dict.brands[id].name}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</header>
+<div class="wrap brand-list">
+  {
+    brandIds.map((id) => {
+      const brand = dict.brands[id];
+      return (
+        <section id={id} class="brand-block" aria-labelledby={`${id}-title`}>
+          <p class="eyebrow">{brand.short}</p>
+          <h2 id={`${id}-title`}>{brand.heading}</h2>
+          <p>{brand.text}</p>
+          <ul>
+            {brand.points.map((point) => (
+              <li>{point}</li>
+            ))}
+          </ul>
+          <p>
+            <a href={hrefFor(code, 'services/maintenance-and-spare-parts')}>{dict.services['maintenance-and-spare-parts'].name}</a>
+          </p>
+        </section>
+      );
+    })
+  }
+</div>
+<section class="cta">
+  <div class="wrap">
+    <h2>{dict.actions.discuss}</h2>
+    <a class="btn btn-primary" href={hrefFor(code, 'contact')}>{dict.actions.contact}</a>
+  </div>
+</section>

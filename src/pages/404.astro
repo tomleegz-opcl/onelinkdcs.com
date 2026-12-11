@@ -1,0 +1,35 @@
+---
+import { isTestDeploy, withBase } from '../config';
+---
+
+<!doctype html>
+<html lang="zh-HK">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>找不到頁面 | ONE LINK</title>
+    <meta name="robots" content={isTestDeploy ? 'noindex, nofollow' : 'noindex'} />
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+  </head>
+  <body>
+    <main>
+      <p>
+        <img
+          src={withBase('/images/home-hero.webp')}
+          alt="深藍燈光下的數據中心機房，一排排伺服器機櫃延伸至遠處"
+          width="2400"
+          height="1350"
+          style="width:min(40rem,100%);aspect-ratio:16/7;object-fit:cover;display:block"
+        />
+      </p>
+      <p><img src={withBase('/brand/logo-lockup.svg')} alt="ONE LINK" width="180" height="44" /></p>
+      <h1>這個頁面不在本網站。</h1>
+      <p>该页面不在本网站。 That page is not on this site.</p>
+      <p>
+        <a href={withBase('/zh-hk/')}>繁體中文</a>
+        · <a href={withBase('/zh-cn/')}>简体中文</a>
+        · <a href={withBase('/en/')}>English</a>
+      </p>
+    </main>
+  </body>
+</html>

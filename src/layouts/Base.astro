@@ -1,0 +1,146 @@
+---
+import '../styles/global.css';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import type { Dict, Faq } from '../content/types';
+import { localeDefs } from '../i18n/locales';
+import { absoluteUrl, basePath, isTestDeploy, siteUrl, withBase } from '../config';
+import { altFor } from '../data/images';
+import { breadcrumbNode, faqNode, graph, jsonLdScript, organizationNode, serviceNode } from '../lib/jsonld';
+
+interface Crumb {
+  name: string;
+  path: string;
+}
+
+interface Props {
+  dict: Dict;
+  code: string;
+  localePath: string;
+  htmlLang: string;
+  ogLocale: string;
+  title: string;
+  description: string;
+  keywords?: string;
+  crumbs?: Crumb[];
+  faqs?: Faq[];
+  service?: { name: string; description: string; serviceType: string };
+}
+
+const {
+  dict,
+  code,
+  localePath,
+  htmlLang,
+  ogLocale,
+  title,
+  description,
+  keywords,
+  crumbs = [],
+  faqs = [],
+  service,
+} = Astro.props;
+
+function withSlash(pathname: string) {
+  return pathname.endsWith('/') ? pathname : `${pathname}/`;
+}
+
+function swap(pathname: string, target: string) {
+  const parts = pathname.split('/');
+  const localeIndex = basePath.split('/').filter(Boolean).length + 1;
+  if (parts.length > localeIndex) parts[localeIndex] = target;
+  return withSlash(parts.join('/') || '/');
+}
+
+const pathname = withBase(withSlash(new URL(Astro.url.pathname, siteUrl).pathname));
+const canonical = new URL(pathname, `${siteUrl}/`).href;
+const alternates = localeDefs.map((locale) => ({
+  hreflang: locale.hreflang,
+  href: new URL(swap(pathname, locale.path), `${siteUrl}/`).href,
+}));
+const xDefault = alternates.find((item) => item.hreflang === 'zh-HK')?.href ?? canonical;
+const homeUrl = absoluteUrl(`/${localePath}/`);
+const crumbItems = [
+  { name: dict.crumbs.home, url: homeUrl },
+  ...crumbs.map((crumb) => ({
+    name: crumb.name,
+    url: absoluteUrl(`/${localePath}/${crumb.path.replace(/^\/+|\/+$/g, '')}/`),
+  })),
+];
+const nodes: object[] = [
+  organizationNode(dict.meta.description),
+  {
+    '@type': 'WebPage',
+    name: title,
+    description,
+    url: canonical,
+    inLanguage: htmlLang,
+    isPartOf: { '@id': `${absoluteUrl('/')}#organization` },
+  },
+  breadcrumbNode(crumbItems),
+];
+if (faqs.length) nodes.push(faqNode(faqs));
+if (service) nodes.push(serviceNode({ ...service, url: canonical }));
+const otherOg = localeDefs.filter((locale) => locale.ogLocale !== ogLocale);
+---
+
+<!doctype html>
+<html lang={htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {keywords && <meta name="keywords" content={keywords} />}
+    <link rel="canonical" href={canonical} />
+    {alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
+    <link rel="alternate" hreflang="x-default" href={xDefault} />
+    <meta name="robots" content={isTestDeploy ? 'noindex, nofollow' : 'index, follow'} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={dict.meta.siteName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={ogLocale} />
+    {otherOg.map((locale) => <meta property="og:locale:alternate" content={locale.ogLocale} />)}
+    <meta property="og:image" content={absoluteUrl('/og.png')} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={altFor('home-hero', localePath)} />
+    <meta name="theme-color" content="#121a21" />
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={withBase('/favicon-32.png')} type="image/png" sizes="32x32" />
+    <link rel="icon" href={withBase('/favicon-16.png')} type="image/png" sizes="16x16" />
+    <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
+    <script type="application/ld+json" set:html={jsonLdScript(graph(nodes))} />
+  </head>
+  <body>
+    <Header dict={dict} code={code} localePath={localePath} />
+    {
+      crumbs.length > 0 && (
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <div class="wrap">
+            <ol>
+              <li>
+                <a href={withBase(`/${localePath}/`)}>{dict.crumbs.home}</a>
+              </li>
+              {crumbs.map((crumb, index) => (
+                <li>
+                  {index === crumbs.length - 1 ? (
+                    <span aria-current="page">{crumb.name}</span>
+                  ) : (
+                    <a href={withBase(`/${localePath}/${crumb.path.replace(/^\/+|\/+$/g, '')}/`)}>{crumb.name}</a>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </div>
+        </nav>
+      )
+    }
+    <main id="content">
+      <slot />
+    </main>
+    <Footer dict={dict} code={code} />
+  </body>
+</html>

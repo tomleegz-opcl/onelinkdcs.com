@@ -1,0 +1,158 @@
+---
+import FaqList from '../FaqList.astro';
+import IntroVideo from '../IntroVideo.astro';
+import ServiceCard from '../ServiceCard.astro';
+import { serviceGroups, brandIds } from '../../data/catalog';
+import { altFor, images } from '../../data/images';
+import type { Dict } from '../../content/types';
+import { withBase } from '../../config';
+import { hrefFor } from '../../i18n/href';
+
+interface Props {
+  dict: Dict;
+  code: string;
+  localePath: string;
+}
+
+const { dict, code, localePath } = Astro.props;
+---
+
+<section class="hero">
+  <img
+    class="hero-bg"
+    src={withBase(images['home-hero'].src)}
+    alt={altFor('home-hero', localePath)}
+    width={images['home-hero'].width}
+    height={images['home-hero'].height}
+    loading="eager"
+    decoding="async"
+    fetchpriority="high"
+  />
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="eyebrow light">{dict.home.eyebrow}</p>
+      <h1>{dict.home.title}</h1>
+      <p class="lede light">{dict.home.lead}</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href={hrefFor(code, 'contact')}>{dict.actions.contact}</a>
+        <a class="btn btn-ghost" href={hrefFor(code, 'services')}>{dict.actions.allServices}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<IntroVideo dict={dict} localePath={localePath} id="home-intro" />
+
+<section class="section">
+  <div class="wrap">
+    <h2>{dict.home.lifecycleTitle}</h2>
+    <p class="lede">{dict.home.lifecycleLead}</p>
+    {
+      serviceGroups.map((group) => (
+        <div class="group">
+          <h3>{dict.servicesIndex.groups[group.id].title}</h3>
+          <ul class="card-grid">
+            {group.slugs.map((slug) => (
+              <li>
+                <ServiceCard dict={dict} code={code} slug={slug} variant="home" />
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<section class="image-band">
+  <img
+    src={withBase(images.about.src)}
+    alt={altFor('about', localePath)}
+    width={images.about.width}
+    height={images.about.height}
+    loading="lazy"
+    decoding="async"
+  />
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>{dict.home.hkTitle}</h2>
+    <p class="lede light">{dict.home.hkLead}</p>
+    <ul class="card-grid">
+      {
+        dict.advantages.map((item) => (
+          <li class="card card-dark">
+            <strong>{item.title}</strong>
+            <span>{item.text}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="btn-row">
+      <a class="btn btn-primary" href={hrefFor(code, 'locations/hong-kong')}>{dict.locationsIndex.view}</a>
+      <a class="btn btn-ghost" href={hrefFor(code, 'eosl-health-check')}>{dict.actions.eosl}</a>
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>{dict.home.brandsTitle}</h2>
+    <p class="lede">{dict.home.brandsLead}</p>
+    <ul class="brand-grid">
+      {
+        brandIds.map((id) => (
+          <li>
+            <a href={`${hrefFor(code, 'brands')}#${id}`}>
+              <strong>{dict.brands[id].name}</strong>
+              <span>{dict.brands[id].short}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap narrow prose">
+    <h2>{dict.home.whyTitle}</h2>
+    <p>{dict.home.whyBody}</p>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="wrap">
+    <h2>{dict.home.audiencesTitle}</h2>
+    <ul class="card-grid four">
+      {
+        dict.home.audiences.map((item) => (
+          <li class="card">
+            <strong>{item.title}</strong>
+            <span>{item.text}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap narrow">
+    <p class="eyebrow">{dict.home.caseEyebrow}</p>
+    <h2>{dict.home.caseTitle}</h2>
+    <p>{dict.home.caseBody}</p>
+  </div>
+</section>
+
+<FaqList title={dict.home.faqTitle} faqs={dict.home.faqs} />
+
+<section class="cta">
+  <div class="wrap">
+    <h2>{dict.home.ctaTitle}</h2>
+    <p>{dict.home.ctaBody}</p>
+    <a class="btn btn-primary" href={hrefFor(code, 'contact')}>{dict.actions.discuss}</a>
+  </div>
+</section>

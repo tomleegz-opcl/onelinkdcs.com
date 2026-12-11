@@ -1,0 +1,82 @@
+---
+import { absoluteUrl, introVideoMode, introVideos, safeYoutubeId, withBase, type IntroTrack } from '../config';
+import type { Dict } from '../content/types';
+import { publicAssetExists } from '../lib/public-file';
+import { jsonLdScript } from '../lib/jsonld';
+
+interface Props {
+  dict: Dict;
+  localePath: string;
+  id?: string;
+}
+
+const { dict, localePath, id = 'intro' } = Astro.props;
+const copy = dict.introVideo;
+const track: IntroTrack = localePath === 'zh-cn' ? 'cmn' : localePath === 'en' ? 'en' : 'yue';
+const media = introVideos[track];
+const fileReady = publicAssetExists(media.src);
+const youtubeId = safeYoutubeId(media.youtubeId);
+const inLanguage = track === 'en' ? 'en' : track === 'yue' ? 'yue' : 'zh-CN';
+
+const videoObject =
+  introVideoMode === 'file' && fileReady
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'VideoObject',
+        name: copy.title,
+        description: copy.lead,
+        thumbnailUrl: absoluteUrl(media.poster),
+        contentUrl: absoluteUrl(media.src),
+        embedUrl: absoluteUrl(Astro.url.pathname),
+        inLanguage,
+        uploadDate: '2026-12-11',
+        ...(media.duration ? { duration: media.duration } : {}),
+      }
+    : null;
+---
+
+<section class="intro-video" aria-labelledby={`${id}-title`}>
+  <div class="wrap">
+    <p class="eyebrow">{copy.eyebrow}</p>
+    <h2 id={`${id}-title`}>{copy.title}</h2>
+    <p class="lede">{copy.lead}</p>
+    <div class="video-frame">
+      {
+        introVideoMode === 'youtube' && youtubeId ? (
+          <div class="yt-slot">
+            <button type="button" class="yt-facade" data-yt-play data-yt-id={youtubeId} data-yt-title={copy.title}>
+              <img src={withBase(media.poster)} alt="" width="1280" height="720" />
+              <span>{copy.play}</span>
+            </button>
+          </div>
+        ) : (
+          <video controls preload="metadata" playsinline poster={withBase(media.poster)} width="1280" height="720">
+            <source src={withBase(media.src)} type="video/mp4" />
+            <track kind="captions" src={withBase(media.captions)} srclang={track === 'cmn' ? 'zh-CN' : track} label={copy.captions} />
+          </video>
+        )
+      }
+    </div>
+    {introVideoMode === 'file' && !fileReady && <p class="video-pending">{copy.pendingFile}</p>}
+    {introVideoMode === 'youtube' && !youtubeId && <p class="video-pending">{copy.pendingYoutube}</p>}
+  </div>
+</section>
+{videoObject && <script type="application/ld+json" set:html={jsonLdScript(videoObject)} />}
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-yt-play]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const id = button.getAttribute('data-yt-id');
+      if (!id || !/^[A-Za-z0-9_-]{6,20}$/.test(id)) return;
+      const iframe = document.createElement('iframe');
+      iframe.title = button.getAttribute('data-yt-title') || 'ONE LINK';
+      iframe.src = `https://www.youtube-nocookie.com/embed/${id}?rel=0`;
+      iframe.allow = 'picture-in-picture; fullscreen';
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      iframe.setAttribute('loading', 'lazy');
+      button.hidden = true;
+      button.parentElement?.append(iframe);
+    });
+  });
+</script>
