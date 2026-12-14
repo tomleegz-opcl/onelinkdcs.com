@@ -94,9 +94,9 @@ const alts: Record<ImageId, Record<LocaleKey, string>> = {
     en: "Engineer's hand holding a tablet showing health-check gauges in front of older server racks",
   },
   brands: {
-    'zh-hk': '多品牌伺服器、儲存及網絡設備的前面板組合',
-    'zh-cn': '多品牌服务器、存储及网络设备的前面板组合',
-    en: 'Front panels of a multi-vendor mix of server, storage and network equipment',
+    'zh-hk': '數據中心機房內的 IT 伺服器機櫃，以及 UPS、配電設備與精密空調',
+    'zh-cn': '数据中心机房内的 IT 服务器机柜，以及 UPS、配电设备与精密空调',
+    en: 'Data centre hall with IT server racks together with UPS, power distribution and precision air conditioning',
   },
   contact: {
     'zh-hk': '柔和虛化的藍色數據中心走廊',

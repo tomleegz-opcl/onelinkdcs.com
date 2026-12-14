@@ -50,10 +50,41 @@ export const brandIds = [
 
 export type BrandId = (typeof brandIds)[number];
 
-/** Power and cooling brands. Separate from the IT equipment list. */
-export const facilityBrandIds = ['vertiv', 'schneider-apc', 'eaton', 'huawei-digital-power'] as const;
+/** Infrastructure brands, grouped. Separate from the IT equipment list. */
+export const facilityBrandGroups = [
+  {
+    id: 'ups-power',
+    ids: [
+      'vertiv',
+      'schneider-apc',
+      'eaton',
+      'huawei-digital-power',
+      'delta',
+      'abb',
+      'socomec',
+      'riello',
+      'legrand',
+    ],
+  },
+  {
+    id: 'precision-cooling',
+    ids: ['stulz', 'mitsubishi-electric', 'daikin', 'envicool', 'airedale', 'rittal'],
+  },
+  {
+    id: 'diesel-generators',
+    ids: ['cummins', 'caterpillar', 'mtu', 'kohler', 'perkins'],
+  },
+] as const;
 
-export type FacilityBrandId = (typeof facilityBrandIds)[number];
+export type FacilityBrandGroupId = (typeof facilityBrandGroups)[number]['id'];
+export type FacilityBrandId = (typeof facilityBrandGroups)[number]['ids'][number];
+
+export const facilityBrandIds = facilityBrandGroups.flatMap((group) => group.ids) as readonly FacilityBrandId[];
+
+/** A short home strip. The full lists live on the Brands page. */
+export const homeBrandIds = ['cisco', 'huawei', 'h3c', 'dell', 'lenovo', 'fortinet'] as const satisfies readonly BrandId[];
+
+export const homeFacilityBrandIds = ['vertiv', 'schneider-apc', 'stulz', 'daikin', 'cummins', 'caterpillar'] as const satisfies readonly FacilityBrandId[];
 
 export const locationIds = [
   'hong-kong',

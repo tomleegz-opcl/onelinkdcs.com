@@ -285,6 +285,8 @@ th { font-weight: 680; }
 .jump a { display: inline-block; border: 1px solid var(--line); padding: 0.25rem 0.55rem; text-decoration: none; background: var(--paper-2); color: var(--ink); }
 .jump-label { font-size: 0.95rem; margin-top: 1.2rem; }
 .brand-list { display: grid; gap: 1rem; padding-bottom: 2rem; }
+.brand-subgroup { margin-top: 1.4rem; }
+.brand-subgroup h3 { margin: 0 0 0.2rem; font-size: 1.05rem; }
 .brand-block { scroll-margin-top: 6rem; }
 .brand-block ul { margin: 0.2rem 0 0.6rem; }
 

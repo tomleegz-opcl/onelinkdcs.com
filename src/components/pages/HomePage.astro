@@ -2,7 +2,7 @@
 import FaqList from '../FaqList.astro';
 import IntroVideo from '../IntroVideo.astro';
 import ServiceCard from '../ServiceCard.astro';
-import { serviceGroups, brandIds, facilityBrandIds } from '../../data/catalog';
+import { serviceGroups, homeBrandIds, homeFacilityBrandIds } from '../../data/catalog';
 import { altFor, images } from '../../data/images';
 import type { Dict } from '../../content/types';
 import { withBase } from '../../config';
@@ -103,26 +103,28 @@ const { dict, code, localePath } = Astro.props;
     <p class="lede">{dict.home.brandsLead}</p>
     <ul class="brand-grid">
       {
-        brandIds.map((id) => (
+        homeBrandIds.map((id) => (
           <li>
             <a href={`${hrefFor(code, 'brands')}#${id}`}>
               <strong>{dict.brands[id].name}</strong>
-              {dict.brands[id].short && <span>{dict.brands[id].short}</span>}
             </a>
           </li>
         ))
       }
       {
-        facilityBrandIds.map((id) => (
+        homeFacilityBrandIds.map((id) => (
           <li>
             <a href={`${hrefFor(code, 'brands')}#${id}`}>
               <strong>{dict.facilityBrands[id].name}</strong>
-              <span>{dict.facilityBrands[id].short}</span>
+              {dict.facilityBrands[id].short && <span>{dict.facilityBrands[id].short}</span>}
             </a>
           </li>
         ))
       }
     </ul>
+    <p class="btn-row">
+      <a class="btn btn-ghost dark" href={hrefFor(code, 'brands')}>{dict.brandsPage.brandsMore}</a>
+    </p>
   </div>
 </section>
 

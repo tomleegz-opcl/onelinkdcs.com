@@ -1,7 +1,7 @@
 ---
 import PageBanner from '../PageBanner.astro';
-import { brandIds, facilityBrandIds } from '../../data/catalog';
-import type { Dict, BrandCopy, FacilityBrandCopy } from '../../content/types';
+import { brandIds, facilityBrandGroups } from '../../data/catalog';
+import type { Dict } from '../../content/types';
 import { hrefFor } from '../../i18n/href';
 
 interface Props {
@@ -12,26 +12,6 @@ interface Props {
 const { dict, code } = Astro.props;
 const itHref = hrefFor(code, 'services/maintenance-and-spare-parts');
 const facilityHref = hrefFor(code, 'services/infrastructure-maintenance');
-
-const groups: {
-  title: string;
-  lead: string;
-  href: string;
-  items: { id: string; brand: BrandCopy | FacilityBrandCopy }[];
-}[] = [
-  {
-    title: dict.brandsPage.itTitle,
-    lead: dict.brandsPage.itLead,
-    href: itHref,
-    items: brandIds.map((id) => ({ id, brand: dict.brands[id] })),
-  },
-  {
-    title: dict.brandsPage.facilityTitle,
-    lead: dict.brandsPage.facilityLead,
-    href: facilityHref,
-    items: facilityBrandIds.map((id) => ({ id, brand: dict.facilityBrands[id] })),
-  },
-];
 ---
 
 <PageBanner id="brands" locale={code} />
@@ -43,26 +23,49 @@ const groups: {
     <p>{dict.brandsPage.disclaimer}</p>
   </div>
 </header>
-{
-  groups.map((group) => (
-    <section class="section section-tight">
-      <div class="wrap">
-        <h2>{group.title}</h2>
-        <p class="lede">{group.lead}</p>
-        <ul class="brand-grid">
-          {group.items.map(({ id, brand }) => (
-            <li id={id}>
-              <a href={group.href}>
-                <strong>{brand.name}</strong>
-                {brand.short && <span>{brand.short}</span>}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  ))
-}
+<section class="section section-tight">
+  <div class="wrap">
+    <h2>{dict.brandsPage.itTitle}</h2>
+    <p class="lede">{dict.brandsPage.itLead}</p>
+    <ul class="brand-grid">
+      {
+        brandIds.map((id) => (
+          <li id={id}>
+            <a href={itHref}>
+              <strong>{dict.brands[id].name}</strong>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+<section class="section section-tight">
+  <div class="wrap">
+    <h2>{dict.brandsPage.facilityTitle}</h2>
+    <p class="lede">{dict.brandsPage.facilityLead}</p>
+    {
+      facilityBrandGroups.map((group) => (
+        <div class="brand-subgroup">
+          <h3>{dict.brandsPage.facilityGroups[group.id]}</h3>
+          <ul class="brand-grid">
+            {group.ids.map((id) => {
+              const brand = dict.facilityBrands[id];
+              return (
+                <li id={id}>
+                  <a href={facilityHref}>
+                    <strong>{brand.name}</strong>
+                    {brand.short && <span>{brand.short}</span>}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</section>
 <section class="cta">
   <div class="wrap">
     <h2>{dict.actions.discuss}</h2>

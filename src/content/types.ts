@@ -1,6 +1,7 @@
 import type {
   ActiveLocationId,
   BrandId,
+  FacilityBrandGroupId,
   FacilityBrandId,
   LocationId,
   ServiceGroupId,
@@ -179,6 +180,8 @@ export interface Dict {
     itLead: string;
     facilityTitle: string;
     facilityLead: string;
+    facilityGroups: Record<FacilityBrandGroupId, string>;
+    brandsMore: string;
   };
   brands: Record<BrandId, BrandCopy>;
   facilityBrands: Record<FacilityBrandId, FacilityBrandCopy>;
