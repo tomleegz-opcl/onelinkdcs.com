@@ -242,6 +242,7 @@ export interface Dict {
     officeTitle: string;
     phoneLabel: string;
     addressLabel: string;
+    warehouseLabel: string;
     reply: string;
     thanksTitle: string;
     thanksBody: string;

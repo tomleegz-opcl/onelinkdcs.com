@@ -54,6 +54,13 @@ export const officeAddress: Record<OfficeLocale, string> = {
   en: 'Room F15, 7/F, Luk Hop Industrial Building, 8 Luk Hop Street, San Po Kong, Wong Tai Sin, Kowloon, Hong Kong',
 };
 
+/** Warehouse address. Not included in the office PostalAddress used by JSON-LD. */
+export const warehouseAddress: Record<OfficeLocale, string> = {
+  'zh-hk': '香港新界北區粉嶺樂業路8號豐樂工貿中心',
+  'zh-cn': '香港新界北区粉岭乐业路8号丰乐工贸中心',
+  en: 'Festigood Centre, 8 Lok Yip Road, Fanling, North District, New Territories, Hong Kong',
+};
+
 /** PostalAddress fields for JSON-LD. streetAddress is the English building line. */
 export const officePostalAddress = {
   streetAddress: 'Room F15, 7/F, Luk Hop Industrial Building, 8 Luk Hop Street',

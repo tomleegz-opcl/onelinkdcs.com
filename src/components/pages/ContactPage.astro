@@ -1,7 +1,7 @@
 ---
 import InquiryForm from '../InquiryForm.astro';
 import PageBanner from '../PageBanner.astro';
-import { officeAddress, officeLocale, officePhone } from '../../config';
+import { officeAddress, officeLocale, officePhone, warehouseAddress } from '../../config';
 import type { Dict } from '../../content/types';
 
 interface Props {
@@ -10,7 +10,9 @@ interface Props {
 }
 
 const { dict, localePath } = Astro.props;
-const address = officeAddress[officeLocale(localePath)];
+const locale = officeLocale(localePath);
+const address = officeAddress[locale];
+const warehouse = warehouseAddress[locale];
 ---
 
 <PageBanner id="contact" locale={localePath} short />
@@ -33,6 +35,10 @@ const address = officeAddress[officeLocale(localePath)];
         <div>
           <dt>{dict.contact.addressLabel}</dt>
           <dd>{address}</dd>
+        </div>
+        <div>
+          <dt>{dict.contact.warehouseLabel}</dt>
+          <dd>{warehouse}</dd>
         </div>
       </dl>
       <p>{dict.contact.reply}</p>
