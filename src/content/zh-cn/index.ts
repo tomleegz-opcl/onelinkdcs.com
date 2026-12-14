@@ -57,7 +57,7 @@ const zhHk = {
     required: '必填',
     honeypot: '公司网站',
     topics: [
-      { value: 'infrastructure', label: '数据中心基础设施维保' },
+      { value: 'infrastructure', label: '基础设施维保' },
       { value: 'maintenance', label: '维保与备件' },
       { value: 'gpu-repair', label: 'GPU 与运算服务器维修' },
       { value: 'rental', label: '设备租赁' },
@@ -117,7 +117,7 @@ const zhHk = {
     faqs: [
       {
         q: '你们覆盖数据中心生命周期的哪些部分？',
-        a: '营运、数据中心基础设施维保（供电、制冷、消防、给排水）、第三方维保与备件、GPU 与运算服务器维修、设备租赁、多品牌技术支援，以及 GPU 丛集交付。',
+        a: '营运、基础设施维保（供电、制冷、消防、给排水）、第三方维保与备件、GPU 与运算服务器维修、设备租赁、多品牌技术支援，以及 GPU 丛集交付。',
       },
       {
         q: '这是一家只做香港的公司吗？',

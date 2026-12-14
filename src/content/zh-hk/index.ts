@@ -57,7 +57,7 @@ const zhHk = {
     required: '必填',
     honeypot: '公司網站',
     topics: [
-      { value: 'infrastructure', label: '數據中心基礎設施維保' },
+      { value: 'infrastructure', label: '基礎設施維保' },
       { value: 'maintenance', label: '維保與備件' },
       { value: 'gpu-repair', label: 'GPU 與運算伺服器維修' },
       { value: 'rental', label: '設備租賃' },
@@ -117,7 +117,7 @@ const zhHk = {
     faqs: [
       {
         q: '你們覆蓋數據中心生命周期的哪些部分？',
-        a: '營運、數據中心基礎設施維保（供電、製冷、消防、給排水）、第三方維保與備件、GPU 與運算伺服器維修、設備租賃、多品牌技術支援，以及 GPU 叢集交付。',
+        a: '營運、基礎設施維保（供電、製冷、消防、給排水）、第三方維保與備件、GPU 與運算伺服器維修、設備租賃、多品牌技術支援，以及 GPU 叢集交付。',
       },
       {
         q: '這是一家只做香港的公司嗎？',

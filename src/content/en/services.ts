@@ -3,7 +3,7 @@ import type { Dict } from '../types';
 export const services: Dict['services'] = {
   'operations-and-maintenance': {
     name: 'Operations and maintenance',
-    menu: 'Operations',
+    menu: 'Operations and maintenance',
     seoTitle: 'Data centre operations Hong Kong | ONE LINK',
     seoDescription:
       'Facility and IT operations for data centres: monitoring, remote hands, resident teams and a dedicated site manager. Hong Kong first, with Asia as the wider market.',
@@ -55,7 +55,7 @@ export const services: Dict['services'] = {
     ],
   },
   'infrastructure-maintenance': {
-    name: 'Data centre infrastructure maintenance',
+    name: 'Infrastructure maintenance',
     menu: 'Infrastructure maintenance',
     seoTitle: 'Data centre facility maintenance Hong Kong | ONE LINK',
     seoDescription:
@@ -63,7 +63,7 @@ export const services: Dict['services'] = {
     keywords:
       'data centre facility maintenance Hong Kong, data centre infrastructure maintenance, UPS maintenance, CRAC maintenance, fire suppression data centre',
     eyebrow: 'Facility',
-    title: 'Data Centre Infrastructure Maintenance',
+    title: 'Infrastructure maintenance',
     subtitle: 'Power · Cooling · Fire protection · Water',
     lead: 'Maintenance and operational support for the critical facility systems that keep a data centre running: power, cooling, fire protection and water.',
     highlights: [
@@ -164,7 +164,7 @@ export const services: Dict['services'] = {
   },
   'gpu-compute-repair': {
     name: 'GPU and compute server repair',
-    menu: 'GPU and compute repair',
+    menu: 'GPU and compute server repair',
     seoTitle: 'GPU server repair | ONE LINK',
     seoDescription:
       'Chip-level GPU server repair for compute servers and GPU cards, including H100, H200 and H800. Diagnostics, firmware baseline, component replacement and burn-in.',

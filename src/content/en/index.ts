@@ -59,7 +59,7 @@ const en = {
     required: 'Required',
     honeypot: 'Company website',
     topics: [
-      { value: 'infrastructure', label: 'Data centre infrastructure maintenance' },
+      { value: 'infrastructure', label: 'Infrastructure maintenance' },
       { value: 'maintenance', label: 'Maintenance and spare parts' },
       { value: 'gpu-repair', label: 'GPU and compute server repair' },
       { value: 'rental', label: 'Equipment rental' },
@@ -140,7 +140,7 @@ const en = {
     faqs: [
       {
         q: 'What part of the data centre lifecycle do you cover?',
-        a: 'Operations, data centre infrastructure maintenance (power, cooling, fire protection and water), third party maintenance and spare parts, GPU and compute repair, equipment rental, multi-vendor technical support, and GPU cluster delivery.',
+        a: 'Operations, infrastructure maintenance (power, cooling, fire protection and water), third party maintenance and spare parts, GPU and compute repair, equipment rental, multi-vendor technical support, and GPU cluster delivery.',
       },
       {
         q: 'Is this a Hong Kong-only company?',

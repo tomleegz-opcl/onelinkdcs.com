@@ -3,7 +3,7 @@ import type { Dict } from '../types';
 export const services: Dict['services'] = {
   'operations-and-maintenance': {
     name: '營運與維護',
-    menu: '營運',
+    menu: '營運與維護',
     seoTitle: '數據中心營運 香港 | ONE LINK',
     seoDescription:
       '數據中心設施與資訊系統營運：監察、現場代工、駐場團隊與專責項目經理。香港先行，並服務亞洲。',
@@ -55,14 +55,14 @@ export const services: Dict['services'] = {
     ],
   },
   'infrastructure-maintenance': {
-    name: '數據中心基礎設施維保',
+    name: '基礎設施維保',
     menu: '基礎設施維保',
     seoTitle: '數據中心基礎設施維保 香港 | ONE LINK',
     seoDescription:
       '香港數據中心基礎設施維保，涵蓋供電、製冷、消防與給排水。預防性保養、故障診斷與維修，以及維保報告。',
     keywords: '數據中心基礎設施維保, 數據中心機電維保 香港, 風火水電, UPS 維保, 精密空調保養',
     eyebrow: '設施',
-    title: '數據中心基礎設施維保',
+    title: '基礎設施維保',
     subtitle: '供電 · 製冷 · 消防 · 給排水',
     lead: '為維持數據中心運行的關鍵設施提供維保與運行支援，亦即供電、製冷、消防與給排水。業界亦常以風火水電稱呼這四類系統。',
     highlights: [
