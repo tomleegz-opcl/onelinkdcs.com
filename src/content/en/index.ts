@@ -385,7 +385,7 @@ const en = {
     jvBody:
       'ONE LINK Data Centre Service Limited is a joint venture between Shenzhen Vode Communications Co., Ltd. and ONE LINK (HK) Technology Co., Limited, established to expand into Hong Kong and Asia. For IT equipment maintenance, we draw on Vode’s extensive resources and experience in mainland China to serve customers across Hong Kong and Asia.',
     visionTitle: 'Vision',
-    vision: 'To be the leading asset-light data centre service partner in the AI era.',
+    vision: 'To be the leading data centre service partner in the AI era, investing in the assets so our customers can operate asset-light.',
     missionTitle: 'Mission',
     mission:
       'AI-aware and carbon-conscious: durable, careful services for data centres that have to keep running.',

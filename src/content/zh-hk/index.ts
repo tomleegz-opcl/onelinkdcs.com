@@ -335,7 +335,7 @@ const zhHk = {
     jvBody:
       'ONE LINK Data Centre Service Limited 是深圳網度科技有限公司與 ONE LINK (HK) TECHNOLOGY CO., LIMITED 成立的合資公司，致力拓展香港及亞洲市場；在 IT 設備維保服務上，我們依託深圳網度在中國內地的豐富資源與經驗，為香港及亞洲客戶提供服務。',
     visionTitle: '願景',
-    vision: '成為人工智能時代領先的輕資產數據中心服務夥伴。',
+    vision: '成為人工智能時代領先的數據中心服務夥伴，以我們的資產投入，成就客戶的輕資產營運。',
     missionTitle: '使命',
     mission: '理解人工智能，亦在意碳：為必須持續運行的數據中心，提供耐久而審慎的服務。',
     valuesTitle: '價值觀',
