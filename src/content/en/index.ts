@@ -398,7 +398,6 @@ const en = {
     ],
     audiencesTitle: 'Who we serve',
     audiences: [
-      { title: 'Platform companies', text: 'Teams that need to scale AI training and inference on infrastructure they can govern.' },
       { title: 'Hardware vendors', text: 'Vendors that need additional delivery and repair capacity beyond the original manufacturer’s warranty.' },
       { title: 'Operators', text: 'Carriers and data centre operators that need reliable delivery and operations support.' },
       { title: 'Enterprises and institutions', text: 'Financial and other institutions with strict requirements for repair records and compliance.' },
@@ -413,7 +412,7 @@ const en = {
     ],
     regionTitle: 'Where we serve',
     regionBody:
-      'Based in Hong Kong and serving Asia. Location pages for Singapore, Malaysia, Thailand, Vietnam, Indonesia and the Philippines will follow. All service contracts are signed by ONE LINK Data Centre Service Limited.',
+      'Based in Hong Kong and serving Asia. Location pages for Singapore, Malaysia, Thailand, Vietnam, Indonesia and the Philippines will follow.',
   },
   contact: {
     seoTitle: 'Contact ONE LINK | Data centre services Hong Kong',

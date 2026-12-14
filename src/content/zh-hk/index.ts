@@ -347,7 +347,6 @@ const zhHk = {
     ],
     audiencesTitle: '服務對象',
     audiences: [
-      { title: '平台企業', text: '需要在可治理的基礎設施上擴展 AI 訓練與推理的團隊。' },
       { title: '硬件廠商', text: '在原廠保養以外，還需要額外交付和維修產能的廠商。' },
       { title: '營運商', text: '需要可靠交付和維運支援的電訊商及數據中心營運商。' },
       { title: '企業機構', text: '對維修記錄和合規要求嚴格的金融及其他機構。' },
@@ -361,7 +360,7 @@ const zhHk = {
       { title: '設備維保', text: '伺服器、儲存及網絡設備的維保、維修和備件支援，服務水平以合約約定為準。' },
     ],
     regionTitle: '服務地區',
-    regionBody: '立足香港，服務亞洲。後續將陸續推出新加坡、馬來西亞、泰國、越南、印尼及菲律賓的地區專頁。所有服務合約均由 ONE LINK Data Centre Service Limited 簽訂。',
+    regionBody: '立足香港，服務亞洲。後續將陸續推出新加坡、馬來西亞、泰國、越南、印尼及菲律賓的地區專頁。',
   },
   contact: {
     seoTitle: '聯絡 ONE LINK | 數據中心服務 香港',

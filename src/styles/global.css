@@ -201,6 +201,7 @@ p { margin: 0 0 0.9rem; }
 
 .card-grid, .brand-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; list-style: none; margin: 1rem 0 0; padding: 0; }
 .card-grid.four { grid-template-columns: repeat(4, 1fr); }
+.card-grid.three { grid-template-columns: repeat(3, 1fr); }
 .card, .brand-grid a, .brand-block {
   background: var(--paper-2); border: 1px solid var(--line); padding: 1rem 1.05rem; display: flex; flex-direction: column; gap: 0.35rem;
   color: inherit; text-decoration: none; height: 100%;
@@ -307,7 +308,7 @@ th { font-weight: 680; }
 }
 
 @media (max-width: 680px) {
-  .split, .footer-grid, .steps, .card-grid, .card-grid.four, .brand-grid, .form-grid { grid-template-columns: 1fr; }
+  .split, .footer-grid, .steps, .card-grid, .card-grid.four, .card-grid.three, .brand-grid, .form-grid { grid-template-columns: 1fr; }
   .span-2 { grid-column: auto; }
   .hero { min-height: 0; }
   .hero-bg { object-position: 72% center; }
