@@ -105,7 +105,7 @@ const zhHk = {
     whyBody:
       'ONE LINK Data Centre Service Limited 是深圳网度科技有限公司与 ONE LINK (HK) TECHNOLOGY CO., LIMITED 成立的合资公司，依托深圳网度在中国内地的 IT 设备维保经验，为香港及亚洲客户提供服务。',
     brandsTitle: '我们维保的平台',
-    brandsLead: '为你机柜里已有的品牌做第三方维保。这不是原厂授权的声明。',
+    brandsLead: '为你机柜里已有的 IT 品牌做第三方维保，并涵盖供电与制冷的基础设施维保品牌。这不是原厂授权的声明。',
     audiencesTitle: '服务对象',
     audiences: [
       { title: '互联网与平台团队', text: '需要容量、可用时间与清楚营运责任的训练及推理环境。' },
@@ -152,12 +152,17 @@ const zhHk = {
   brandsPage: {
     seoTitle: '第三方维保支援品牌 | ONE LINK',
     seoDescription:
-      '香港第三方维保品牌：Cisco、Huawei、H3C、Dell、Lenovo、Inspur、Fortinet、Dell EMC、Juniper、NetApp 与 F5。',
+      '香港第三方维保品牌：IT 设备包括 Cisco、Huawei、H3C、Dell、Lenovo、Inspur、Fortinet、Dell EMC、Juniper、NetApp 与 F5；基础设施维保包括 Vertiv（维谛）、Schneider Electric / APC（施耐德）、Eaton（伊顿）与 Huawei Digital Power（华为数字能源）。',
+    keywords:
+      'Cisco, Huawei, H3C, Dell, Lenovo, Inspur, Fortinet, Dell EMC, Juniper, NetApp, F5, Vertiv, 维谛, Schneider Electric, APC, 施耐德, Eaton, 伊顿, Huawei Digital Power, 华为数字能源',
     eyebrow: '品牌',
     title: '支援品牌',
-    lead: '机柜里已有的多个品牌，用同一次维保对话处理。范围是第三方、对标原厂。本页没有任何原厂授权伙伴的声明。',
+    lead: '本页分两组：机柜内的 IT 设备品牌，以及供电与制冷的基础设施维保品牌。范围是第三方维保。本页没有任何原厂授权伙伴的声明。',
     jump: '本页目录',
     disclaimer: '型号清单在盘点设备时确认。免费 EOSL 健康检查是开始这份清单最简单的方法。',
+    itTitle: 'IT 设备品牌',
+    facilityTitle: '基础设施维保品牌',
+    facilityLead: 'UPS、配电与精密制冷。',
   },
   brands: {
     cisco: {
@@ -237,6 +242,12 @@ const zhHk = {
       text: 'F5 应用交付平台的硬件维保，按所选服务水平在香港现场换件。',
       points: ['设备硬件', '现场更换', '多品牌队列'],
     },
+  },
+  facilityBrands: {
+    vertiv: { name: 'Vertiv（维谛）', short: '前称 Emerson Network Power / Liebert' },
+    'schneider-apc': { name: 'Schneider Electric / APC（施耐德）', short: '供电与制冷' },
+    eaton: { name: 'Eaton（伊顿）', short: '供电与制冷' },
+    'huawei-digital-power': { name: 'Huawei Digital Power（华为数字能源）', short: '供电与制冷' },
   },
   locationsIndex: {
     seoTitle: '服务地区 | ONE LINK Data Centre Service',

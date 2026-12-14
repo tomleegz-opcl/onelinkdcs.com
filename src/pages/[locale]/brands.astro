@@ -18,6 +18,7 @@ const page = loadLocale(Astro.params.locale);
   ogLocale={page.ogLocale}
   title={page.dict.brandsPage.seoTitle}
   description={page.dict.brandsPage.seoDescription}
+  keywords={page.dict.brandsPage.keywords}
   crumbs={[{ name: page.dict.crumbs.brands, path: 'brands' }]}
 >
   <BrandsPage dict={page.dict} code={page.code} />

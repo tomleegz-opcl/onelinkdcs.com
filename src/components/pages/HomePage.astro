@@ -2,7 +2,7 @@
 import FaqList from '../FaqList.astro';
 import IntroVideo from '../IntroVideo.astro';
 import ServiceCard from '../ServiceCard.astro';
-import { serviceGroups, brandIds } from '../../data/catalog';
+import { serviceGroups, brandIds, facilityBrandIds } from '../../data/catalog';
 import { altFor, images } from '../../data/images';
 import type { Dict } from '../../content/types';
 import { withBase } from '../../config';
@@ -108,6 +108,16 @@ const { dict, code, localePath } = Astro.props;
             <a href={`${hrefFor(code, 'brands')}#${id}`}>
               <strong>{dict.brands[id].name}</strong>
               <span>{dict.brands[id].short}</span>
+            </a>
+          </li>
+        ))
+      }
+      {
+        facilityBrandIds.map((id) => (
+          <li>
+            <a href={`${hrefFor(code, 'brands')}#${id}`}>
+              <strong>{dict.facilityBrands[id].name}</strong>
+              <span>{dict.facilityBrands[id].short}</span>
             </a>
           </li>
         ))

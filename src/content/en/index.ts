@@ -128,7 +128,7 @@ const en = {
       'ONE LINK Data Centre Service Limited is a joint venture between Shenzhen Vode Communications Co., Ltd. and ONE LINK (HK) Technology Co., Limited. For IT equipment maintenance, we draw on Vode’s experience in mainland China to serve customers across Hong Kong and Asia.',
     brandsTitle: 'Platforms we maintain',
     brandsLead:
-      'Third party maintenance across the vendors already in your rows. These are not claims of OEM authorisation.',
+      'Third party maintenance across the IT vendors already in your rows, and infrastructure brands for power and cooling. These are not claims of OEM authorisation.',
     audiencesTitle: 'Who the work is for',
     audiences: [
       { title: 'Internet and platform teams', text: 'Training and inference estates that need capacity, uptime and a clear operator.' },
@@ -184,13 +184,18 @@ const en = {
   brandsPage: {
     seoTitle: 'Supported brands for third party maintenance | ONE LINK',
     seoDescription:
-      'Third party maintenance in Hong Kong for Cisco, Huawei, H3C, Dell, Lenovo, Inspur, Fortinet, Dell EMC, Juniper, NetApp and F5.',
+      'Third party maintenance in Hong Kong for IT brands Cisco, Huawei, H3C, Dell, Lenovo, Inspur, Fortinet, Dell EMC, Juniper, NetApp and F5, and infrastructure brands Vertiv, Schneider Electric / APC, Eaton and Huawei Digital Power.',
+    keywords:
+      'Cisco, Huawei, H3C, Dell, Lenovo, Inspur, Fortinet, Dell EMC, Juniper, NetApp, F5, Vertiv, Emerson Network Power, Liebert, Schneider Electric, APC, Eaton, Huawei Digital Power',
     eyebrow: 'Brands',
     title: 'Supported brands',
-    lead: 'One maintenance conversation for the mix of vendors already in the rack. Coverage is third-party and OEM-equivalent. Nothing on this page is a claim that ONE LINK is an authorised OEM partner.',
+    lead: 'IT equipment brands already in the rack, and infrastructure brands for power and cooling, are listed here. Coverage is third-party. Nothing on this page is a claim that ONE LINK is an authorised partner.',
     jump: 'On this page',
     disclaimer:
       'Model lists are confirmed when the estate is surveyed. The free EOSL health check is the simplest way to start that list.',
+    itTitle: 'IT equipment brands',
+    facilityTitle: 'Infrastructure maintenance brands',
+    facilityLead: 'UPS, power distribution and precision cooling.',
   },
   brands: {
     cisco: {
@@ -270,6 +275,12 @@ const en = {
       text: 'Hardware maintenance for F5 application delivery platforms, with onsite part replacement in Hong Kong under the selected SLA.',
       points: ['Appliance hardware', 'Onsite replacement', 'Multi-vendor queue'],
     },
+  },
+  facilityBrands: {
+    vertiv: { name: 'Vertiv', short: 'Formerly Emerson Network Power / Liebert' },
+    'schneider-apc': { name: 'Schneider Electric / APC', short: 'Power and cooling' },
+    eaton: { name: 'Eaton', short: 'Power and cooling' },
+    'huawei-digital-power': { name: 'Huawei Digital Power', short: 'Power and cooling' },
   },
   locationsIndex: {
     seoTitle: 'Locations | ONE LINK Data Centre Service',

@@ -1,6 +1,6 @@
 ---
 import PageBanner from '../PageBanner.astro';
-import { brandIds } from '../../data/catalog';
+import { brandIds, facilityBrandIds } from '../../data/catalog';
 import type { Dict } from '../../content/types';
 import { hrefFor } from '../../i18n/href';
 
@@ -10,6 +10,7 @@ interface Props {
 }
 
 const { dict, code } = Astro.props;
+const facilityHref = hrefFor(code, 'services/infrastructure-maintenance');
 ---
 
 <PageBanner id="brands" locale={code} />
@@ -19,7 +20,8 @@ const { dict, code } = Astro.props;
     <h1>{dict.brandsPage.title}</h1>
     <p class="lede">{dict.brandsPage.lead}</p>
     <p>{dict.brandsPage.disclaimer}</p>
-    <h2 class="jump-label">{dict.brandsPage.jump}</h2>
+    <h2 class="jump-label">{dict.brandsPage.itTitle}</h2>
+    <p class="jump-label">{dict.brandsPage.jump}</p>
     <ul class="jump">
       {
         brandIds.map((id) => (
@@ -53,6 +55,27 @@ const { dict, code } = Astro.props;
     })
   }
 </div>
+<section class="section section-tight">
+  <div class="wrap">
+    <h2>{dict.brandsPage.facilityTitle}</h2>
+    <p class="lede">{dict.brandsPage.facilityLead}</p>
+    <ul class="brand-grid">
+      {
+        facilityBrandIds.map((id) => {
+          const brand = dict.facilityBrands[id];
+          return (
+            <li id={id}>
+              <a href={facilityHref}>
+                <strong>{brand.name}</strong>
+                <span>{brand.short}</span>
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</section>
 <section class="cta">
   <div class="wrap">
     <h2>{dict.actions.discuss}</h2>

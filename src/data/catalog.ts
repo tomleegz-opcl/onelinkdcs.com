@@ -50,6 +50,11 @@ export const brandIds = [
 
 export type BrandId = (typeof brandIds)[number];
 
+/** Power and cooling brands. Separate from the IT equipment list. */
+export const facilityBrandIds = ['vertiv', 'schneider-apc', 'eaton', 'huawei-digital-power'] as const;
+
+export type FacilityBrandId = (typeof facilityBrandIds)[number];
+
 export const locationIds = [
   'hong-kong',
   'singapore',

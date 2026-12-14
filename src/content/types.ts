@@ -1,6 +1,7 @@
 import type {
   ActiveLocationId,
   BrandId,
+  FacilityBrandId,
   LocationId,
   ServiceGroupId,
   ServiceSlug,
@@ -49,6 +50,12 @@ export interface BrandCopy {
   heading: string;
   text: string;
   points: string[];
+}
+
+/** Text-only card. No model list and no authorisation claim. */
+export interface FacilityBrandCopy {
+  name: string;
+  short: string;
 }
 
 export interface LocationCopy {
@@ -164,13 +171,18 @@ export interface Dict {
   brandsPage: {
     seoTitle: string;
     seoDescription: string;
+    keywords: string;
     eyebrow: string;
     title: string;
     lead: string;
     jump: string;
     disclaimer: string;
+    itTitle: string;
+    facilityTitle: string;
+    facilityLead: string;
   };
   brands: Record<BrandId, BrandCopy>;
+  facilityBrands: Record<FacilityBrandId, FacilityBrandCopy>;
   locationsIndex: {
     seoTitle: string;
     seoDescription: string;
