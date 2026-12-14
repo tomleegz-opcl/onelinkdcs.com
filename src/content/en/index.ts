@@ -131,7 +131,6 @@ const en = {
       'Third party maintenance across the IT vendors already in your rows, and infrastructure brands for UPS, power distribution, precision cooling and diesel generators. These are not claims of OEM authorisation.',
     audiencesTitle: 'Who the work is for',
     audiences: [
-      { title: 'Internet and platform teams', text: 'Training and inference estates that need capacity, uptime and a clear operator.' },
       { title: 'Server and hardware vendors', text: 'Deployment, warranty follow-through and repair at the volume a vendor programme needs.' },
       { title: 'Carriers and data centre operators', text: 'Colocation operators delivering capacity to their own customers.' },
       { title: 'Financial and enterprise IT', text: 'Infrastructure where the operating record matters as much as the fix.' },
