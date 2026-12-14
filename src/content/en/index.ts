@@ -394,7 +394,7 @@ const en = {
       { title: 'Integrity', text: 'Service commitments are set out clearly in the contract and carried out as stated.' },
       { title: 'Simplicity', text: 'One partner across the entire data centre lifecycle.' },
       { title: 'Rigour', text: 'Every piece of work has a complete record, an acceptance test and a named owner. It can be traced and stands up to an audit.' },
-      { title: 'Local presence', text: 'A local spare-parts warehouse and a local engineering team in Hong Kong, so customers receive local support in practice, not only as a marketing promise.' },
+      { title: 'Local presence', text: 'Local spares, local engineers, rapid response.' },
     ],
     audiencesTitle: 'Who we serve',
     audiences: [
