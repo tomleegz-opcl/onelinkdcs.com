@@ -107,7 +107,7 @@ const { dict, code, localePath } = Astro.props;
           <li>
             <a href={`${hrefFor(code, 'brands')}#${id}`}>
               <strong>{dict.brands[id].name}</strong>
-              <span>{dict.brands[id].short}</span>
+              {dict.brands[id].short && <span>{dict.brands[id].short}</span>}
             </a>
           </li>
         ))

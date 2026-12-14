@@ -46,10 +46,8 @@ export interface ServiceCopy {
 
 export interface BrandCopy {
   name: string;
+  /** Extra line under the name. Empty when the card is only the bilingual name. */
   short: string;
-  heading: string;
-  text: string;
-  points: string[];
 }
 
 /** Text-only card. No model list and no authorisation claim. */
@@ -178,6 +176,7 @@ export interface Dict {
     jump: string;
     disclaimer: string;
     itTitle: string;
+    itLead: string;
     facilityTitle: string;
     facilityLead: string;
   };
