@@ -116,6 +116,8 @@ const otherOg = localeDefs.filter((locale) => locale.ogLocale !== ogLocale);
     <link rel="icon" href={withBase('/favicon-16.png')} type="image/png" sizes="16x16" />
     <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
     <script type="application/ld+json" set:html={jsonLdScript(graph(nodes))} />
+    <script async is:inline src="https://www.googletagmanager.com/gtag/js?id=G-007EKKNFQ7"></script>
+    <script is:inline>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-007EKKNFQ7');</script>
   </head>
   <body>
     <Header dict={dict} code={code} localePath={localePath} />
