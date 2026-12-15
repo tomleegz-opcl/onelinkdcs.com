@@ -2,7 +2,7 @@
 
 Site for [www.onelinkdcs.com](https://www.onelinkdcs.com). Hong Kong is the first market, and the wider market is Asia. This repository does not change DNS and does not change GitHub Pages settings.
 
-ONE LINK Data Centre Service Limited is a joint venture between Shenzhen Vode Communications Co., Ltd. (深圳網度科技有限公司) and ONE LINK (HK) TECHNOLOGY CO., LIMITED. After the first mention, the short forms are 深圳網度, 深圳网度, and Vode. The public brand remains ONE LINK Data Centre Service.
+ONE LINK Data Centre Service is a brand of ONE LINK (HK) TECHNOLOGY CO., LIMITED, working in partnership with Shenzhen Vode Communications Co., Ltd. (深圳網度科技有限公司). After the first mention, the short forms are 深圳網度, 深圳网度, and Vode. The public brand remains ONE LINK Data Centre Service.
 
 ## Preview locally
 

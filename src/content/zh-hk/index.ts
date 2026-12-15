@@ -13,7 +13,7 @@ const zhHk = {
   },
   meta: {
     siteName: 'ONE LINK',
-    legalName: 'ONE LINK Data Centre Service Limited',
+    legalName: 'ONE LINK (HK) TECHNOLOGY CO., LIMITED',
     description: 'ONE LINK Data Centre Service 營運並維保數據中心，服務香港及亞洲。',
   },
   nav: {
@@ -39,7 +39,7 @@ const zhHk = {
     company: '公司',
     contact: '聯絡',
     inquiry: '填寫詢價表格',
-    rights: 'ONE LINK Data Centre Service Limited。保留所有權利。',
+    rights: 'ONE LINK (HK) TECHNOLOGY CO., LIMITED。保留所有權利。',
     region: '香港 · 亞洲',
   },
   form: {
@@ -103,7 +103,7 @@ const zhHk = {
       '第一階段在香港的硬件服務最完整：本地倉庫、寫明的到場目標，以及可以寫進合約的服務水平。ONE LINK 與香港本地電訊夥伴合作。',
     whyTitle: '關於 ONE LINK',
     whyBody:
-      'ONE LINK Data Centre Service Limited 是深圳網度科技有限公司與 ONE LINK (HK) TECHNOLOGY CO., LIMITED 成立的合資公司，依託深圳網度在中國內地的 IT 設備維保經驗，為香港及亞洲客戶提供服務。',
+      'ONE LINK Data Centre Service 是 ONE LINK (HK) TECHNOLOGY CO., LIMITED 旗下的數據中心服務品牌，與深圳網度科技有限公司合作，依託深圳網度在中國內地的 IT 設備維保經驗，為香港及亞洲客戶提供服務。',
     brandsTitle: '我們維保的平台',
     brandsLead: '為你機櫃裏已有的 IT 品牌做第三方維保，並涵蓋 UPS、配電、精密製冷與柴油發電機的基礎設施維保品牌。這不是原廠授權的聲明。',
     audiencesTitle: '服務對象',
@@ -294,13 +294,13 @@ const zhHk = {
   },
   about: {
     seoTitle: '關於 ONE LINK Data Centre Service',
-    seoDescription: 'ONE LINK Data Centre Service Limited 是深圳網度科技有限公司與 ONE LINK (HK) TECHNOLOGY CO., LIMITED 成立的合資公司，服務香港及亞洲。',
+    seoDescription: 'ONE LINK Data Centre Service 是 ONE LINK (HK) TECHNOLOGY CO., LIMITED 旗下的數據中心服務品牌，與深圳網度科技有限公司合作，服務香港及亞洲。',
     eyebrow: '關於',
     title: '陪伴數據中心整個生命周期的夥伴。',
     lead: 'ONE LINK Data Centre Service 為香港及亞洲正在營運機房的團隊，提供日常營運、基礎設施維保、IT 設備維保與 GPU 叢集交付。',
-    jvTitle: '合資公司',
+    jvTitle: '合作夥伴',
     jvBody:
-      'ONE LINK Data Centre Service Limited 是深圳網度科技有限公司與 ONE LINK (HK) TECHNOLOGY CO., LIMITED 成立的合資公司，致力拓展香港及亞洲市場；在 IT 設備維保服務上，我們依託深圳網度在中國內地的豐富資源與經驗，為香港及亞洲客戶提供服務。',
+      'ONE LINK Data Centre Service 是 ONE LINK (HK) TECHNOLOGY CO., LIMITED 旗下的數據中心服務品牌，與深圳網度科技有限公司合作，致力拓展香港及亞洲市場；在 IT 設備維保服務上，我們依託深圳網度在中國內地的豐富資源與經驗，為香港及亞洲客戶提供服務。',
     visionTitle: '願景',
     vision: '成為人工智能時代領先的數據中心服務夥伴，以我們的資產投入，成就客戶的輕資產營運。',
     missionTitle: '使命',

@@ -10,21 +10,9 @@ export function organizationNode(description: string) {
     '@type': ['Organization', 'LocalBusiness'],
     '@id': `${absoluteUrl('/')}#organization`,
     name: 'ONE LINK Data Centre Service',
-    legalName: 'ONE LINK Data Centre Service Limited',
+    legalName: 'ONE LINK (HK) TECHNOLOGY CO., LIMITED',
     alternateName: 'ONE LINK',
     url: absoluteUrl('/'),
-    parentOrganization: [
-      {
-        '@type': 'Organization',
-        name: '深圳網度科技有限公司',
-        alternateName: 'Shenzhen Vode Communications Co., Ltd.',
-      },
-      {
-        '@type': 'Organization',
-        name: 'ONE LINK (HK) TECHNOLOGY CO., LIMITED',
-        alternateName: 'ONE LINK (HK) Technology Co., Limited',
-      },
-    ],
     logo: absoluteUrl('/logo.svg'),
     telephone: officePhone.schema,
     address: {

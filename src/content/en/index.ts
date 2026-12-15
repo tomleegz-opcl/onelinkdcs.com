@@ -13,7 +13,7 @@ const en = {
   },
   meta: {
     siteName: 'ONE LINK',
-    legalName: 'ONE LINK Data Centre Service Limited',
+    legalName: 'ONE LINK (HK) TECHNOLOGY CO., LIMITED',
     description:
       'ONE LINK Data Centre Service operates and maintains data centres. Hong Kong is the first market, and the wider market is Asia.',
   },
@@ -41,7 +41,7 @@ const en = {
     company: 'Company',
     contact: 'Contact',
     inquiry: 'Submit an inquiry',
-    rights: 'ONE LINK Data Centre Service Limited. All rights reserved.',
+    rights: 'ONE LINK (HK) TECHNOLOGY CO., LIMITED. All rights reserved.',
     region: 'Hong Kong · Asia',
   },
   form: {
@@ -125,7 +125,7 @@ const en = {
       'Phase one is deepest on IT hardware in Hong Kong: a local warehouse, a stated onsite target, and service levels you can put in a contract. ONE LINK works with local telecom partners in Hong Kong.',
     whyTitle: 'Why ONE LINK',
     whyBody:
-      'ONE LINK Data Centre Service Limited is a joint venture between Shenzhen Vode Communications Co., Ltd. and ONE LINK (HK) Technology Co., Limited. For IT equipment maintenance, we draw on Vode’s experience in mainland China to serve customers across Hong Kong and Asia.',
+      'ONE LINK Data Centre Service is a data centre services brand of ONE LINK (HK) Technology Co., Limited, working in partnership with Shenzhen Vode Communications Co., Ltd. For IT equipment maintenance, we draw on Vode’s experience in mainland China to serve customers across Hong Kong and Asia.',
     brandsTitle: 'Platforms we maintain',
     brandsLead:
       'Third party maintenance across the IT vendors already in your rows, and infrastructure brands for UPS, power distribution, precision cooling and diesel generators. These are not claims of OEM authorisation.',
@@ -344,13 +344,13 @@ const en = {
   about: {
     seoTitle: 'About ONE LINK Data Centre Service',
     seoDescription:
-      'ONE LINK Data Centre Service Limited is a joint venture between Shenzhen Vode Communications Co., Ltd. and ONE LINK (HK) Technology Co., Limited. It operates and maintains data centres in Hong Kong and Asia, including facility systems and GPU delivery.',
+      'ONE LINK Data Centre Service is a data centre services brand of ONE LINK (HK) Technology Co., Limited, working in partnership with Shenzhen Vode Communications Co., Ltd. It operates and maintains data centres in Hong Kong and Asia, including facility systems and GPU delivery.',
     eyebrow: 'About',
     title: 'The partner for the life of a data centre.',
     lead: 'ONE LINK Data Centre Service operates live halls, maintains the facility systems and the IT equipment, and delivers GPU clusters for customers in Hong Kong and across Asia.',
-    jvTitle: 'The joint venture',
+    jvTitle: 'Our partnership',
     jvBody:
-      'ONE LINK Data Centre Service Limited is a joint venture between Shenzhen Vode Communications Co., Ltd. and ONE LINK (HK) Technology Co., Limited, established to expand into Hong Kong and Asia. For IT equipment maintenance, we draw on Vode’s extensive resources and experience in mainland China to serve customers across Hong Kong and Asia.',
+      'ONE LINK Data Centre Service is a data centre services brand of ONE LINK (HK) Technology Co., Limited, working in partnership with Shenzhen Vode Communications Co., Ltd. to expand into Hong Kong and Asia. For IT equipment maintenance, we draw on Vode’s extensive resources and experience in mainland China to serve customers across Hong Kong and Asia.',
     visionTitle: 'Vision',
     vision: 'To be the leading data centre service partner in the AI era, investing in the assets so our customers can operate asset-light.',
     missionTitle: 'Mission',
