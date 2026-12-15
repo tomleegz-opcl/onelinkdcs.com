@@ -1,6 +1,8 @@
 ---
 import { absoluteUrl, formEndpoint, turnstileSiteKey } from '../config';
 import type { Dict } from '../content/types';
+import { hrefFor } from '../i18n/href';
+import { localeByPath } from '../i18n/locales';
 
 interface Props {
   dict: Dict;
@@ -10,6 +12,8 @@ interface Props {
 }
 
 const { dict, localePath, variant, idPrefix } = Astro.props;
+const localeCode = localeByPath(localePath)?.code ?? 'zh-HK';
+const privacyHref = hrefFor(localeCode, 'privacy');
 const subject = variant === 'eosl' ? 'ONE LINK EOSL health check' : 'ONE LINK website inquiry';
 const nextUrl = absoluteUrl(`/${localePath}/contact/thanks/`);
 // The visitor's address input is named "email" so FormSubmit sets Reply-To.
@@ -93,9 +97,12 @@ const requestedTopic = Astro.url.searchParams.get('topic');
       <div class="cf-turnstile" data-sitekey={turnstileSiteKey}></div>
     )
   }
-  <button class="btn btn-primary" type="submit">
-    {variant === 'eosl' ? dict.form.submitEosl : dict.form.submitInquiry}
-  </button>
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit">
+      {variant === 'eosl' ? dict.form.submitEosl : dict.form.submitInquiry}
+    </button>
+    <p class="form-consent">{dict.form.consentBefore}<a href={privacyHref}>{dict.form.consentLink}</a>{dict.form.consentAfter}</p>
+  </div>
 </form>
 {
   turnstileSiteKey && (

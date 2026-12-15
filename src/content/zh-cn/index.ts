@@ -41,6 +41,7 @@ const zhHk = {
     inquiry: '填写询价表格',
     rights: 'ONE LINK (HK) TECHNOLOGY CO., LIMITED。保留所有权利。',
     region: '香港 · 亚洲',
+    privacy: '隐私政策',
   },
   form: {
     name: '姓名',
@@ -56,6 +57,9 @@ const zhHk = {
     submitEosl: '预约健康检查',
     required: '必填',
     honeypot: '公司网站',
+    consentBefore: '提交即表示你同意我们的《',
+    consentLink: '隐私政策',
+    consentAfter: '》。',
     topics: [
       { value: 'infrastructure', label: '基础设施维保' },
       { value: 'maintenance', label: '维保与备件' },
@@ -343,6 +347,110 @@ const zhHk = {
     thanksTitle: '已收到查询',
     thanksBody: '谢谢。我们已收到你的查询，并会尽力在一个工作天内回复。',
     thanksBack: '返回联络页',
+  },
+  privacy: {
+    seoDescription: 'ONE LINK (HK) TECHNOLOGY CO., LIMITED 如何处理本网站查询表格及 Google Analytics 4 所收集的个人资料。',
+    title: '隐私政策',
+    updated: '最后更新：2026年12月15日',
+    sections: [
+      {
+        heading: '我们是谁',
+        blocks: [
+          {
+            kind: 'p',
+            text: 'ONE LINK (HK) TECHNOLOGY CO., LIMITED 营运品牌 ONE LINK Data Centre Service，并负责本政策所述的个人资料。我们按照香港《个人资料（私隐）条例》（第486章）处理这些资料。在该条例下，本公司是资料使用者。',
+          },
+        ],
+      },
+      {
+        heading: '表格收集的资料',
+        blocks: [
+          { kind: 'p', text: '联络页的查询表格收集下列资料。' },
+          {
+            kind: 'ul',
+            items: ['姓名（必填）', '公司（如填写）', '工作电邮（必填）', '电话（如填写）', '主题', '查询内容（必填）'],
+          },
+          { kind: 'p', text: 'EOSL 健康检查表格收集下列资料。' },
+          {
+            kind: 'ul',
+            items: [
+              '姓名（必填）',
+              '公司（如填写）',
+              '工作电邮（必填）',
+              '电话（如填写）',
+              '设备摘要（必填）',
+              '场地城市（如填写）',
+              '方便联络的时段（如填写）',
+              '查询内容（如填写）',
+            ],
+          },
+          {
+            kind: 'p',
+            text: '两种表格都会一并送出页面语言、页面路径及表格类型，以便我们知道查询从哪个页面送来。表格另有一个隐藏字段，只用于识别自动提交，我们不会用它联络你。',
+          },
+        ],
+      },
+      {
+        heading: '网站使用资料',
+        blocks: [
+          {
+            kind: 'p',
+            text: '本网站使用 Google Analytics 4 收集使用资料，包括 cookies、装置及浏览器资料、浏览过的页面，以及大约位置。',
+          },
+          {
+            kind: 'link',
+            before: '你可以在浏览器阻止 cookies，或使用 Google 的停用附加组件（',
+            label: 'https://tools.google.com/dlpage/gaoptout',
+            href: 'https://tools.google.com/dlpage/gaoptout',
+            after: '）。',
+          },
+        ],
+      },
+      {
+        heading: '使用目的',
+        blocks: [
+          {
+            kind: 'p',
+            text: '我们使用这些资料以回复查询、提供报价及服务、跟进服务事宜，以及改善网站。我们不会出售个人资料。',
+          },
+        ],
+      },
+      {
+        heading: '资料处理者',
+        blocks: [
+          {
+            kind: 'p',
+            text: '查询经第三方表格服务 FormSubmit（formsubmit.co）送达我们。网站使用资料由 Google 处理。本网站由 GitHub Pages 托管。这些供应商可能在香港以外处理资料。',
+          },
+        ],
+      },
+      {
+        heading: '保留期限',
+        blocks: [
+          {
+            kind: 'p',
+            text: '我们只在达至上述目的所需的期间，或法律要求的期间，保留个人资料。',
+          },
+        ],
+      },
+      {
+        heading: '你的权利',
+        blocks: [
+          {
+            kind: 'p',
+            text: '你可根据《个人资料（私隐）条例》要求查阅及改正你的个人资料。按法律允许，我们或会就查阅资料要求收取合理费用。',
+          },
+        ],
+      },
+      {
+        heading: '政策更新',
+        blocks: [
+          { kind: 'p', text: '我们或会更新本政策。更新版本会刊登于本页。' },
+        ],
+      },
+    ],
+    contactHeading: '联络我们',
+    contactLead: '如对本政策或你的个人资料有查询，请用以下方式联络我们。',
   },
   notFound: {
     title: '这个页面不在本网站。',

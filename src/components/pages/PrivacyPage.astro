@@ -1,0 +1,62 @@
+---
+import type { Dict, PrivacyBlock } from '../../content/types';
+import { officeAddress, officeLocale, officePhone } from '../../config';
+
+interface Props {
+  dict: Dict;
+  code: string;
+}
+
+const { dict, code } = Astro.props;
+const address = officeAddress[officeLocale(code)];
+const { privacy } = dict;
+
+function isLink(block: PrivacyBlock): block is Extract<PrivacyBlock, { kind: 'link' }> {
+  return block.kind === 'link';
+}
+---
+
+<header class="page-hero">
+  <div class="wrap narrow">
+    <h1>{privacy.title}</h1>
+    <p class="lede">{privacy.updated}</p>
+  </div>
+</header>
+<section class="section section-tight">
+  <div class="wrap narrow prose">
+    {
+      privacy.sections.map((section) => (
+        <>
+          <h2>{section.heading}</h2>
+          {section.blocks.map((block) => {
+            if (block.kind === 'ul') {
+              return (
+                <ul class="plain">
+                  {block.items.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              );
+            }
+            if (isLink(block)) {
+              return (
+                <p>{block.before}<a href={block.href}>{block.label}</a>{block.after}</p>
+              );
+            }
+            return <p>{block.text}</p>;
+          })}
+        </>
+      ))
+    }
+    <h2>{privacy.contactHeading}</h2>
+    <p>{privacy.contactLead}</p>
+    <p>
+      {dict.contact.phoneLabel}<br />
+      <a href={`tel:${officePhone.tel}`}>{officePhone.display}</a>
+    </p>
+    <p>
+      {dict.contact.addressLabel}<br />
+      {address}
+    </p>
+  </div>
+</section>

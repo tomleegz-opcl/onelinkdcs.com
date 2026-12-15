@@ -28,6 +28,16 @@ export interface ProseSection {
   paragraphs: string[];
 }
 
+export type PrivacyBlock =
+  | { kind: 'p'; text: string }
+  | { kind: 'link'; before: string; label: string; href: string; after: string }
+  | { kind: 'ul'; items: string[] };
+
+export interface PrivacySection {
+  heading: string;
+  blocks: PrivacyBlock[];
+}
+
 export interface ServiceCopy {
   name: string;
   menu: string;
@@ -110,6 +120,7 @@ export interface Dict {
     inquiry: string;
     rights: string;
     region: string;
+    privacy: string;
   };
   form: {
     name: string;
@@ -125,6 +136,9 @@ export interface Dict {
     submitEosl: string;
     required: string;
     honeypot: string;
+    consentBefore: string;
+    consentLink: string;
+    consentAfter: string;
     topics: { value: string; label: string }[];
   };
   sla: {
@@ -247,6 +261,14 @@ export interface Dict {
     thanksTitle: string;
     thanksBody: string;
     thanksBack: string;
+  };
+  privacy: {
+    seoDescription: string;
+    title: string;
+    updated: string;
+    sections: PrivacySection[];
+    contactHeading: string;
+    contactLead: string;
   };
   notFound: {
     title: string;

@@ -43,6 +43,7 @@ const en = {
     inquiry: 'Submit an inquiry',
     rights: 'ONE LINK (HK) TECHNOLOGY CO., LIMITED. All rights reserved.',
     region: 'Hong Kong · Asia',
+    privacy: 'Privacy Policy',
   },
   form: {
     name: 'Name',
@@ -58,6 +59,9 @@ const en = {
     submitEosl: 'Request the health check',
     required: 'Required',
     honeypot: 'Company website',
+    consentBefore: 'By submitting, you agree to our ',
+    consentLink: 'Privacy Policy',
+    consentAfter: '.',
     topics: [
       { value: 'infrastructure', label: 'Infrastructure maintenance' },
       { value: 'maintenance', label: 'Maintenance and spare parts' },
@@ -396,6 +400,121 @@ const en = {
     thanksTitle: 'Enquiry received',
     thanksBody: 'Thank you. We have your enquiry and aim to reply within one business day.',
     thanksBack: 'Back to contact',
+  },
+  privacy: {
+    seoDescription:
+      'How ONE LINK (HK) TECHNOLOGY CO., LIMITED handles personal data from enquiry forms and Google Analytics 4 on this website.',
+    title: 'Privacy Policy',
+    updated: 'Last updated: 15 December 2026',
+    sections: [
+      {
+        heading: 'Who we are',
+        blocks: [
+          {
+            kind: 'p',
+            text: 'ONE LINK (HK) TECHNOLOGY CO., LIMITED, operating the brand ONE LINK Data Centre Service, is responsible for the personal data described in this policy. We handle that data under the Hong Kong Personal Data (Privacy) Ordinance (Cap. 486). Under that Ordinance, the company is the data user.',
+          },
+        ],
+      },
+      {
+        heading: 'Information from enquiry forms',
+        blocks: [
+          { kind: 'p', text: 'The enquiry form on the contact page collects:' },
+          {
+            kind: 'ul',
+            items: [
+              'Name (required)',
+              'Company (if provided)',
+              'Work email (required)',
+              'Phone (if provided)',
+              'Topic',
+              'How can we help? (required)',
+            ],
+          },
+          { kind: 'p', text: 'The EOSL health-check form collects:' },
+          {
+            kind: 'ul',
+            items: [
+              'Name (required)',
+              'Company (if provided)',
+              'Work email (required)',
+              'Phone (if provided)',
+              'Equipment summary (required)',
+              'Site city (if provided)',
+              'Preferred contact window (if provided)',
+              'How can we help? (if provided)',
+            ],
+          },
+          {
+            kind: 'p',
+            text: 'Both forms also send the page language, the page address and the form type, so we know which page the enquiry came from. Each form has a hidden field used only to detect automated submissions. We do not use that field to contact you.',
+          },
+        ],
+      },
+      {
+        heading: 'Website usage data',
+        blocks: [
+          {
+            kind: 'p',
+            text: 'This website uses Google Analytics 4 to collect usage data, including cookies, device and browser information, pages visited and approximate location.',
+          },
+          {
+            kind: 'link',
+            before: 'You can block cookies in your browser, or use Google\'s opt-out add-on (',
+            label: 'https://tools.google.com/dlpage/gaoptout',
+            href: 'https://tools.google.com/dlpage/gaoptout',
+            after: ').',
+          },
+        ],
+      },
+      {
+        heading: 'Why we use it',
+        blocks: [
+          {
+            kind: 'p',
+            text: 'We use this data to respond to enquiries, provide quotations and services, follow up on service matters, and improve the website. We do not sell personal data.',
+          },
+        ],
+      },
+      {
+        heading: 'Who processes it',
+        blocks: [
+          {
+            kind: 'p',
+            text: 'Enquiries are delivered through the third-party form service FormSubmit (formsubmit.co). Website usage data is processed by Google. This website is hosted on GitHub Pages. These providers may process data outside Hong Kong.',
+          },
+        ],
+      },
+      {
+        heading: 'How long we keep it',
+        blocks: [
+          {
+            kind: 'p',
+            text: 'We keep personal data only for as long as needed for the purposes above, or as required by law.',
+          },
+        ],
+      },
+      {
+        heading: 'Your rights',
+        blocks: [
+          {
+            kind: 'p',
+            text: 'You may request access to and correction of your personal data under the Personal Data (Privacy) Ordinance. We may charge a reasonable fee for a data access request, as allowed by law.',
+          },
+        ],
+      },
+      {
+        heading: 'Changes to this policy',
+        blocks: [
+          {
+            kind: 'p',
+            text: 'We may update this policy. The updated version will be posted on this page.',
+          },
+        ],
+      },
+    ],
+    contactHeading: 'How to contact us',
+    contactLead: 'For questions about this policy or your personal data, contact us as follows.',
   },
   notFound: {
     title: 'That page is not on this site.',
