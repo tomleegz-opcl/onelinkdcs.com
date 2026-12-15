@@ -1,5 +1,5 @@
 # Production deploy. A push to main publishes https://www.onelinkdcs.com
-# from the repository root. Search engines stay out while ALLOW_INDEXING is false.
+# from the repository root. ALLOW_INDEXING is true, so content pages may be indexed.
 # This workflow does not change DNS or GitHub Pages settings.
 
 name: Deploy to GitHub Pages
@@ -37,7 +37,7 @@ jobs:
           SITE_URL: https://www.onelinkdcs.com
           BASE_PATH: ""
           DEPLOY_ENV: production
-          ALLOW_INDEXING: false
+          ALLOW_INDEXING: true
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

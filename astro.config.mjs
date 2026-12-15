@@ -82,6 +82,8 @@ export default defineConfig({
             ? `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}${basePath}/sitemap-index.xml\n`
             : 'User-agent: *\nDisallow: /\n';
           await fs.writeFile(path.join(outDir, 'robots.txt'), robots);
+          const sitemapIndex = path.join(outDir, 'sitemap-index.xml');
+          await fs.copyFile(sitemapIndex, path.join(outDir, 'sitemap.xml'));
           const cnamePath = path.join(outDir, 'CNAME');
           if (isTestDeploy) await fs.rm(cnamePath, { force: true });
           else await fs.writeFile(cnamePath, 'www.onelinkdcs.com\n');

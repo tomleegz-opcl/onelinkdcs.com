@@ -84,13 +84,13 @@ A plain `npm run build` uses these defaults:
 
 - `SITE_URL` is `https://www.onelinkdcs.com` (origin only, no path). Canonical, hreflang, Open Graph, and JSON-LD use that origin.
 - `BASE_PATH` is empty, so pages and assets are served from `/`.
-- `ALLOW_INDEXING` is off unless the value is exactly `true`. Every page sends `noindex, nofollow`. `robots.txt` is `Disallow: /` and does not name the sitemap.
+- `ALLOW_INDEXING` is on only when the value is exactly `true`. The production workflow sets it to `true`. Content pages then send `index, follow`. `robots.txt` allows crawling and names `https://www.onelinkdcs.com/sitemap-index.xml`. A copy of that sitemap index is also written to `/sitemap.xml`. The root redirect, the 404 page, and each contact thank-you page stay `noindex` and are left out of the sitemap.
 - `public/CNAME` contains `www.onelinkdcs.com`. The production build keeps that file in the output. A build with `DEPLOY_ENV=test` removes it.
 - `public/.nojekyll` is present so a branch deploy would not drop `_astro`.
 
-`.github/workflows/deploy-github-pages.yml` is the only workflow that deploys. A push to `main` builds with `SITE_URL=https://www.onelinkdcs.com`, an empty `BASE_PATH`, `DEPLOY_ENV=production`, and `ALLOW_INDEXING=false`, then publishes the `dist` folder. The former test workflow (`.github/workflows/pages.yml`) is removed so a second deploy cannot race this one.
+`.github/workflows/deploy-github-pages.yml` is the only workflow that deploys. A push to `main` builds with `SITE_URL=https://www.onelinkdcs.com`, an empty `BASE_PATH`, `DEPLOY_ENV=production`, and `ALLOW_INDEXING=true`, then publishes the `dist` folder. The former test workflow (`.github/workflows/pages.yml`) is removed so a second deploy cannot race this one.
 
-Search engines stay out until the owner turns indexing on. To allow indexing later, change this line in `.github/workflows/deploy-github-pages.yml` from `ALLOW_INDEXING: false` to `ALLOW_INDEXING: true` and push. Content pages then send `index, follow`, and `robots.txt` allows crawling and names the sitemap. The root redirect, the 404 page, and each contact thank-you page stay `noindex`.
+Search indexing is on for that production build. To turn it off again, change `ALLOW_INDEXING: true` to `ALLOW_INDEXING: false` in `.github/workflows/deploy-github-pages.yml` and push. The root redirect, the 404 page, and each contact thank-you page stay `noindex` either way.
 
 Forms cannot use Pages Functions here. Enquiry and EOSL forms POST to FormSubmit. The default action is `https://formsubmit.co/tom@one-link.net`. Set `PUBLIC_FORM_ENDPOINT` to a hashed FormSubmit alias when that plain address should be replaced. FormSubmit’s captcha stays on. Turnstile loads only after `PUBLIC_TURNSTILE_SITE_KEY` is set. See `.env.example` and `PLACEHOLDERS.md`. The first real submission activates FormSubmit; do not send a test from this repository.
 
