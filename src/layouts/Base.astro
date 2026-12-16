@@ -195,21 +195,60 @@ s0.parentNode.insertBefore(s1,s0);
 
         function isTawkFrame(frame) {
           var src = frame.getAttribute('src') || '';
-          var title = (frame.getAttribute('title') || '').toLowerCase();
+          var title = frame.getAttribute('title') || '';
           var id = (frame.id || '').toLowerCase();
-          return src.indexOf('tawk.to') !== -1 || title.indexOf('chat') !== -1 || id.indexOf('tawk') !== -1;
+          var name = (frame.getAttribute('name') || '').toLowerCase();
+          if (src.indexOf('tawk.to') !== -1 || id.indexOf('tawk') !== -1 || name.indexOf('tawk') !== -1) return true;
+          var titleLower = title.toLowerCase();
+          // Live widgets use src="about:blank". English title is "chat widget";
+          // Chinese widgets use "聊天小工具". The id does not contain "tawk".
+          if (titleLower.indexOf('chat') !== -1 || titleLower.indexOf('widget') !== -1) return true;
+          if (title.indexOf('聊天') !== -1 || title.indexOf('小工具') !== -1) return true;
+          return false;
+        }
+
+        function frameBox(frame) {
+          return frame.getBoundingClientRect();
+        }
+
+        function isNativePreview(box) {
+          // The welcome card is a wide bubble. The round button and the small
+          // "We Are Here!" attention grabber are compact and are not a preview.
+          // An open chat window is taller than this.
+          return box.width >= 230 && box.height >= 100 && box.height < 520 && box.width * box.height >= 32000;
         }
 
         function nativePreviewVisible() {
           var frames = document.querySelectorAll('iframe');
           for (var i = 0; i < frames.length; i++) {
-            var frame = frames[i];
-            if (!isTawkFrame(frame)) continue;
-            var box = frame.getBoundingClientRect();
-            var area = box.width * box.height;
-            if (box.width >= 220 && box.height >= 190 && box.height < 520 && area >= 50000) return true;
+            if (!isTawkFrame(frames[i])) continue;
+            if (isNativePreview(frameBox(frames[i]))) return true;
           }
           return false;
+        }
+
+        function placeBesideLauncher() {
+          var frames = document.querySelectorAll('iframe');
+          var launcher = null;
+          for (var i = 0; i < frames.length; i++) {
+            if (!isTawkFrame(frames[i])) continue;
+            var box = frameBox(frames[i]);
+            if (box.width < 40 || box.height < 40 || box.width >= 230 || box.height >= 220) continue;
+            if (box.bottom < window.innerHeight - 80) continue;
+            if (!launcher || box.width * box.height < launcher.area) launcher = { box: box, area: box.width * box.height };
+          }
+          if (!launcher) {
+            root.style.bottom = '';
+            root.style.right = '';
+            return;
+          }
+          if (window.innerWidth <= 680) {
+            root.style.right = Math.round(window.innerWidth - launcher.box.left + 8) + 'px';
+            root.style.bottom = Math.max(12, Math.round(window.innerHeight - launcher.box.bottom)) + 'px';
+            return;
+          }
+          root.style.right = Math.max(12, Math.round(window.innerWidth - launcher.box.right)) + 'px';
+          root.style.bottom = Math.round(window.innerHeight - launcher.box.top + 8) + 'px';
         }
 
         function sync() {
@@ -218,6 +257,7 @@ s0.parentNode.insertBefore(s1,s0);
             open = window.Tawk_API.isChatMaximized();
           }
           if (!open && nativePreviewVisible()) sawNative = true;
+          placeBesideLauncher();
           root.hidden = !armed || sawNative || open;
         }
 
@@ -225,10 +265,10 @@ s0.parentNode.insertBefore(s1,s0);
           var frames = document.querySelectorAll('iframe');
           for (var i = 0; i < frames.length; i++) {
             var frame = frames[i];
-            if (!isTawkFrame(frame) || seen.has(frame)) continue;
+            if (seen.has(frame)) continue;
             seen.add(frame);
             resizeObserver.observe(frame);
-            new MutationObserver(sync).observe(frame, { attributes: true });
+            new MutationObserver(sync).observe(frame, { attributes: true, attributeFilter: ['title', 'src', 'id', 'name', 'style', 'class'] });
           }
           sync();
         }
@@ -277,9 +317,10 @@ s0.parentNode.insertBefore(s1,s0);
       .tawk-welcome {
         position: fixed;
         z-index: 1000002;
-        right: max(12px, env(safe-area-inset-right));
-        bottom: calc(104px + env(safe-area-inset-bottom));
-        width: min(272px, calc(100vw - 24px));
+        right: max(16px, env(safe-area-inset-right));
+        bottom: calc(88px + env(safe-area-inset-bottom));
+        width: max-content;
+        max-width: min(260px, calc(100vw - 120px));
         display: flex;
         flex-direction: column;
         align-items: flex-end;
@@ -288,7 +329,8 @@ s0.parentNode.insertBefore(s1,s0);
       }
       .tawk-welcome[hidden] { display: none !important; }
       .tawk-welcome-greet {
-        width: 100%;
+        width: auto;
+        max-width: 100%;
         margin: 0;
         border: 0;
         border-radius: 16px;
@@ -327,7 +369,14 @@ s0.parentNode.insertBefore(s1,s0);
         outline-offset: 2px;
       }
       @media (max-width: 680px) {
-        .tawk-welcome { bottom: calc(92px + env(safe-area-inset-bottom)); width: min(248px, calc(100vw - 88px)); }
+        .tawk-welcome {
+          right: 84px;
+          bottom: max(16px, env(safe-area-inset-bottom));
+          max-width: calc(100vw - 104px);
+          gap: 6px;
+        }
+        .tawk-welcome-greet { font-size: 14px; line-height: 1.3; padding: 8px 12px; }
+        .tawk-welcome-actions button { font-size: 13px; padding: 5px 10px; }
       }
       @media print { .tawk-welcome { display: none !important; } }
     </style>
