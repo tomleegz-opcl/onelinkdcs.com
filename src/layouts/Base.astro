@@ -212,10 +212,9 @@ s0.parentNode.insertBefore(s1,s0);
         }
 
         function isNativePreview(box) {
-          // The welcome card is a wide bubble. The round button and the small
-          // "We Are Here!" attention grabber are compact and are not a preview.
-          // An open chat window is taller than this.
-          return box.width >= 230 && box.height >= 100 && box.height < 520 && box.width * box.height >= 32000;
+          // Greeting card: wide and fairly tall. The round button and the
+          // "We Are Here!" grabber are smaller and must not count as the preview.
+          return box.width >= 260 && box.height >= 160 && box.height < 520 && box.width * box.height >= 48000;
         }
 
         function nativePreviewVisible() {
@@ -227,28 +226,115 @@ s0.parentNode.insertBefore(s1,s0);
           return false;
         }
 
-        function placeBesideLauncher() {
+        function cornerCluster() {
           var frames = document.querySelectorAll('iframe');
-          var launcher = null;
+          var cluster = null;
           for (var i = 0; i < frames.length; i++) {
             if (!isTawkFrame(frames[i])) continue;
             var box = frameBox(frames[i]);
-            if (box.width < 40 || box.height < 40 || box.width >= 230 || box.height >= 220) continue;
-            if (box.bottom < window.innerHeight - 80) continue;
-            if (!launcher || box.width * box.height < launcher.area) launcher = { box: box, area: box.width * box.height };
+            if (box.width < 24 || box.height < 24) continue;
+            if (isNativePreview(box) || box.height >= 520 || box.width >= 420) continue;
+            if (box.bottom < window.innerHeight - 180) continue;
+            if (box.left < window.innerWidth * 0.4) continue;
+            if (!cluster) cluster = { left: box.left, top: box.top, right: box.right, bottom: box.bottom };
+            else {
+              cluster.left = Math.min(cluster.left, box.left);
+              cluster.top = Math.min(cluster.top, box.top);
+              cluster.right = Math.max(cluster.right, box.right);
+              cluster.bottom = Math.max(cluster.bottom, box.bottom);
+            }
           }
-          if (!launcher) {
-            root.style.bottom = '';
-            root.style.right = '';
-            return;
+          return cluster;
+        }
+
+        function pad(box, amount) {
+          return {
+            left: box.left - amount,
+            top: box.top - amount,
+            right: box.right + amount,
+            bottom: box.bottom + amount
+          };
+        }
+
+        function intersects(a, b) {
+          return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+        }
+
+        function textObstacles() {
+          var list = [];
+          function addRect(r, weight) {
+            if (!r || r.width < 2 || r.height < 2) return;
+            list.push({ left: r.left, top: r.top, right: r.right, bottom: r.bottom, weight: weight });
           }
-          if (window.innerWidth <= 680) {
-            root.style.right = Math.round(window.innerWidth - launcher.box.left + 8) + 'px';
-            root.style.bottom = Math.max(12, Math.round(window.innerHeight - launcher.box.bottom)) + 'px';
-            return;
+          var textNodes = document.querySelectorAll('h1, h2, h3, p, li');
+          for (var i = 0; i < textNodes.length; i++) {
+            if (root.contains(textNodes[i])) continue;
+            var range = document.createRange();
+            range.selectNodeContents(textNodes[i]);
+            var rects = range.getClientRects();
+            for (var r = 0; r < rects.length; r++) addRect(rects[r], 1);
           }
-          root.style.right = Math.max(12, Math.round(window.innerWidth - launcher.box.right)) + 'px';
-          root.style.bottom = Math.round(window.innerHeight - launcher.box.top + 8) + 'px';
+          var controls = document.querySelectorAll('a, button');
+          for (var c = 0; c < controls.length; c++) {
+            if (root.contains(controls[c])) continue;
+            var box = controls[c].getBoundingClientRect();
+            if (box.width > window.innerWidth * 0.92 && box.height > 64) continue;
+            addRect(box, 40);
+          }
+          return list;
+        }
+
+        function overlapArea(box, obstacles) {
+          var area = 0;
+          for (var i = 0; i < obstacles.length; i++) {
+            var other = obstacles[i];
+            var w = Math.min(box.right, other.right) - Math.max(box.left, other.left);
+            var h = Math.min(box.bottom, other.bottom) - Math.max(box.top, other.top);
+            if (w > 0 && h > 0) area += w * h * other.weight;
+          }
+          return area;
+        }
+
+        function cardSize() {
+          var wasHidden = root.hidden;
+          root.hidden = false;
+          root.style.visibility = 'hidden';
+          var rect = root.getBoundingClientRect();
+          root.style.visibility = '';
+          if (wasHidden) root.hidden = true;
+          return { w: rect.width, h: rect.height };
+        }
+
+        function placeCard() {
+          var size = cardSize();
+          if (size.w < 20 || size.h < 20) return;
+          var cluster = cornerCluster();
+          var obstacles = textObstacles();
+          var margin = 4;
+          var vw = window.innerWidth;
+          var vh = window.innerHeight;
+          var guard = cluster ? pad(cluster, 10) : null;
+          var best = null;
+          function consider(x, y) {
+            if (x < margin || y < vh * 0.42) return;
+            if (x + size.w > vw - margin || y + size.h > vh - margin) return;
+            var box = { left: x, top: y, right: x + size.w, bottom: y + size.h };
+            if (guard && intersects(box, guard)) return;
+            var hit = overlapArea(box, obstacles);
+            var near = x * 4 + y;
+            if (!best || hit < best.hit || (hit === best.hit && near > best.near)) best = { x: x, y: y, hit: hit, near: near };
+          }
+          if (cluster) {
+            consider(cluster.right - size.w, cluster.top - 10 - size.h);
+            consider(vw - margin - size.w, cluster.top - 10 - size.h);
+            consider(cluster.left - 10 - size.w, cluster.bottom - size.h);
+          }
+          for (var y = vh - margin - size.h; y >= vh * 0.42; y -= 8) {
+            for (var x = vw - margin - size.w; x >= margin; x -= 8) consider(x, y);
+          }
+          if (!best) return;
+          root.style.right = Math.round(vw - (best.x + size.w)) + 'px';
+          root.style.bottom = Math.round(vh - (best.y + size.h)) + 'px';
         }
 
         function sync() {
@@ -257,7 +343,7 @@ s0.parentNode.insertBefore(s1,s0);
             open = window.Tawk_API.isChatMaximized();
           }
           if (!open && nativePreviewVisible()) sawNative = true;
-          placeBesideLauncher();
+          placeCard();
           root.hidden = !armed || sawNative || open;
         }
 
@@ -316,11 +402,11 @@ s0.parentNode.insertBefore(s1,s0);
     <style>
       .tawk-welcome {
         position: fixed;
-        z-index: 1000002;
+        z-index: 2147483000;
         right: max(16px, env(safe-area-inset-right));
-        bottom: calc(88px + env(safe-area-inset-bottom));
+        bottom: calc(96px + env(safe-area-inset-bottom));
         width: max-content;
-        max-width: min(260px, calc(100vw - 120px));
+        max-width: min(260px, calc(100vw - 24px));
         display: flex;
         flex-direction: column;
         align-items: flex-end;
@@ -370,13 +456,15 @@ s0.parentNode.insertBefore(s1,s0);
       }
       @media (max-width: 680px) {
         .tawk-welcome {
-          right: 84px;
-          bottom: max(16px, env(safe-area-inset-bottom));
-          max-width: calc(100vw - 104px);
+          right: max(12px, env(safe-area-inset-right));
+          bottom: calc(88px + env(safe-area-inset-bottom));
+          max-width: min(230px, calc(100vw - 20px));
           gap: 6px;
         }
-        .tawk-welcome-greet { font-size: 14px; line-height: 1.3; padding: 8px 12px; }
-        .tawk-welcome-actions button { font-size: 13px; padding: 5px 10px; }
+        .tawk-welcome { gap: 4px; max-width: min(240px, calc(100vw - 16px)); }
+        .tawk-welcome-greet { white-space: nowrap; font-size: 13px; line-height: 1.25; padding: 6px 10px; }
+        .tawk-welcome-actions { flex-direction: row; flex-wrap: nowrap; justify-content: flex-end; gap: 4px; }
+        .tawk-welcome-actions button { font-size: 12px; line-height: 1.2; padding: 3px 7px; white-space: nowrap; }
       }
       @media print { .tawk-welcome { display: none !important; } }
     </style>
