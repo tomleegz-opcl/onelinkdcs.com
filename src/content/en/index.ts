@@ -405,7 +405,7 @@ const en = {
     seoDescription:
       'How ONE LINK (HK) TECHNOLOGY CO., LIMITED handles personal data from enquiry forms and Google Analytics 4 on this website.',
     title: 'Privacy Policy',
-    updated: 'Last updated: 15 December 2026',
+    updated: 'Last updated: 16 December 2026',
     sections: [
       {
         heading: 'Who we are',
@@ -465,6 +465,26 @@ const en = {
             href: 'https://tools.google.com/dlpage/gaoptout',
             after: ').',
           },
+          {
+            kind: 'p',
+            text: 'The live chat service Tawk.to sets the cookies and local storage needed for the chat to work.',
+          },
+        ],
+      },
+      {
+        heading: 'Live chat',
+        blocks: [
+          {
+            kind: 'p',
+            text: 'This website uses Tawk.to (tawk.to, a third-party live chat service) to provide online chat. When you use the chat, the messages and any details you choose to give (for example name, phone or email), together with technical data such as IP address, browser and pages viewed, are processed by Tawk.to on our behalf so we can answer enquiries. Tawk.to sets the cookies and local storage needed for the chat to work.',
+          },
+          {
+            kind: 'link',
+            before: 'Tawk.to\'s privacy policy: ',
+            label: 'https://www.tawk.to/privacy-policy/',
+            href: 'https://www.tawk.to/privacy-policy/',
+            after: '.',
+          },
         ],
       },
       {
@@ -481,7 +501,7 @@ const en = {
         blocks: [
           {
             kind: 'p',
-            text: 'Enquiries are delivered through the third-party form service FormSubmit (formsubmit.co). Website usage data is processed by Google. This website is hosted on GitHub Pages. These providers may process data outside Hong Kong.',
+            text: 'Enquiries are delivered through the third-party form service FormSubmit (formsubmit.co). Website usage data is processed by Google. This website is hosted on GitHub Pages. These providers may process data outside Hong Kong. Online chat is processed on our behalf by Tawk.to (tawk.to).',
           },
         ],
       },

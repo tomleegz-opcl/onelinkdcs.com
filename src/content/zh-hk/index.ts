@@ -351,7 +351,7 @@ const zhHk = {
   privacy: {
     seoDescription: 'ONE LINK (HK) TECHNOLOGY CO., LIMITED 如何處理本網站查詢表格及 Google Analytics 4 所收集的個人資料。',
     title: '隱私政策',
-    updated: '最後更新：2026年12月15日',
+    updated: '最後更新：2026年12月16日',
     sections: [
       {
         heading: '我們是誰',
@@ -404,6 +404,26 @@ const zhHk = {
             href: 'https://tools.google.com/dlpage/gaoptout',
             after: '）。',
           },
+          {
+            kind: 'p',
+            text: '線上對話服務 Tawk.to 會設定對話所需的 cookies 及本地儲存。',
+          },
+        ],
+      },
+      {
+        heading: '線上對話',
+        blocks: [
+          {
+            kind: 'p',
+            text: '本網站使用 Tawk.to（tawk.to，第三方線上對話服務）提供線上對話。當你使用對話時，對話內容，以及你選擇提供的資料（例如姓名、電話、電郵），連同 IP 地址、瀏覽器及瀏覽過的頁面等技術資料，會由 Tawk.to 代我們處理，以便回覆查詢。Tawk.to 會設定對話運作所需的 cookies 及本地儲存。',
+          },
+          {
+            kind: 'link',
+            before: 'Tawk.to 的私隱政策：',
+            label: 'https://www.tawk.to/privacy-policy/',
+            href: 'https://www.tawk.to/privacy-policy/',
+            after: '。',
+          },
         ],
       },
       {
@@ -420,7 +440,7 @@ const zhHk = {
         blocks: [
           {
             kind: 'p',
-            text: '查詢經第三方表格服務 FormSubmit（formsubmit.co）送達我們。網站使用資料由 Google 處理。本網站由 GitHub Pages 託管。這些供應商可能在香港以外處理資料。',
+            text: '查詢經第三方表格服務 FormSubmit（formsubmit.co）送達我們。網站使用資料由 Google 處理。本網站由 GitHub Pages 託管。這些供應商可能在香港以外處理資料。線上對話由 Tawk.to（tawk.to）代我們處理。',
           },
         ],
       },
