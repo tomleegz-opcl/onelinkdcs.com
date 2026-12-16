@@ -85,6 +85,21 @@ const nodes: object[] = [
 if (faqs.length) nodes.push(faqNode(faqs));
 if (service) nodes.push(serviceNode({ ...service, url: canonical }));
 const otherOg = localeDefs.filter((locale) => locale.ogLocale !== ogLocale);
+const tawkWidgets: Record<string, string> = {
+  'zh-hk': '1k9ua08g4',
+  'zh-cn': '1k9ua1gtc',
+  en: '1k9u8f77g',
+};
+const tawkWidgetId = tawkWidgets[localePath] ?? tawkWidgets['zh-hk'];
+const tawkScript = `var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/6b21ed7677a576440cf760e9/${tawkWidgetId}';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();`;
 ---
 
 <!doctype html>
@@ -148,17 +163,7 @@ const otherOg = localeDefs.filter((locale) => locale.ogLocale !== ogLocale);
     </main>
     <Footer dict={dict} code={code} />
     <!--Start of Tawk.to Script-->
-    <script is:inline type="text/javascript">
-var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-(function(){
-var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-s1.async=true;
-s1.src='https://embed.tawk.to/6b21ed7677a576440cf760e9/1k9u8f77g';
-s1.charset='UTF-8';
-s1.setAttribute('crossorigin','*');
-s0.parentNode.insertBefore(s1,s0);
-})();
-</script>
+    <script is:inline type="text/javascript" set:html={tawkScript}></script>
     <!--End of Tawk.to Script-->
   </body>
 </html>
