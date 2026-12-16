@@ -91,6 +91,21 @@ const tawkWidgets: Record<string, string> = {
   en: '1k9u8f77g',
 };
 const tawkWidgetId = tawkWidgets[localePath] ?? tawkWidgets['zh-hk'];
+const tawkWelcomeByLocale = {
+  'zh-hk': {
+    greet: '👋 你好！有咩可以幫到你？',
+    replies: ['我有問題想查詢', '想了解更多'],
+  },
+  'zh-cn': {
+    greet: '👋 您好！有什么可以帮您？',
+    replies: ['我有问题想咨询', '想了解更多'],
+  },
+  en: {
+    greet: '👋 Hi! How can we help?',
+    replies: ['I have a question', 'Tell me more'],
+  },
+} as const;
+const tawkWelcome = tawkWelcomeByLocale[localePath as keyof typeof tawkWelcomeByLocale] ?? tawkWelcomeByLocale['zh-hk'];
 const tawkScript = `var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
 (function(){
 var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
@@ -162,8 +177,159 @@ s0.parentNode.insertBefore(s1,s0);
       <slot />
     </main>
     <Footer dict={dict} code={code} />
+    <div id="tawk-welcome" class="tawk-welcome" hidden>
+      <button type="button" class="tawk-welcome-greet">{tawkWelcome.greet}</button>
+      <div class="tawk-welcome-actions">
+        {tawkWelcome.replies.map((reply) => <button type="button">{reply}</button>)}
+      </div>
+    </div>
+    <script is:inline>
+      (function () {
+        var root = document.getElementById('tawk-welcome');
+        if (!root) return;
+        var armed = false;
+        var sawNative = false;
+        var chatOpen = false;
+        var seen = new WeakSet();
+        var resizeObserver = new ResizeObserver(sync);
+
+        function isTawkFrame(frame) {
+          var src = frame.getAttribute('src') || '';
+          var title = (frame.getAttribute('title') || '').toLowerCase();
+          var id = (frame.id || '').toLowerCase();
+          return src.indexOf('tawk.to') !== -1 || title.indexOf('chat') !== -1 || id.indexOf('tawk') !== -1;
+        }
+
+        function nativePreviewVisible() {
+          var frames = document.querySelectorAll('iframe');
+          for (var i = 0; i < frames.length; i++) {
+            var frame = frames[i];
+            if (!isTawkFrame(frame)) continue;
+            var box = frame.getBoundingClientRect();
+            var area = box.width * box.height;
+            if (box.width >= 220 && box.height >= 190 && box.height < 520 && area >= 50000) return true;
+          }
+          return false;
+        }
+
+        function sync() {
+          var open = chatOpen;
+          if (window.Tawk_API && typeof window.Tawk_API.isChatMaximized === 'function') {
+            open = window.Tawk_API.isChatMaximized();
+          }
+          if (!open && nativePreviewVisible()) sawNative = true;
+          root.hidden = !armed || sawNative || open;
+        }
+
+        function watch() {
+          var frames = document.querySelectorAll('iframe');
+          for (var i = 0; i < frames.length; i++) {
+            var frame = frames[i];
+            if (!isTawkFrame(frame) || seen.has(frame)) continue;
+            seen.add(frame);
+            resizeObserver.observe(frame);
+            new MutationObserver(sync).observe(frame, { attributes: true });
+          }
+          sync();
+        }
+
+        function openChat() {
+          chatOpen = true;
+          root.hidden = true;
+          if (window.Tawk_API && typeof window.Tawk_API.maximize === 'function') window.Tawk_API.maximize();
+        }
+
+        var buttons = root.querySelectorAll('button');
+        for (var b = 0; b < buttons.length; b++) buttons[b].addEventListener('click', openChat);
+
+        window.Tawk_API = window.Tawk_API || {};
+        function chain(name, fn) {
+          var previous = window.Tawk_API[name];
+          window.Tawk_API[name] = function () {
+            if (typeof previous === 'function') previous();
+            fn();
+          };
+        }
+        chain('onLoad', function () {
+          setTimeout(function () {
+            armed = true;
+            sync();
+          }, 900);
+        });
+        chain('onChatMaximized', function () {
+          chatOpen = true;
+          root.hidden = true;
+        });
+        chain('onChatMinimized', function () {
+          chatOpen = false;
+          sync();
+        });
+
+        new MutationObserver(watch).observe(document.documentElement, { childList: true, subtree: true });
+        window.addEventListener('resize', sync);
+        watch();
+      })();
+    </script>
     <!--Start of Tawk.to Script-->
     <script is:inline type="text/javascript" set:html={tawkScript}></script>
     <!--End of Tawk.to Script-->
+    <style>
+      .tawk-welcome {
+        position: fixed;
+        z-index: 1000002;
+        right: max(12px, env(safe-area-inset-right));
+        bottom: calc(104px + env(safe-area-inset-bottom));
+        width: min(272px, calc(100vw - 24px));
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 8px;
+        font-family: inherit;
+      }
+      .tawk-welcome[hidden] { display: none !important; }
+      .tawk-welcome-greet {
+        width: 100%;
+        margin: 0;
+        border: 0;
+        border-radius: 16px;
+        background: #fff;
+        color: #1b242c;
+        box-shadow: 0 8px 24px rgba(16, 24, 32, 0.16);
+        padding: 12px 16px;
+        font: inherit;
+        font-size: 15px;
+        line-height: 1.45;
+        text-align: left;
+        cursor: pointer;
+      }
+      .tawk-welcome-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 8px;
+        max-width: 100%;
+      }
+      .tawk-welcome-actions button {
+        margin: 0;
+        border: 1.5px solid #03a84e;
+        border-radius: 999px;
+        background: #fff;
+        color: #03a84e;
+        padding: 7px 14px;
+        font: inherit;
+        font-size: 14px;
+        line-height: 1.3;
+        cursor: pointer;
+      }
+      .tawk-welcome-greet:focus-visible,
+      .tawk-welcome-actions button:focus-visible {
+        outline: 2px solid #0e5e59;
+        outline-offset: 2px;
+      }
+      @media (max-width: 680px) {
+        .tawk-welcome { bottom: calc(92px + env(safe-area-inset-bottom)); width: min(248px, calc(100vw - 88px)); }
+      }
+      @media print { .tawk-welcome { display: none !important; } }
+    </style>
   </body>
 </html>
