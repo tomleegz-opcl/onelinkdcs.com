@@ -282,7 +282,7 @@ const en = {
         {
           heading: 'Onsite coverage',
           paragraphs: [
-            'For packages that include attendance, an engineer is on site in Hong Kong within two to four hours. The contract names the sites. [ONSITE COVERAGE – Hong Kong; precise zones pending].',
+            'For packages that include attendance, an engineer is on site in Hong Kong within two to four hours. The contract names the sites. Onsite coverage is agreed in each customer\'s contract. Contact us to discuss your sites.',
           ],
         },
         {

@@ -228,14 +228,14 @@ export const services: Dict['services'] = {
       { title: 'Projects', text: 'Extra capacity for a migration, a test or a short build window.' },
       { title: 'Temporary replacement', text: 'Keep a service up while a maintained unit is out of the rack.' },
       { title: 'Known brands', text: 'Rental is drawn from the same platforms listed on the brands page.' },
-      { title: 'Terms in writing', text: 'Duration, configuration and site are agreed before anything is delivered. [RENTAL TERMS – pending].' },
+      { title: 'Terms in writing', text: 'Duration, configuration and site are agreed before anything is delivered. Rental terms are agreed in each customer\'s contract. Contact us to discuss your needs.' },
     ],
     sections: [
       {
         heading: 'When rental fits',
         paragraphs: [
           'Teams use rental when buying a permanent host is the wrong shape of commitment: a migration weekend, a proof of concept, a seasonal load, or cover while a repair is in progress. The configuration follows the workload, not a catalogue published on this site.',
-          'Commercial terms, deposits and what happens if a rented unit fails are [RENTAL TERMS – pending]. They are confirmed in the rental schedule. This page does not quote a day rate.',
+          'Commercial terms, deposits and what happens if a rented unit fails are agreed in each customer\'s contract. Contact us to discuss your needs. They are confirmed in the rental schedule. This page does not quote a day rate.',
         ],
       },
       {
@@ -249,7 +249,7 @@ export const services: Dict['services'] = {
     stepsTitle: 'How a rental is set up',
     steps: [
       { title: 'Describe', text: 'Workload, brands, rough quantity and the site city.' },
-      { title: 'Schedule', text: 'Configuration, dates and the failure arrangements. [RENTAL TERMS – pending].' },
+      { title: 'Schedule', text: 'Configuration, dates and the failure arrangements. Rental terms are agreed in each customer\'s contract. Contact us to discuss your needs.' },
       { title: 'Use', text: 'The equipment is in service for the agreed window.' },
       { title: 'Return', text: 'Equipment is returned at the end of the term.' },
     ],

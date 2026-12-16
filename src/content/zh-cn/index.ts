@@ -248,7 +248,7 @@ const zhHk = {
         {
           heading: '现场覆盖',
           paragraphs: [
-            '套餐包含到场时，工程师于两至四小时内到达香港现场。合约会指名场地。[ONSITE COVERAGE – Hong Kong; precise zones pending]。',
+            '套餐包含到场时，工程师于两至四小时内到达香港现场。合约会指名场地。具体上门服务范围按客户合约商定，欢迎联系我们查询。',
           ],
         },
         {
