@@ -91,6 +91,21 @@ const tawkWidgets: Record<string, string> = {
   en: '1k9u8f77g',
 };
 const tawkWidgetId = tawkWidgets[localePath] ?? tawkWidgets['zh-hk'];
+const tawkWelcomeByLocale = {
+  'zh-hk': {
+    greet: '👋 你好！有咩可以幫到你？',
+    replies: ['我有問題想查詢', '想了解更多'],
+  },
+  'zh-cn': {
+    greet: '👋 您好！有什么可以帮您？',
+    replies: ['我有问题想咨询', '想了解更多'],
+  },
+  en: {
+    greet: '👋 Hi! How can we help?',
+    replies: ['I have a question', 'Tell me more'],
+  },
+} as const;
+const tawkWelcome = tawkWelcomeByLocale[localePath as keyof typeof tawkWelcomeByLocale] ?? tawkWelcomeByLocale['zh-hk'];
 const tawkScript = `var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
 (function(){
 var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
@@ -162,8 +177,296 @@ s0.parentNode.insertBefore(s1,s0);
       <slot />
     </main>
     <Footer dict={dict} code={code} />
+    <div id="tawk-welcome" class="tawk-welcome" hidden>
+      <button type="button" class="tawk-welcome-greet">{tawkWelcome.greet}</button>
+      <div class="tawk-welcome-actions">
+        {tawkWelcome.replies.map((reply) => <button type="button">{reply}</button>)}
+      </div>
+    </div>
+    <script is:inline>
+      (function () {
+        var root = document.getElementById('tawk-welcome');
+        if (!root) return;
+        var armed = false;
+        var sawNative = false;
+        var chatOpen = false;
+        var seen = new WeakSet();
+        var resizeObserver = new ResizeObserver(sync);
+
+        function isTawkFrame(frame) {
+          var src = frame.getAttribute('src') || '';
+          var title = frame.getAttribute('title') || '';
+          var id = (frame.id || '').toLowerCase();
+          var name = (frame.getAttribute('name') || '').toLowerCase();
+          if (src.indexOf('tawk.to') !== -1 || id.indexOf('tawk') !== -1 || name.indexOf('tawk') !== -1) return true;
+          var titleLower = title.toLowerCase();
+          // Live widgets use src="about:blank". English title is "chat widget";
+          // Chinese widgets use "聊天小工具". The id does not contain "tawk".
+          if (titleLower.indexOf('chat') !== -1 || titleLower.indexOf('widget') !== -1) return true;
+          if (title.indexOf('聊天') !== -1 || title.indexOf('小工具') !== -1) return true;
+          return false;
+        }
+
+        function frameBox(frame) {
+          return frame.getBoundingClientRect();
+        }
+
+        function isNativePreview(box) {
+          // Greeting card: wide and fairly tall. The round button and the
+          // "We Are Here!" grabber are smaller and must not count as the preview.
+          return box.width >= 260 && box.height >= 160 && box.height < 520 && box.width * box.height >= 48000;
+        }
+
+        function nativePreviewVisible() {
+          var frames = document.querySelectorAll('iframe');
+          for (var i = 0; i < frames.length; i++) {
+            if (!isTawkFrame(frames[i])) continue;
+            if (isNativePreview(frameBox(frames[i]))) return true;
+          }
+          return false;
+        }
+
+        function cornerCluster() {
+          var frames = document.querySelectorAll('iframe');
+          var cluster = null;
+          for (var i = 0; i < frames.length; i++) {
+            if (!isTawkFrame(frames[i])) continue;
+            var box = frameBox(frames[i]);
+            if (box.width < 24 || box.height < 24) continue;
+            if (isNativePreview(box) || box.height >= 520 || box.width >= 420) continue;
+            if (box.bottom < window.innerHeight - 180) continue;
+            if (box.left < window.innerWidth * 0.4) continue;
+            if (!cluster) cluster = { left: box.left, top: box.top, right: box.right, bottom: box.bottom };
+            else {
+              cluster.left = Math.min(cluster.left, box.left);
+              cluster.top = Math.min(cluster.top, box.top);
+              cluster.right = Math.max(cluster.right, box.right);
+              cluster.bottom = Math.max(cluster.bottom, box.bottom);
+            }
+          }
+          return cluster;
+        }
+
+        function pad(box, amount) {
+          return {
+            left: box.left - amount,
+            top: box.top - amount,
+            right: box.right + amount,
+            bottom: box.bottom + amount
+          };
+        }
+
+        function intersects(a, b) {
+          return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+        }
+
+        function textObstacles() {
+          var list = [];
+          function addRect(r, weight) {
+            if (!r || r.width < 2 || r.height < 2) return;
+            list.push({ left: r.left, top: r.top, right: r.right, bottom: r.bottom, weight: weight });
+          }
+          var textNodes = document.querySelectorAll('h1, h2, h3, p, li');
+          for (var i = 0; i < textNodes.length; i++) {
+            if (root.contains(textNodes[i])) continue;
+            var range = document.createRange();
+            range.selectNodeContents(textNodes[i]);
+            var rects = range.getClientRects();
+            for (var r = 0; r < rects.length; r++) addRect(rects[r], 1);
+          }
+          var controls = document.querySelectorAll('a, button');
+          for (var c = 0; c < controls.length; c++) {
+            if (root.contains(controls[c])) continue;
+            var box = controls[c].getBoundingClientRect();
+            if (box.width > window.innerWidth * 0.92 && box.height > 64) continue;
+            addRect(box, 40);
+          }
+          return list;
+        }
+
+        function overlapArea(box, obstacles) {
+          var area = 0;
+          for (var i = 0; i < obstacles.length; i++) {
+            var other = obstacles[i];
+            var w = Math.min(box.right, other.right) - Math.max(box.left, other.left);
+            var h = Math.min(box.bottom, other.bottom) - Math.max(box.top, other.top);
+            if (w > 0 && h > 0) area += w * h * other.weight;
+          }
+          return area;
+        }
+
+        function cardSize() {
+          var wasHidden = root.hidden;
+          root.hidden = false;
+          root.style.visibility = 'hidden';
+          var rect = root.getBoundingClientRect();
+          root.style.visibility = '';
+          if (wasHidden) root.hidden = true;
+          return { w: rect.width, h: rect.height };
+        }
+
+        function placeCard() {
+          var size = cardSize();
+          if (size.w < 20 || size.h < 20) return;
+          var cluster = cornerCluster();
+          var obstacles = textObstacles();
+          var margin = 4;
+          var vw = window.innerWidth;
+          var vh = window.innerHeight;
+          var guard = cluster ? pad(cluster, 10) : null;
+          var best = null;
+          function consider(x, y) {
+            if (x < margin || y < vh * 0.42) return;
+            if (x + size.w > vw - margin || y + size.h > vh - margin) return;
+            var box = { left: x, top: y, right: x + size.w, bottom: y + size.h };
+            if (guard && intersects(box, guard)) return;
+            var hit = overlapArea(box, obstacles);
+            var near = x * 4 + y;
+            if (!best || hit < best.hit || (hit === best.hit && near > best.near)) best = { x: x, y: y, hit: hit, near: near };
+          }
+          if (cluster) {
+            consider(cluster.right - size.w, cluster.top - 10 - size.h);
+            consider(vw - margin - size.w, cluster.top - 10 - size.h);
+            consider(cluster.left - 10 - size.w, cluster.bottom - size.h);
+          }
+          for (var y = vh - margin - size.h; y >= vh * 0.42; y -= 8) {
+            for (var x = vw - margin - size.w; x >= margin; x -= 8) consider(x, y);
+          }
+          if (!best) return;
+          root.style.right = Math.round(vw - (best.x + size.w)) + 'px';
+          root.style.bottom = Math.round(vh - (best.y + size.h)) + 'px';
+        }
+
+        function sync() {
+          var open = chatOpen;
+          if (window.Tawk_API && typeof window.Tawk_API.isChatMaximized === 'function') {
+            open = window.Tawk_API.isChatMaximized();
+          }
+          if (!open && nativePreviewVisible()) sawNative = true;
+          placeCard();
+          root.hidden = !armed || sawNative || open;
+        }
+
+        function watch() {
+          var frames = document.querySelectorAll('iframe');
+          for (var i = 0; i < frames.length; i++) {
+            var frame = frames[i];
+            if (seen.has(frame)) continue;
+            seen.add(frame);
+            resizeObserver.observe(frame);
+            new MutationObserver(sync).observe(frame, { attributes: true, attributeFilter: ['title', 'src', 'id', 'name', 'style', 'class'] });
+          }
+          sync();
+        }
+
+        function openChat() {
+          chatOpen = true;
+          root.hidden = true;
+          if (window.Tawk_API && typeof window.Tawk_API.maximize === 'function') window.Tawk_API.maximize();
+        }
+
+        var buttons = root.querySelectorAll('button');
+        for (var b = 0; b < buttons.length; b++) buttons[b].addEventListener('click', openChat);
+
+        window.Tawk_API = window.Tawk_API || {};
+        function chain(name, fn) {
+          var previous = window.Tawk_API[name];
+          window.Tawk_API[name] = function () {
+            if (typeof previous === 'function') previous();
+            fn();
+          };
+        }
+        chain('onLoad', function () {
+          setTimeout(function () {
+            armed = true;
+            sync();
+          }, 900);
+        });
+        chain('onChatMaximized', function () {
+          chatOpen = true;
+          root.hidden = true;
+        });
+        chain('onChatMinimized', function () {
+          chatOpen = false;
+          sync();
+        });
+
+        new MutationObserver(watch).observe(document.documentElement, { childList: true, subtree: true });
+        window.addEventListener('resize', sync);
+        watch();
+      })();
+    </script>
     <!--Start of Tawk.to Script-->
     <script is:inline type="text/javascript" set:html={tawkScript}></script>
     <!--End of Tawk.to Script-->
+    <style>
+      .tawk-welcome {
+        position: fixed;
+        z-index: 2147483000;
+        right: max(16px, env(safe-area-inset-right));
+        bottom: calc(96px + env(safe-area-inset-bottom));
+        width: max-content;
+        max-width: min(260px, calc(100vw - 24px));
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 8px;
+        font-family: inherit;
+      }
+      .tawk-welcome[hidden] { display: none !important; }
+      .tawk-welcome-greet {
+        width: auto;
+        max-width: 100%;
+        margin: 0;
+        border: 0;
+        border-radius: 16px;
+        background: #fff;
+        color: #1b242c;
+        box-shadow: 0 8px 24px rgba(16, 24, 32, 0.16);
+        padding: 12px 16px;
+        font: inherit;
+        font-size: 15px;
+        line-height: 1.45;
+        text-align: left;
+        cursor: pointer;
+      }
+      .tawk-welcome-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 8px;
+        max-width: 100%;
+      }
+      .tawk-welcome-actions button {
+        margin: 0;
+        border: 1.5px solid #03a84e;
+        border-radius: 999px;
+        background: #fff;
+        color: #03a84e;
+        padding: 7px 14px;
+        font: inherit;
+        font-size: 14px;
+        line-height: 1.3;
+        cursor: pointer;
+      }
+      .tawk-welcome-greet:focus-visible,
+      .tawk-welcome-actions button:focus-visible {
+        outline: 2px solid #0e5e59;
+        outline-offset: 2px;
+      }
+      @media (max-width: 680px) {
+        .tawk-welcome {
+          right: max(12px, env(safe-area-inset-right));
+          bottom: calc(88px + env(safe-area-inset-bottom));
+          max-width: min(230px, calc(100vw - 20px));
+          gap: 6px;
+        }
+        .tawk-welcome { gap: 4px; max-width: min(240px, calc(100vw - 16px)); }
+        .tawk-welcome-greet { white-space: nowrap; font-size: 13px; line-height: 1.25; padding: 6px 10px; }
+        .tawk-welcome-actions { flex-direction: row; flex-wrap: nowrap; justify-content: flex-end; gap: 4px; }
+        .tawk-welcome-actions button { font-size: 12px; line-height: 1.2; padding: 3px 7px; white-space: nowrap; }
+      }
+      @media print { .tawk-welcome { display: none !important; } }
+    </style>
   </body>
 </html>
