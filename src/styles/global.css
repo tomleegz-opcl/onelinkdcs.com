@@ -159,7 +159,7 @@ p { margin: 0 0 0.9rem; }
   );
 }
 .hero-copy { max-width: 36rem; padding: 4.4rem 0 3.6rem; }
-.hero h1 { max-width: 12em; }
+.hero h1 { max-width: 14em; overflow-wrap: normal; }
 
 .banner {
   width: min(var(--max), calc(100% - var(--pad) * 2));

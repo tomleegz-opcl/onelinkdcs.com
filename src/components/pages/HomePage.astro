@@ -32,7 +32,19 @@ const { dict, code, localePath } = Astro.props;
   <div class="wrap">
     <div class="hero-copy">
       <p class="eyebrow light">{dict.home.eyebrow}</p>
-      <h1>{dict.home.title}</h1>
+      <h1>
+        {
+          dict.home.title.includes('，') ? (
+            <>
+              {dict.home.title.slice(0, dict.home.title.indexOf('，') + 1)}
+              <br />
+              {dict.home.title.slice(dict.home.title.indexOf('，') + 1).trim()}
+            </>
+          ) : (
+            dict.home.title
+          )
+        }
+      </h1>
       <p class="lede light">{dict.home.lead}</p>
       <div class="btn-row">
         <a class="btn btn-primary" href={hrefFor(code, 'contact')}>{dict.actions.contact}</a>

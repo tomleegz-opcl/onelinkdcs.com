@@ -119,7 +119,7 @@ const en = {
     seoDescription:
       'Data centre services in Hong Kong and Asia: operations, facility maintenance for power, cooling, fire and water, and third party IT maintenance. GPU server repair, rental and multi-vendor support.',
     eyebrow: 'Data centre services · Hong Kong and Asia',
-    title: 'One partner across the data centre lifecycle.',
+    title: 'One Link to Your AI Data Center Journey',
     lead: 'ONE LINK Data Centre Service operates and maintains data centres for Hong Kong and Asia. Hong Kong is the first market. The work covers daily operations, infrastructure maintenance for power, cooling, fire and water, then third party maintenance, spare parts, rental, chip-level repair and multi-vendor technical support.',
     lifecycleTitle: 'The whole lifecycle',
     lifecycleLead:
