@@ -35,7 +35,7 @@ export interface Positioning {
 const hk: Positioning = {
   line: '專業數據中心服務夥伴 · 從測試驗收到持續營運',
   intro:
-    'ONE LINK DCS 專注香港數據中心市場，為數據中心營運商、電訊商、雲端服務供應商及企業客戶，提供測試及驗收、機房建置、IT 設備部署、營運管理及設備維保服務。結合專業工程技術、營運管理經驗及靈活服務模式，協助客戶提升數據中心的營運可靠性、服務效率及成本效益。',
+    'ONE LINK DCS 專注數據中心市場，為數據中心營運商、電訊商、雲端服務供應商及企業客戶，提供測試及驗收、機房建置、IT 設備部署、營運管理及設備維保服務。結合專業工程技術、營運管理經驗及靈活服務模式，協助客戶提升數據中心的營運可靠性、服務效率及成本效益。',
   ctaServices: '了解專業服務',
   ctaContact: '聯絡我們',
   pillars: [
@@ -100,7 +100,7 @@ const hk: Positioning = {
 const cn: Positioning = {
   line: '专业数据中心服务伙伴 · 从测试验收到持续营运',
   intro:
-    'ONE LINK DCS 专注香港数据中心市场，为数据中心营运商、电讯商、云端服务供应商及企业客户，提供测试及验收、机房建置、IT 设备部署、营运管理及设备维保服务。结合专业工程技术、营运管理经验及灵活服务模式，协助客户提升数据中心的营运可靠性、服务效率及成本效益。',
+    'ONE LINK DCS 专注数据中心市场，为数据中心营运商、电讯商、云端服务供应商及企业客户，提供测试及验收、机房建置、IT 设备部署、营运管理及设备维保服务。结合专业工程技术、营运管理经验及灵活服务模式，协助客户提升数据中心的营运可靠性、服务效率及成本效益。',
   ctaServices: '了解专业服务',
   ctaContact: '联络我们',
   pillars: [
@@ -185,7 +185,7 @@ const cn: Positioning = {
 const en: Positioning = {
   line: 'A professional data centre services partner · From commissioning to mission-critical operations',
   intro:
-    'ONE LINK DCS focuses on the Hong Kong data centre market. We provide testing and commissioning, white-space fit-out, IT equipment deployment, managed operations and equipment maintenance for data centre operators, carriers, cloud providers and enterprise customers. Engineering, operating experience and a flexible service model support reliability, efficiency and cost.',
+    'ONE LINK DCS focuses on the data centre market. We provide testing and commissioning, white-space fit-out, IT equipment deployment, managed operations and equipment maintenance for data centre operators, carriers, cloud providers and enterprise customers. Engineering, operating experience and a flexible service model support reliability, efficiency and cost.',
   ctaServices: 'Our services',
   ctaContact: 'Contact us',
   pillars: [
