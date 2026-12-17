@@ -19,6 +19,7 @@ export interface ProjectsPage {
   duration: string;
   scope: string;
   coverage: string;
+  figures: { value: string; label: string }[];
   cases: ProjectCase[];
 }
 
@@ -30,6 +31,13 @@ const en: ProjectsPage = {
   duration: 'Duration',
   scope: 'Scope',
   coverage: 'Coverage',
+  figures: [
+    { value: '2012', label: '14+ yrs of continuous node maintenance' },
+    { value: '2017', label: '9+ yrs of stable data center operations' },
+    { value: '64', label: 'GB200 GPU servers racked & commissioned' },
+    { value: '40,000+', label: 'cables deployed and tested' },
+    { value: '5', label: 'Mainland China · Hong Kong · Malaysia' },
+  ],
   cases: [
     {
       id: 'china-carrier-nodes',
@@ -106,6 +114,13 @@ const hk: ProjectsPage = {
   duration: '時期',
   scope: '範圍',
   coverage: '覆蓋',
+  figures: [
+    { value: '2012', label: '超過 14 年持續節點維護' },
+    { value: '2017', label: '超過 9 年穩定的數據中心營運' },
+    { value: '64', label: 'GB200 GPU 伺服器已上架並完成調試' },
+    { value: '40,000+', label: '已敷設並測試超過 40,000 條線纜' },
+    { value: '5', label: '中國內地 · 香港 · 馬來西亞' },
+  ],
   cases: [
     {
       id: 'china-carrier-nodes',
@@ -169,6 +184,13 @@ const cn: ProjectsPage = {
   duration: '时期',
   scope: '范围',
   coverage: '覆盖',
+  figures: [
+    { value: '2012', label: '超过 14 年持续节点维护' },
+    { value: '2017', label: '超过 9 年稳定的数据中心营运' },
+    { value: '64', label: 'GB200 GPU 服务器已上架并完成调试' },
+    { value: '40,000+', label: '已敷设并测试超过 40,000 条线缆' },
+    { value: '5', label: '中国内地 · 香港 · 马来西亚' },
+  ],
   cases: [
     {
       id: 'china-carrier-nodes',
