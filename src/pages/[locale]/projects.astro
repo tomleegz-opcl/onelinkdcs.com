@@ -72,7 +72,9 @@ function featureIndex(highlights: string[]) {
       <ol class="proj-cases">
         {
           projects.cases.map((item) => (
-            <li class="proj-case">
+            <li class="proj-row">
+              <p class="proj-when">{item.when}</p>
+              <article class="proj-case">
               <div class="proj-mark" aria-hidden="true">
                 {item.id === 'china-carrier-nodes' && (
                   <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7">
@@ -100,6 +102,21 @@ function featureIndex(highlights: string[]) {
                     <circle cx="17" cy="14" r="4" />
                     <circle cx="32" cy="16" r="3.5" />
                     <path d="M8 36c1.2-6 4.6-9 9-9s7.8 3 9 9M26 36c.8-4.5 3-7 6.2-7 3.3 0 5.6 2.5 6.8 7" />
+                  </svg>
+                )}
+                {item.id === 'hk-newspaper-operations' && (
+                  <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <rect x="7" y="10" width="22" height="28" />
+                    <path d="M11 16h14M11 21h14M11 26h8" />
+                    <rect x="32" y="18" width="9" height="16" />
+                    <path d="M34.5 22h4M34.5 26h4M34.5 30h4" />
+                  </svg>
+                )}
+                {item.id === 'hk-bank-maintenance' && (
+                  <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <path d="M6 18 24 8l18 10" />
+                    <path d="M10 18v18h28V18" />
+                    <path d="M16 36V24M24 36V24M32 36V24M8 36h32" />
                   </svg>
                 )}
                 {item.id === 'cyberjaya-gpu' && (
@@ -147,6 +164,7 @@ function featureIndex(highlights: string[]) {
                   }
                 </p>
               </div>
+              </article>
             </li>
           ))
         }
@@ -230,7 +248,51 @@ function featureIndex(highlights: string[]) {
     font-size: 0.92rem;
   }
 
-  .proj-cases { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; }
+  .proj-cases {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.15rem;
+    position: relative;
+  }
+  .proj-cases::before {
+    content: "";
+    position: absolute;
+    left: 2.35rem;
+    top: 1.4rem;
+    bottom: 1.4rem;
+    width: 2px;
+    background: #c9d5d2;
+  }
+  .proj-row {
+    display: grid;
+    grid-template-columns: 5.4rem minmax(0, 1fr);
+    gap: 0.85rem;
+    align-items: start;
+  }
+  .proj-when {
+    position: relative;
+    z-index: 1;
+    margin: 1.15rem 0 0;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1.25;
+    color: var(--teal);
+    background: var(--paper);
+    padding: 0.15rem 0.1rem;
+  }
+  .proj-when::before {
+    content: "";
+    display: block;
+    width: 0.7rem;
+    height: 0.7rem;
+    margin: 0 auto 0.35rem;
+    border-radius: 50%;
+    border: 2px solid var(--teal);
+    background: var(--paper);
+  }
   .proj-case {
     display: grid;
     grid-template-columns: 7.2rem minmax(0, 1fr);
@@ -238,9 +300,9 @@ function featureIndex(highlights: string[]) {
     border: 1px solid var(--line);
     min-width: 0;
   }
-  .proj-case:nth-child(even) { grid-template-columns: minmax(0, 1fr) 7.2rem; }
-  .proj-case:nth-child(even) .proj-body { order: 1; }
-  .proj-case:nth-child(even) .proj-mark { order: 2; }
+  .proj-row:nth-child(even) .proj-case { grid-template-columns: minmax(0, 1fr) 7.2rem; }
+  .proj-row:nth-child(even) .proj-body { order: 1; }
+  .proj-row:nth-child(even) .proj-mark { order: 2; }
   .proj-mark {
     display: grid;
     place-items: center;
@@ -288,9 +350,21 @@ function featureIndex(highlights: string[]) {
     .proj-hero .wrap { padding: 3.2rem 0 1.8rem; }
     .proj-figures { grid-template-columns: 1fr; }
     .proj-figures li:last-child { grid-column: auto; }
-    .proj-case, .proj-case:nth-child(even) { grid-template-columns: 1fr; }
-    .proj-case:nth-child(even) .proj-mark { order: 0; }
-    .proj-case:nth-child(even) .proj-body { order: 1; }
+    .proj-cases::before { display: none; }
+    .proj-row { grid-template-columns: 1fr; gap: 0.35rem; }
+    .proj-when {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin: 0;
+      text-align: left;
+      font-size: 1.2rem;
+      padding: 0;
+    }
+    .proj-when::before { margin: 0; }
+    .proj-case, .proj-row:nth-child(even) .proj-case { grid-template-columns: 1fr; }
+    .proj-row:nth-child(even) .proj-mark { order: 0; }
+    .proj-row:nth-child(even) .proj-body { order: 1; }
     .proj-mark { min-height: 4.6rem; }
     .proj-meta div { grid-template-columns: 1fr; gap: 0.15rem; }
   }
