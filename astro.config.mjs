@@ -66,7 +66,6 @@ export default defineConfig({
           normalized !== root &&
           !pathname.includes('/404') &&
           !pathname.includes('/contact/thanks') &&
-          !pathname.includes('/projects') &&
           !Object.keys(legacyRedirects).some((from) => pathname.includes(`/${from}`))
         );
       },
