@@ -40,7 +40,7 @@ const en = {
   },
   footer: {
     blurb:
-      'Hong Kong data centre technical support, managed operations and equipment maintenance.',
+      'Data centre technical support, managed operations and equipment maintenance.',
     services: 'Services',
     company: 'Company',
     contact: 'Contact',
