@@ -38,7 +38,7 @@ const zhHk = {
     discuss: '谈谈项目',
   },
   footer: {
-    blurb: '专注香港数据中心的技术支援、营运管理及设备维保。',
+    blurb: '专注数据中心的技术支援、营运管理及设备维保。',
     services: '服务',
     company: '公司',
     contact: '联络',
