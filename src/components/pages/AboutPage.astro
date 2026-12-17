@@ -3,6 +3,7 @@ import IntroVideo from '../IntroVideo.astro';
 import PageBanner from '../PageBanner.astro';
 import type { Dict } from '../../content/types';
 import { hrefFor } from '../../i18n/href';
+import { copyFor } from '../../i18n/positioning';
 
 interface Props {
   dict: Dict;
@@ -11,6 +12,7 @@ interface Props {
 }
 
 const { dict, code, localePath } = Astro.props;
+const copy = copyFor(localePath);
 ---
 
 <PageBanner id="about" locale={localePath} />
@@ -26,6 +28,7 @@ const { dict, code, localePath } = Astro.props;
     <div class="prose">
       <h2>{dict.about.jvTitle}</h2>
       <p>{dict.about.jvBody}</p>
+      <p>{copy.aboutMore}</p>
     </div>
     <PageBanner id="about" locale={localePath} eager={false} />
   </div>
@@ -34,12 +37,14 @@ const { dict, code, localePath } = Astro.props;
 <section class="section">
   <div class="wrap split">
     <article>
-      <h2>{dict.about.visionTitle}</h2>
-      <p>{dict.about.vision}</p>
+      <h2>{copy.visionTitle}</h2>
+      <p>{copy.vision}</p>
     </article>
     <article>
-      <h2>{dict.about.missionTitle}</h2>
-      <p>{dict.about.mission}</p>
+      <h2>{copy.missionTitle}</h2>
+      <p>{copy.mission}</p>
+      <h2>{copy.philosophyTitle}</h2>
+      <p>{copy.philosophy}</p>
     </article>
   </div>
 </section>
@@ -92,8 +97,8 @@ const { dict, code, localePath } = Astro.props;
 </section>
 <section class="section">
   <div class="wrap narrow">
-    <h2>{dict.about.regionTitle}</h2>
-    <p>{dict.about.regionBody}</p>
+    <h2>{copy.hkTitle}</h2>
+    <p>{copy.hkBody}</p>
     <p class="btn-row">
       <a class="btn btn-primary" href={hrefFor(code, 'contact')}>{dict.actions.contact}</a>
     </p>

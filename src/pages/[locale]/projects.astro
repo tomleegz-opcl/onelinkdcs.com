@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import { projects } from '../../data/projects';
+import { loadLocale, localePaths } from '../../i18n/load';
+import { copyFor } from '../../i18n/positioning';
+
+export function getStaticPaths() {
+  return localePaths();
+}
+
+const page = loadLocale(Astro.params.locale);
+const copy = copyFor(page.localePath);
+---
+
+<Base
+  dict={page.dict}
+  code={page.code}
+  localePath={page.localePath}
+  htmlLang={page.htmlLang}
+  ogLocale={page.ogLocale}
+  title={copy.projectsTitle}
+  description={copy.projectsEmpty}
+  crumbs={[{ name: copy.projectsTitle, path: 'projects' }]}
+  noindex={projects.length === 0}
+>
+  <header class="page-hero">
+    <div class="wrap narrow">
+      <h1>{copy.projectsTitle}</h1>
+      {projects.length === 0 && <p class="lede">{copy.projectsEmpty}</p>}
+    </div>
+  </header>
+  {
+    projects.length > 0 && (
+      <section class="section">
+        <div class="wrap">
+          <ul class="card-grid">
+            {projects.map((item) => (
+              <li class="card">
+                <strong>{item.title}</strong>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+</Base>

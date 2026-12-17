@@ -1,0 +1,63 @@
+---
+import Lifecycle from '../../components/Lifecycle.astro';
+import Base from '../../layouts/Base.astro';
+import { loadLocale, localePaths } from '../../i18n/load';
+import { copyFor } from '../../i18n/positioning';
+
+export function getStaticPaths() {
+  return localePaths();
+}
+
+const page = loadLocale(Astro.params.locale);
+const copy = copyFor(page.localePath);
+---
+
+<Base
+  dict={page.dict}
+  code={page.code}
+  localePath={page.localePath}
+  htmlLang={page.htmlLang}
+  ogLocale={page.ogLocale}
+  title={copy.capabilitiesTitle}
+  description={copy.capabilitiesLead}
+  crumbs={[{ name: copy.capabilitiesTitle, path: 'capabilities' }]}
+>
+  <header class="page-hero">
+    <div class="wrap narrow">
+      <h1>{copy.capabilitiesTitle}</h1>
+      <p class="lede">{copy.capabilitiesLead}</p>
+    </div>
+  </header>
+  <Lifecycle copy={copy} />
+  <section class="section section-tight">
+    <div class="wrap">
+      <h2>{copy.modelsTitle}</h2>
+      <ul class="card-grid">
+        {
+          copy.models.map((item) => (
+            <li class="card">
+              <strong>{item.title}</strong>
+              <span>{item.text}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <h2>{copy.flowTitle}</h2>
+      <ol class="steps">
+        {
+          copy.flow.map((item, index) => (
+            <li>
+              <span>{String(index + 1).padStart(2, '0')}</span>
+              <strong>{item.title}</strong>
+              <p>{item.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+</Base>

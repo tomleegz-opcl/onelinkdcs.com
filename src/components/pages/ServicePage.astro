@@ -18,15 +18,14 @@ interface Props {
 const { dict, code, slug } = Astro.props;
 const service = dict.services[slug];
 const related = serviceSlugs.filter((item) => item !== slug).slice(0, 3);
-const contactHref =
-  hrefFor(code, 'contact') + (slug === 'infrastructure-maintenance' ? '?topic=infrastructure' : '');
+const contactHref = `${hrefFor(code, 'contact')}?topic=${slug}`;
 const showSla = (slaServiceSlugs as readonly string[]).includes(slug);
 ---
 
 <PageBanner id={serviceImage(slug).id} locale={code} />
 <header class="page-hero">
   <div class="wrap narrow">
-    {slug === 'infrastructure-maintenance' && <FacilityIcon />}
+    {slug === 'critical-facilities-maintenance' && <FacilityIcon />}
     <p class="eyebrow">{service.eyebrow}</p>
     <h1>{service.title}</h1>
     {service.subtitle && <p class="subtitle">{service.subtitle}</p>}
@@ -76,6 +75,19 @@ const showSla = (slaServiceSlugs as readonly string[]).includes(slug);
   </div>
 </section>
 {showSla && <SlaTable dict={dict} />}
+{
+  slug === 'it-hardware-maintenance' && (
+    <section class="section section-tight">
+      <div class="wrap narrow">
+        <p>
+          <a href={hrefFor(code, 'brands')}>{dict.nav.brands}</a>
+          {' · '}
+          <a href={hrefFor(code, 'eosl-health-check')}>{dict.nav.eosl}</a>
+        </p>
+      </div>
+    </section>
+  )
+}
 <FaqList title={dict.home.faqTitle} faqs={service.faqs} />
 <section class="section">
   <div class="wrap">
