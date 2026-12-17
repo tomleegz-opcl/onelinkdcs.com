@@ -4,7 +4,17 @@ import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { localeDefs } from './src/i18n/locales.ts';
+import { legacyRedirects } from './src/data/catalog.ts';
 import { readSiteEnv } from './src/site-env.mjs';
+
+const redirects = Object.fromEntries(
+  localeDefs.flatMap((locale) =>
+    Object.entries(legacyRedirects).map(([from, to]) => [
+      `/${locale.path}/${from}/`,
+      `/${locale.path}/${to}/`,
+    ]),
+  ),
+);
 
 const { siteUrl, basePath, isTestDeploy, allowIndexing } = readSiteEnv();
 
@@ -27,6 +37,7 @@ export default defineConfig({
   base: basePath || undefined,
   trailingSlash: 'always',
   output: 'static',
+  redirects,
   compressHTML: true,
   vite: {
     plugins: [prefixPublicCssUrls()],
@@ -54,7 +65,9 @@ export default defineConfig({
           normalized !== '/' &&
           normalized !== root &&
           !pathname.includes('/404') &&
-          !pathname.includes('/contact/thanks')
+          !pathname.includes('/contact/thanks') &&
+          !pathname.includes('/projects') &&
+          !Object.keys(legacyRedirects).some((from) => pathname.includes(`/${from}`))
         );
       },
       serialize(item) {

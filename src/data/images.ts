@@ -106,13 +106,13 @@ const alts: Record<ImageId, Record<LocaleKey, string>> = {
 };
 
 const serviceImageIds: Record<ServiceSlug, ImageId> = {
-  'operations-and-maintenance': 'operations',
-  'infrastructure-maintenance': 'infrastructure',
-  'maintenance-and-spare-parts': 'maintenance-spares',
-  'gpu-compute-repair': 'gpu-repair',
-  'equipment-rental': 'equipment-rental',
-  'technical-support': 'technical-support',
-  'gpu-full-stack-delivery': 'gpu-full-stack',
+  'testing-commissioning': 'operations',
+  'white-space-fit-out': 'infrastructure',
+  'it-ai-deployment': 'gpu-full-stack',
+  'facilities-management': 'operations',
+  'it-managed-services': 'technical-support',
+  'critical-facilities-maintenance': 'infrastructure',
+  'it-hardware-maintenance': 'maintenance-spares',
 };
 
 export function localeKey(locale: string): LocaleKey {

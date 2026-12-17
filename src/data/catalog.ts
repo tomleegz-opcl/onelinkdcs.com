@@ -1,38 +1,48 @@
 /** Slugs shared by every language. Copy lives in src/content/<locale>/. */
 
 export const serviceSlugs = [
-  'operations-and-maintenance',
-  'infrastructure-maintenance',
-  'maintenance-and-spare-parts',
-  'gpu-compute-repair',
-  'equipment-rental',
-  'technical-support',
-  'gpu-full-stack-delivery',
+  'testing-commissioning',
+  'white-space-fit-out',
+  'it-ai-deployment',
+  'facilities-management',
+  'it-managed-services',
+  'critical-facilities-maintenance',
+  'it-hardware-maintenance',
 ] as const;
 
 export type ServiceSlug = (typeof serviceSlugs)[number];
 
 export const serviceGroups = [
-  { id: 'operate', slugs: ['operations-and-maintenance'] },
   {
-    id: 'maintain',
-    slugs: [
-      'infrastructure-maintenance',
-      'maintenance-and-spare-parts',
-      'gpu-compute-repair',
-      'equipment-rental',
-      'technical-support',
-    ],
+    id: 'technical',
+    slugs: ['testing-commissioning', 'white-space-fit-out', 'it-ai-deployment'],
   },
-  { id: 'deliver', slugs: ['gpu-full-stack-delivery'] },
+  {
+    id: 'operations',
+    slugs: ['facilities-management', 'it-managed-services'],
+  },
+  {
+    id: 'assets',
+    slugs: ['critical-facilities-maintenance', 'it-hardware-maintenance'],
+  },
 ] as const satisfies readonly { id: string; slugs: readonly ServiceSlug[] }[];
 
 export type ServiceGroupId = (typeof serviceGroups)[number]['id'];
 
-export const slaServiceSlugs = [
-  'maintenance-and-spare-parts',
-  'technical-support',
-] as const satisfies readonly ServiceSlug[];
+export const slaServiceSlugs = ['it-hardware-maintenance'] as const satisfies readonly ServiceSlug[];
+
+/** Old paths that must keep resolving. Values are locale-less paths. */
+export const legacyRedirects: Record<string, string> = {
+  'services/operations-and-maintenance': 'services/facilities-management',
+  'services/technical-support': 'services/it-managed-services',
+  'services/infrastructure-maintenance': 'services/critical-facilities-maintenance',
+  'services/gpu-full-stack-delivery': 'services/it-ai-deployment',
+  'services/maintenance-and-spare-parts': 'services/it-hardware-maintenance',
+  'services/gpu-compute-repair': 'services/it-hardware-maintenance',
+  'services/equipment-rental': 'services/it-hardware-maintenance',
+  locations: 'contact',
+  'locations/hong-kong': 'contact',
+};
 
 export const brandIds = [
   'cisco',

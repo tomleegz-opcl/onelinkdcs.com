@@ -21,10 +21,10 @@ const rest = here
 
 const home = hrefFor(code, '');
 const services = hrefFor(code, 'services');
-const brands = hrefFor(code, 'brands');
-const locations = hrefFor(code, 'locations');
-const eosl = hrefFor(code, 'eosl-health-check');
 const about = hrefFor(code, 'about');
+const industries = hrefFor(code, 'industries');
+const capabilities = hrefFor(code, 'capabilities');
+const projects = hrefFor(code, 'projects');
 const contact = hrefFor(code, 'contact');
 
 function current(href: string, prefix = false) {
@@ -62,6 +62,8 @@ function current(href: string, prefix = false) {
       <img src={withBase('/brand/logo-lockup.svg')} alt="ONE LINK" width="196" height="48" />
     </a>
     <nav class="nav-desktop" aria-label={dict.nav.primary}>
+      <a href={home} aria-current={current(home) ? 'page' : undefined}>{dict.nav.home}</a>
+      <a href={about} aria-current={current(about) ? 'page' : undefined}>{dict.nav.about}</a>
       <div class="nav-item">
         <a href={services} aria-current={current(services, true) ? 'page' : undefined}>{dict.nav.services}</a>
         <div class="nav-sub">
@@ -76,15 +78,16 @@ function current(href: string, prefix = false) {
           </ul>
         </div>
       </div>
-      <a href={brands} aria-current={current(brands) ? 'page' : undefined}>{dict.nav.brands}</a>
-      <a href={locations} aria-current={current(locations, true) ? 'page' : undefined}>{dict.nav.locations}</a>
-      <a href={eosl} aria-current={current(eosl) ? 'page' : undefined}>{dict.nav.eosl}</a>
-      <a href={about} aria-current={current(about) ? 'page' : undefined}>{dict.nav.about}</a>
+      <a href={industries} aria-current={current(industries) ? 'page' : undefined}>{dict.nav.industries}</a>
+      <a href={capabilities} aria-current={current(capabilities) ? 'page' : undefined}>{dict.nav.capabilities}</a>
+      <a href={projects} aria-current={current(projects) ? 'page' : undefined}>{dict.nav.projects}</a>
       <a class="nav-cta" href={contact}>{dict.nav.contact}</a>
     </nav>
     <details class="nav-drawer">
       <summary>{dict.nav.menu}</summary>
       <nav aria-label={dict.nav.primary}>
+        <a href={home}>{dict.nav.home}</a>
+        <a href={about}>{dict.nav.about}</a>
         <a href={services}>{dict.nav.services}</a>
         {
           serviceSlugs.map((slug) => (
@@ -93,10 +96,9 @@ function current(href: string, prefix = false) {
             </a>
           ))
         }
-        <a href={brands}>{dict.nav.brands}</a>
-        <a href={locations}>{dict.nav.locations}</a>
-        <a href={eosl}>{dict.nav.eosl}</a>
-        <a href={about}>{dict.nav.about}</a>
+        <a href={industries}>{dict.nav.industries}</a>
+        <a href={capabilities}>{dict.nav.capabilities}</a>
+        <a href={projects}>{dict.nav.projects}</a>
         <a href={contact}>{dict.nav.contact}</a>
       </nav>
     </details>

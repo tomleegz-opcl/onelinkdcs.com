@@ -1,0 +1,40 @@
+---
+import type { Positioning } from '../i18n/positioning';
+
+interface Props {
+  copy: Positioning;
+}
+
+const { copy } = Astro.props;
+const markerAt = copy.stages.findIndex((stage) => stage.n === '04');
+---
+
+<section class="section">
+  <div class="wrap">
+    <h2>{copy.lifecycleTitle}</h2>
+    <p class="lede">{copy.lifecycleNote}</p>
+    <ol class="life">
+      {
+        copy.stages.map((stage, index) => (
+          <>
+            {index === markerAt && <li class="life-marker">{copy.marker}</li>}
+            <li class:list={['life-stage', stage.tone]}>
+              <span>{stage.n}</span>
+              <strong>{stage.title}</strong>
+            </li>
+          </>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .life { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 0.55rem; }
+  .life-stage, .life-marker { border: 1px solid var(--line); padding: 0.7rem 0.85rem; background: var(--paper-2); }
+  .life-stage span { display: block; font-weight: 700; letter-spacing: 0.06em; }
+  .life-stage.grey { color: #6d7880; }
+  .life-stage.blue { border-color: #2a6f9a; }
+  .life-stage.green { border-color: #0e5e59; }
+  .life-marker { background: var(--night); color: #f4f1ea; font-weight: 700; }
+</style>

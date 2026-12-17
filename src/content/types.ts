@@ -97,7 +97,11 @@ export interface Dict {
   };
   nav: {
     primary: string;
+    home: string;
     services: string;
+    industries: string;
+    capabilities: string;
+    projects: string;
     brands: string;
     locations: string;
     eosl: string;
@@ -178,6 +182,7 @@ export interface Dict {
     eyebrow: string;
     title: string;
     lead: string;
+    path: string;
     groups: Record<ServiceGroupId, { title: string; text: string }>;
   };
   services: Record<ServiceSlug, ServiceCopy>;
