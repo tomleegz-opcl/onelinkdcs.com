@@ -29,7 +29,6 @@ export interface Positioning {
   flowTitle: string;
   flow: { title: string; text: string }[];
   projectsTitle: string;
-  projectsEmpty: string;
   servicesPath: string;
 }
 
@@ -95,7 +94,6 @@ const hk: Positioning = {
     { title: '服務延伸', text: '關鍵機電維保、IT 設備維保、備件及設備更新。' },
   ],
   projectsTitle: '項目案例',
-  projectsEmpty: '案例內容即將更新。',
   servicesPath: '項目切入 → 建立客戶關係 → 長期營運及維保合約',
 };
 
@@ -181,7 +179,6 @@ const cn: Positioning = {
     { title: '服务延伸', text: '关键机电维保、IT 设备维保、备件及设备更新。' },
   ],
   projectsTitle: '项目案例',
-  projectsEmpty: '案例内容即将更新。',
   servicesPath: '项目切入 → 建立客户关系 → 长期营运及维保合约',
 };
 
@@ -247,7 +244,6 @@ const en: Positioning = {
     { title: 'Further services', text: 'Critical plant maintenance, IT equipment maintenance, spare parts and equipment refresh.' },
   ],
   projectsTitle: 'Project references',
-  projectsEmpty: 'Case studies coming soon.',
   servicesPath: 'Project entry → A working relationship → A long-term operations and maintenance contract',
 };
 
