@@ -1,9 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { projectsFor } from '../../data/projects';
+import { altFor, images } from '../../data/images';
 import { loadLocale, localePaths } from '../../i18n/load';
 import { copyFor } from '../../i18n/positioning';
 import { hrefFor } from '../../i18n/href';
+import { withBase } from '../../config';
 
 export function getStaticPaths() {
   return localePaths();
@@ -12,6 +14,13 @@ export function getStaticPaths() {
 const page = loadLocale(Astro.params.locale);
 const copy = copyFor(page.localePath);
 const projects = projectsFor(page.localePath);
+const hero = images['home-hero'];
+const regions = [...new Set(projects.cases.map((item) => item.coverage))];
+
+function featureIndex(highlights: string[]) {
+  const found = highlights.findIndex((item) => /\d/.test(item));
+  return found >= 0 ? found : 0;
+}
 ---
 
 <Base
@@ -24,48 +33,265 @@ const projects = projectsFor(page.localePath);
   description={projects.lead}
   crumbs={[{ name: copy.projectsTitle, path: 'projects' }]}
 >
-  <header class="page-hero">
-    <div class="wrap narrow">
+  <header class="proj-hero">
+    <img
+      src={withBase(hero.src)}
+      alt={altFor('home-hero', page.localePath)}
+      width={hero.width}
+      height={hero.height}
+      decoding="async"
+      fetchpriority="high"
+    />
+    <div class="proj-hero-shade" aria-hidden="true"></div>
+    <div class="wrap">
       <h1>{copy.projectsTitle}</h1>
-      <p class="lede">{projects.lead}</p>
-      <p>
-        {projects.note}
-        <a href={hrefFor(page.code, 'contact')}>{projects.contactCta}</a>
-      </p>
+      <p class="lede light">{projects.lead}</p>
     </div>
   </header>
+
   <section class="section">
     <div class="wrap">
-      <ul class="card-grid">
+      <ul class="proj-figures">
         {
-          projects.cases.map((item) => (
-            <li class="card">
-              <strong>{item.title}</strong>
-              <span>{item.summary}</span>
-              <span>
-                {projects.highlights}: {item.highlights.join(' · ')}
-              </span>
-              <span>
-                {projects.duration}: {item.duration}
-              </span>
-              <span>
-                {projects.scope}: {item.scope.join(' · ')}
-              </span>
-              <span>
-                {projects.coverage}: {item.coverage}
-              </span>
-              <span>
-                {item.services.map((slug, index) => (
-                  <>
-                    {index > 0 && ' · '}
-                    <a href={hrefFor(page.code, `services/${slug}`)}>{page.dict.services[slug].menu}</a>
-                  </>
-                ))}
-              </span>
+          projects.figures.map((item) => (
+            <li>
+              <strong>{item.value}</strong>
+              <span>{item.label}</span>
             </li>
           ))
         }
       </ul>
+      <ul class="proj-regions">
+        {regions.map((region) => <li>{region}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="wrap">
+      <ol class="proj-cases">
+        {
+          projects.cases.map((item) => (
+            <li class="proj-case">
+              <div class="proj-mark" aria-hidden="true">
+                {item.id === 'china-carrier-nodes' && (
+                  <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <circle cx="12" cy="16" r="4" />
+                    <circle cx="36" cy="12" r="4" />
+                    <circle cx="24" cy="34" r="4" />
+                    <path d="M16 16h16M15 19.5 21 31M33 15.5 27 31" />
+                  </svg>
+                )}
+                {item.id === 'guangzhou-dc-operations' && (
+                  <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <path d="M8 40V18l16-8 16 8v22" />
+                    <path d="M18 40V26h12v14M14 22h4M22 22h4M30 22h4M14 28h4M30 28h4" />
+                  </svg>
+                )}
+                {item.id === 'hong-kong-node-cabling' && (
+                  <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <path d="M8 18h10a6 6 0 0 1 0 12H14" />
+                    <path d="M40 18H30a6 6 0 0 0 0 12h4" />
+                    <path d="M8 14v8M14 14v8M34 14v8M40 14v8M18 36h12M24 30v6" />
+                  </svg>
+                )}
+                {item.id === 'malaysia-manpower' && (
+                  <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <circle cx="17" cy="14" r="4" />
+                    <circle cx="32" cy="16" r="3.5" />
+                    <path d="M8 36c1.2-6 4.6-9 9-9s7.8 3 9 9M26 36c.8-4.5 3-7 6.2-7 3.3 0 5.6 2.5 6.8 7" />
+                  </svg>
+                )}
+                {item.id === 'cyberjaya-gpu' && (
+                  <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <rect x="14" y="14" width="20" height="20" />
+                    <path d="M18 8v6M24 8v6M30 8v6M18 34v6M24 34v6M30 34v6M8 18h6M8 24h6M8 30h6M34 18h6M34 24h6M34 30h6" />
+                  </svg>
+                )}
+              </div>
+              <div class="proj-body">
+                <h2>{item.title}</h2>
+                <p>{item.summary}</p>
+                <div class="proj-highlights">
+                  <p class="proj-kicker">{projects.highlights}</p>
+                  {
+                    item.highlights.map((highlight, index) => (
+                      <p class={index === featureIndex(item.highlights) ? 'proj-feature' : ''}>{highlight}</p>
+                    ))
+                  }
+                </div>
+                <dl class="proj-meta">
+                  <div>
+                    <dt>{projects.duration}</dt>
+                    <dd>{item.duration}</dd>
+                  </div>
+                  <div>
+                    <dt>{projects.scope}</dt>
+                    <dd class="proj-chips">
+                      {item.scope.map((part) => <span>{part}</span>)}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>{projects.coverage}</dt>
+                    <dd>{item.coverage}</dd>
+                  </div>
+                </dl>
+                <p class="proj-links">
+                  {
+                    item.services.map((slug, index) => (
+                      <>
+                        {index > 0 && ' · '}
+                        <a href={hrefFor(page.code, `services/${slug}`)}>{page.dict.services[slug].menu}</a>
+                      </>
+                    ))
+                  }
+                </p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap narrow">
+      <p>{projects.note}</p>
+      <p><a class="btn btn-primary" href={hrefFor(page.code, 'contact')}>{projects.contactCta}</a></p>
     </div>
   </section>
 </Base>
+
+<style>
+  .proj-hero {
+    position: relative;
+    min-height: 22rem;
+    display: grid;
+    align-items: end;
+    overflow: hidden;
+    background: var(--night);
+  }
+  .proj-hero img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+  }
+  .proj-hero-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(7, 12, 18, 0.88) 0%, rgba(7, 12, 18, 0.72) 42%, rgba(7, 12, 18, 0.28) 100%);
+  }
+  .proj-hero .wrap { position: relative; padding: 4.2rem 0 2.4rem; }
+  .proj-hero h1, .proj-hero .lede { max-width: 38rem; color: var(--white); }
+  .proj-hero .lede { color: #d5e2df; }
+
+  .proj-figures {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.75rem;
+  }
+  .proj-figures li {
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--teal);
+    padding: 0.85rem 0.8rem 1rem;
+    min-width: 0;
+  }
+  .proj-figures strong {
+    display: block;
+    color: var(--teal);
+    font-size: 1.55rem;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  .proj-figures span { display: block; margin-top: 0.35rem; color: var(--muted); font-size: 0.88rem; }
+
+  .proj-regions {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1.1rem 0 0;
+    padding: 0.85rem 0 0;
+    border-top: 1px solid var(--line);
+  }
+  .proj-regions li {
+    border: 1px solid var(--line);
+    background: var(--paper-2);
+    border-radius: 999px;
+    padding: 0.28rem 0.75rem;
+    font-weight: 650;
+    font-size: 0.92rem;
+  }
+
+  .proj-cases { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; }
+  .proj-case {
+    display: grid;
+    grid-template-columns: 7.2rem minmax(0, 1fr);
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    min-width: 0;
+  }
+  .proj-case:nth-child(even) { grid-template-columns: minmax(0, 1fr) 7.2rem; }
+  .proj-case:nth-child(even) .proj-body { order: 1; }
+  .proj-case:nth-child(even) .proj-mark { order: 2; }
+  .proj-mark {
+    display: grid;
+    place-items: center;
+    color: #d7e4e1;
+    background:
+      linear-gradient(160deg, rgba(20, 128, 120, 0.35), transparent 55%),
+      var(--night);
+  }
+  .proj-mark svg { width: 2.8rem; height: 2.8rem; }
+  .proj-body { padding: 1.05rem 1.15rem 1.15rem; min-width: 0; }
+  .proj-body h2 { font-size: 1.25rem; margin-bottom: 0.4rem; }
+  .proj-kicker {
+    margin: 0.85rem 0 0.2rem;
+    color: var(--teal);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .proj-feature { margin: 0.15rem 0 0.35rem; font-size: 1.2rem; font-weight: 700; color: var(--ink); }
+  .proj-highlights p:not(.proj-kicker):not(.proj-feature) { margin: 0.15rem 0; color: var(--muted); }
+  .proj-meta { margin: 0.8rem 0 0; display: grid; gap: 0.65rem; }
+  .proj-meta div { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0.6rem; align-items: start; }
+  .proj-meta dt { margin: 0; color: var(--teal); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; }
+  .proj-meta dd { margin: 0; }
+  .proj-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .proj-chips span {
+    border: 1px solid var(--line);
+    background: var(--paper);
+    padding: 0.12rem 0.45rem;
+    font-size: 0.88rem;
+    color: var(--ink);
+  }
+  .proj-links { margin: 0.85rem 0 0; }
+
+  @media (max-width: 900px) {
+    .proj-figures { grid-template-columns: 1fr 1fr; }
+    .proj-figures li:last-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 680px) {
+    .proj-hero { min-height: 0; }
+    .proj-hero-shade {
+      background: linear-gradient(180deg, rgba(7, 12, 18, 0.55), rgba(7, 12, 18, 0.82));
+    }
+    .proj-hero .wrap { padding: 3.2rem 0 1.8rem; }
+    .proj-figures { grid-template-columns: 1fr; }
+    .proj-figures li:last-child { grid-column: auto; }
+    .proj-case, .proj-case:nth-child(even) { grid-template-columns: 1fr; }
+    .proj-case:nth-child(even) .proj-mark { order: 0; }
+    .proj-case:nth-child(even) .proj-body { order: 1; }
+    .proj-mark { min-height: 4.6rem; }
+    .proj-meta div { grid-template-columns: 1fr; gap: 0.15rem; }
+  }
+</style>
