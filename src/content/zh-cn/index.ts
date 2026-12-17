@@ -104,7 +104,7 @@ const zhHk = {
     lifecycleLead: '目录涵盖日常营运、维持机房运行的设施系统，以及原厂保养期结束后仍要维持的 IT 设备。',
     hkTitle: '为生产机房而设的香港维保',
     hkLead:
-      '第一阶段在香港的硬件服务最完整：本地仓库、写明的到场目标，以及可以写进合约的服务水平。ONE LINK 与香港本地电讯伙伴合作。',
+      '第一阶段在香港的硬件服务最完整：本地仓库、写明的到场目标，以及可以写进合约的服务水平。',
     whyTitle: '关于 ONE LINK',
     whyBody:
       'ONE LINK Data Centre Service 是 ONE LINK (HK) TECHNOLOGY CO., LIMITED 旗下的数据中心服务品牌，依托在中国内地多年的基础设施以及 IT 设备维保经验，为香港及亚洲客户提供服务。',
@@ -249,12 +249,6 @@ const zhHk = {
           heading: '现场覆盖',
           paragraphs: [
             '套餐包含到场时，工程师于两至四小时内到达香港现场。合约会指名场地。具体上门服务范围按客户合约商定，欢迎联系我们查询。',
-          ],
-        },
-        {
-          heading: '电讯伙伴',
-          paragraphs: [
-            'ONE LINK 与香港本地电讯伙伴合作。',
           ],
         },
       ],

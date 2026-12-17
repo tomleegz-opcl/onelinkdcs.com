@@ -126,7 +126,7 @@ const en = {
       'Operations, the facility systems that keep the hall running, and the IT equipment that stays in service after the OEM warranty ends.',
     hkTitle: 'Hong Kong maintenance, for production sites',
     hkLead:
-      'Phase one is deepest on IT hardware in Hong Kong: a local warehouse, a stated onsite target, and service levels you can put in a contract. ONE LINK works with local telecom partners in Hong Kong.',
+      'Phase one is deepest on IT hardware in Hong Kong: a local warehouse, a stated onsite target, and service levels you can put in a contract.',
     whyTitle: 'Why ONE LINK',
     whyBody:
       'ONE LINK Data Centre Service is a data centre services brand of ONE LINK (HK) TECHNOLOGY CO., LIMITED. Drawing on many years of infrastructure and IT equipment maintenance experience in Mainland China, we serve customers in Hong Kong and across Asia.',
@@ -283,12 +283,6 @@ const en = {
           heading: 'Onsite coverage',
           paragraphs: [
             'For packages that include attendance, an engineer is on site in Hong Kong within two to four hours. The contract names the sites. Onsite coverage is agreed in each customer\'s contract. Contact us to discuss your sites.',
-          ],
-        },
-        {
-          heading: 'Carrier partners',
-          paragraphs: [
-            'ONE LINK works with local telecom partners in Hong Kong.',
           ],
         },
       ],
