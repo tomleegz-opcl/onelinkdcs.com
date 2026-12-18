@@ -90,7 +90,7 @@ const en = {
       { code: 'Custom', hours: 'Window you define', response: 'Agreed in the contract' },
     ],
     footnote:
-      'Onsite attendance in Hong Kong is typically within 2–4 hours when the package includes it. The contract states the sites and the clock.',
+      "On-site in as fast as 2–4 hours; actual response times follow the customer's SLA and contract.",
   },
   advantages: [
     {
@@ -98,16 +98,12 @@ const en = {
       text: 'Parts for contracted platforms are held locally.',
     },
     {
-      title: '2–4 hour onsite response',
-      text: 'Under the matching SLA, an engineer attends in Hong Kong within two to four hours.',
+      title: 'On-site response',
+      text: "On-site in as fast as 2–4 hours; actual response times follow the customer's SLA and contract.",
     },
     {
-      title: 'Failed-drive retention',
-      text: 'Failed hard drives can remain on your premises and do not have to leave the building.',
-    },
-    {
-      title: 'Commercial insurance',
-      text: 'ONE LINK will take out appropriate commercial insurance for its maintenance services.',
+      title: 'Drive retention',
+      text: 'Drive retention is available as agreed in the contract.',
     },
     {
       title: 'SLA packages',
@@ -121,10 +117,10 @@ const en = {
   home: {
     seoTitle: 'Data centre services Hong Kong | ONE LINK',
     seoDescription:
-      'Data centre services in Hong Kong and Asia: operations, facility maintenance for power, cooling, fire and water, and third party IT maintenance. GPU server repair, rental and multi-vendor support.',
+      'Data centre services in Hong Kong and Asia: operations, facility maintenance for power, cooling, fire and water, and third party IT maintenance. GPU equipment maintenance, rental and multi-vendor support.',
     eyebrow: 'Data centre services · Hong Kong and Asia',
     title: 'One Link to Your AI Data Center Journey',
-    lead: 'ONE LINK Data Centre Service operates and maintains data centres for Hong Kong and Asia. Hong Kong is the first market. The work covers daily operations, infrastructure maintenance for power, cooling, fire and water, then third party maintenance, spare parts, rental, chip-level repair and multi-vendor technical support.',
+    lead: 'ONE LINK Data Centre Service operates and maintains data centres for Hong Kong and Asia. Hong Kong is the first market. The work covers daily operations, infrastructure maintenance for power, cooling, fire and water, then third party maintenance, spare parts, rental, GPU equipment maintenance and multi-vendor technical support.',
     lifecycleTitle: 'The whole lifecycle',
     lifecycleLead:
       'Operations, the facility systems that keep the hall running, and the IT equipment that stays in service after the OEM warranty ends.',
@@ -147,7 +143,7 @@ const en = {
     faqs: [
       {
         q: 'What part of the data centre lifecycle do you cover?',
-        a: 'Operations, infrastructure maintenance (power, cooling, fire protection and water), third party maintenance and spare parts, GPU and compute repair, equipment rental, multi-vendor technical support, and GPU cluster delivery.',
+        a: 'Operations, infrastructure maintenance (power, cooling, fire protection and water), third party maintenance and spare parts, GPU equipment maintenance, equipment rental, multi-vendor technical support, and GPU cluster delivery.',
       },
       {
         q: 'Is this a Hong Kong-only company?',
@@ -264,7 +260,7 @@ const en = {
       name: 'Hong Kong',
       seoTitle: 'Data centre services Hong Kong | Spare parts and SLA | ONE LINK',
       seoDescription:
-        'Hong Kong data centre services with a local spare-parts warehouse, 2–4 hour onsite response, failed-drive retention and SLA packages from 5×8 NBD to 7×24×4.',
+        "Hong Kong data centre services with a local spare-parts warehouse, on-site response as agreed in the customer's SLA and contract, drive retention as agreed in the contract, and SLA packages from 5×8 NBD to 7×24×4.",
       eyebrow: 'Hong Kong',
       title: 'Hong Kong',
       lead: 'The first market. A spare-parts warehouse, onsite engineers, and service levels written for production sites. Pages for further markets in Asia will follow this one.',
@@ -278,18 +274,18 @@ const en = {
         {
           heading: 'Onsite coverage',
           paragraphs: [
-            'For packages that include attendance, an engineer is on site in Hong Kong within two to four hours. The contract names the sites. Onsite coverage is agreed in each customer\'s contract. Contact us to discuss your sites.',
+            "On-site in as fast as 2–4 hours; actual response times follow the customer's SLA and contract. Onsite coverage is agreed in each customer's contract. Contact us to discuss your sites.",
           ],
         },
       ],
       faqs: [
         {
           q: 'What are the Hong Kong SLA options?',
-          a: '5×8 next business day, 7×24×4, and custom. Onsite attendance, when included, targets two to four hours.',
+          a: "5×8 next business day, 7×24×4, and custom. On-site in as fast as 2–4 hours; actual response times follow the customer's SLA and contract.",
         },
         {
-          q: 'Can failed disks stay in our data centre?',
-          a: 'Yes. Failed-drive retention is available and is written into the agreement.',
+          q: 'Can a failed drive stay in our data centre?',
+          a: 'Drive retention is available as agreed in the contract.',
         },
         {
           q: 'Do you have a Singapore page yet?',
@@ -378,7 +374,7 @@ const en = {
   contact: {
     seoTitle: 'Contact ONE LINK | Data centre services Hong Kong',
     seoDescription:
-      'Contact ONE LINK Data Centre Service about infrastructure maintenance, IT maintenance, GPU server repair, rental or operations. We aim to reply within one business day.',
+      'Contact ONE LINK Data Centre Service about infrastructure maintenance, IT maintenance, GPU equipment maintenance, rental or operations. We aim to reply within one business day.',
     eyebrow: 'Contact',
     title: 'Talk to ONE LINK',
     lead: 'Submit an inquiry with the estate, the site and the timing. We aim to reply within one business day.',
