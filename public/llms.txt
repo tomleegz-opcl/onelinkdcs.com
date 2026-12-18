@@ -1,0 +1,42 @@
+# ONE LINK Data Centre Service
+
+> ONE LINK Data Centre Service（簡稱 ONE LINK DCS）是 ONE LINK (HK) TECHNOLOGY CO., LIMITED 旗下的數據中心服務品牌，以香港為核心服務市場。專注於數據中心技術支援、營運管理及設備維保，為數據中心營運商、電訊商、雲端及算力服務供應商，以及企業客戶提供由測試驗收、機房建置、設備部署到持續營運管理的綜合服務。
+> ONE LINK Data Centre Service (ONE LINK DCS) is a data centre services brand of ONE LINK (HK) TECHNOLOGY CO., LIMITED, focused on Hong Kong. It provides testing and commissioning, white-space fit-out, IT equipment deployment, managed operations and equipment maintenance, covering both critical facility infrastructure (power, cooling, fire protection, water) and IT equipment.
+
+網站提供繁體中文（zh-hk）、简体中文（zh-cn）及英文（en）三個版本。The site is available in Traditional Chinese, Simplified Chinese and English.
+
+## 服務 Services
+
+- [測試及驗收 Testing & Commissioning](https://www.onelinkdcs.com/zh-hk/services/testing-commissioning/): 為新建、擴容及升級中的數據中心提供設備測試、系統驗收及營運準備支援。 [English](https://www.onelinkdcs.com/en/services/testing-commissioning/)
+- [機房建置及綜合佈線 White Space Fit-out & Structured Cabling](https://www.onelinkdcs.com/zh-hk/services/white-space-fit-out/): 機房內部基礎設施建置、設備安裝及綜合佈線。 [English](https://www.onelinkdcs.com/en/services/white-space-fit-out/)
+- [IT 及 AI 基礎設施部署 IT & AI Infrastructure Deployment](https://www.onelinkdcs.com/zh-hk/services/it-ai-deployment/): 伺服器、儲存、網絡及 GPU 伺服器的安裝、部署、網絡連接及測試交付。 [English](https://www.onelinkdcs.com/en/services/it-ai-deployment/)
+- [數據中心設施營運管理 Facilities Management](https://www.onelinkdcs.com/zh-hk/services/facilities-management/): 關鍵設施營運管理及駐場服務。 [English](https://www.onelinkdcs.com/en/services/facilities-management/)
+- [IT 運維及現場技術支援 IT Managed Services & Technical Support](https://www.onelinkdcs.com/zh-hk/services/it-managed-services/): IT 運維、駐場技術人員及遠端指示及現場技術支援（Remote Hands / Smart Hands）。 [English](https://www.onelinkdcs.com/en/services/it-managed-services/)
+- [關鍵機電設施維保 Critical Facilities Maintenance](https://www.onelinkdcs.com/zh-hk/services/critical-facilities-maintenance/): 供配電、UPS 及電池、後備發電機、製冷、消防、給排水、監控及液冷系統的定期保養、故障維修及零部件更換。 [English](https://www.onelinkdcs.com/en/services/critical-facilities-maintenance/)
+- [IT 設備維保及備件管理 IT Hardware Maintenance & Spare Parts](https://www.onelinkdcs.com/zh-hk/services/it-hardware-maintenance/): 多品牌伺服器、儲存、網絡及 GPU 設備的第三方維保、備件供應及生命週期管理，包括原廠服務終止（EOSL）設備支援。 [English](https://www.onelinkdcs.com/en/services/it-hardware-maintenance/)
+- [免費 EOSL 健康檢查 Free EOSL Health Check](https://www.onelinkdcs.com/zh-hk/eosl-health-check/): 對已到或已過原廠服務終止時點的設備做一次不收費的檢視。 [English](https://www.onelinkdcs.com/en/eosl-health-check/)
+
+## 公司 Company
+
+- [關於我們（繁中）](https://www.onelinkdcs.com/zh-hk/about/)
+- [About us (English)](https://www.onelinkdcs.com/en/about/)
+- [服務能力](https://www.onelinkdcs.com/zh-hk/capabilities/) · [Our capabilities](https://www.onelinkdcs.com/en/capabilities/)
+- [行業方案](https://www.onelinkdcs.com/zh-hk/industries/) · [Industry solutions](https://www.onelinkdcs.com/en/industries/)
+- [支援品牌](https://www.onelinkdcs.com/zh-hk/brands/) · [Brands](https://www.onelinkdcs.com/en/brands/): IT 設備品牌及 UPS、配電、精密製冷、柴油發電機等基礎設施維保品牌；範圍是第三方維保。
+- [項目案例](https://www.onelinkdcs.com/zh-hk/projects/) · [Project references](https://www.onelinkdcs.com/en/projects/)
+
+## 其他語言 Other languages
+
+- [简体中文首页](https://www.onelinkdcs.com/zh-cn/)
+- [简体中文服务](https://www.onelinkdcs.com/zh-cn/services/)
+
+## 聯絡 Contact
+
+- [聯絡我們（繁中）](https://www.onelinkdcs.com/zh-hk/contact/)
+- [Contact us (English)](https://www.onelinkdcs.com/en/contact/)
+- 辦公室電話 Office phone: +852 2138 9377
+
+## 官方帳號 Official profiles
+
+- [LinkedIn](https://www.linkedin.com/company/onelinkdcs/)
+- [Facebook](https://www.facebook.com/profile.php?id=61597272434800)

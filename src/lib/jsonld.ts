@@ -1,4 +1,4 @@
-import { absoluteUrl, officePhone, officePostalAddress } from '../config';
+import { absoluteUrl, officePhone, officePostalAddress, sameAs } from '../config';
 import type { Faq } from '../content/types';
 
 export function jsonLdScript(data: unknown): string {
@@ -11,10 +11,12 @@ export function organizationNode(description: string) {
     '@id': `${absoluteUrl('/')}#organization`,
     name: 'ONE LINK Data Centre Service',
     legalName: 'ONE LINK (HK) TECHNOLOGY CO., LIMITED',
-    alternateName: 'ONE LINK',
+    alternateName: ['ONE LINK Data Centre Service', 'ONE LINK DCS', 'ONE LINK'],
+    brand: { '@type': 'Brand', name: 'ONE LINK Data Centre Service' },
     url: absoluteUrl('/'),
     logo: absoluteUrl('/logo.svg'),
     telephone: officePhone.schema,
+    sameAs: [...sameAs],
     address: {
       '@type': 'PostalAddress',
       ...officePostalAddress,
@@ -22,9 +24,11 @@ export function organizationNode(description: string) {
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer support',
+      telephone: officePhone.schema,
       url: absoluteUrl('/zh-hk/contact/'),
     },
     description,
+    // Hong Kong and Asia. Do not narrow this to Hong Kong only.
     areaServed: [
       { '@type': 'AdministrativeArea', name: 'Hong Kong' },
       { '@type': 'Place', name: 'Asia' },
@@ -63,6 +67,7 @@ export function serviceNode(input: { name: string; description: string; url: str
     description: input.description,
     url: input.url,
     provider: { '@id': `${absoluteUrl('/')}#organization` },
+    // Hong Kong and Asia. Do not narrow this to Hong Kong only.
     areaServed: [
       { '@type': 'AdministrativeArea', name: 'Hong Kong' },
       { '@type': 'Place', name: 'Asia' },

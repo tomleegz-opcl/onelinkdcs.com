@@ -42,8 +42,16 @@ export const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim(
 export const officePhone = {
   display: '+852 2138 9377',
   tel: '+85221389377',
-  schema: '+852-2138-9377',
+  schema: '+852 2138 9377',
 } as const;
+
+/** Public profiles. Organization JSON-LD sameAs uses these, in this order. */
+export const socialProfiles = {
+  linkedin: 'https://www.linkedin.com/company/onelinkdcs/',
+  facebook: 'https://www.facebook.com/profile.php?id=61597272434800',
+} as const;
+
+export const sameAs = [socialProfiles.linkedin, socialProfiles.facebook] as const;
 
 export type OfficeLocale = 'zh-hk' | 'zh-cn' | 'en';
 
