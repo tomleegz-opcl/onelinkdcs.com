@@ -14,6 +14,8 @@ const primary = pages.find((locale) => locale.path === defaultLocalePath) ?? pag
 <html lang={primary.htmlLang}>
   <head>
     <meta charset="utf-8" />
+    {/* Baidu webmaster verification. Do not remove this tag or baidu_verify_codeva-I8YkqPare0.html. */}
+    <meta name="baidu-site-verification" content="codeva-I8YkqPare0" />
     <title>ONE LINK</title>
     <link rel="canonical" href={primary.href} />
     {pages.map((locale) => <link rel="alternate" hreflang={locale.hreflang} href={locale.href} />)}
