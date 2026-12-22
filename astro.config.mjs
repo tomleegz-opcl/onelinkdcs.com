@@ -99,6 +99,31 @@ export default defineConfig({
           const cnamePath = path.join(outDir, 'CNAME');
           if (isTestDeploy) await fs.rm(cnamePath, { force: true });
           else await fs.writeFile(cnamePath, 'www.onelinkdcs.com\n');
+          // Baidu webmaster verification. Do not remove the file copy or the meta tag.
+          const baiduVerifyName = 'baidu_verify_codeva-I8YkqPare0.html';
+          const baiduVerifySrc = path.join(path.dirname(fileURLToPath(import.meta.url)), baiduVerifyName);
+          await fs.copyFile(baiduVerifySrc, path.join(outDir, baiduVerifyName));
+          const baiduMeta = '<meta name="baidu-site-verification" content="codeva-I8YkqPare0">';
+          const skipHtml = new Set([baiduVerifyName, 'googleb09477e61c6afbe7.html']);
+          async function walkHtml(dir) {
+            const entries = await fs.readdir(dir, { withFileTypes: true });
+            const files = [];
+            for (const entry of entries) {
+              const full = path.join(dir, entry.name);
+              if (entry.isDirectory()) files.push(...(await walkHtml(full)));
+              else if (entry.name.endsWith('.html') && !skipHtml.has(entry.name)) files.push(full);
+            }
+            return files;
+          }
+          for (const file of await walkHtml(outDir)) {
+            const html = await fs.readFile(file, 'utf8');
+            if (html.includes('baidu-site-verification')) continue;
+            let next = html;
+            if (next.includes('<head>')) next = next.replace('<head>', `<head>${baiduMeta}`);
+            else if (/<!doctype html>/i.test(next)) next = next.replace(/<!doctype html>/i, (m) => `${m}<head>${baiduMeta}</head>`);
+            else next = `<head>${baiduMeta}</head>${next}`;
+            await fs.writeFile(file, next);
+          }
         },
       },
     },
