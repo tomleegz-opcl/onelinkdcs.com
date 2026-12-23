@@ -301,6 +301,17 @@ th { font-weight: 680; }
 .site-footer { background: var(--night); color: #d7e0dc; padding: 2.6rem 0 1.2rem; }
 .site-footer a { color: #f4f1ea; }
 .footer-parent-site { margin: 0.15rem 0 0; }
+.footer-parent-site a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.footer-parent-site svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  display: block;
+}
 .footer-parent-site a:hover { color: #fff; text-decoration: underline; }
 .site-footer h2 { font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase; color: #e0b08a; }
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 0.8fr 0.8fr; gap: 1.5rem; }

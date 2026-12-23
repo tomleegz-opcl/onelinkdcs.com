@@ -24,7 +24,15 @@ const year = 2026;
       </a>
       <p>{dict.footer.blurb}</p>
       <p class="footer-parent-site">
-        <a href="https://www.one-link.net/" target="_blank" rel="noopener">{copy.parentSite}</a>
+        <a href="https://www.one-link.net/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3 12h18" />
+            <path d="M12 3a14.5 14.5 0 0 1 0 18" />
+            <path d="M12 3a14.5 14.5 0 0 0 0 18" />
+          </svg>
+          {copy.parentSite}
+        </a>
       </p>
     </div>
     <div>
