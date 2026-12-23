@@ -30,7 +30,8 @@ const service = page.dict.services[slug];
     { name: service.name, path: `services/${slug}` },
   ]}
   faqs={service.faqs}
-  service={{ name: service.name, description: service.seoDescription, serviceType: service.name }}
+  service={{ name: service.name, description: service.seoDescription, serviceType: service.serviceType }}
+  ogImageAlt={service.seoTitle}
 >
   <ServicePage dict={page.dict} code={page.code} slug={slug} />
 </Base>

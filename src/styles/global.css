@@ -158,8 +158,10 @@ p { margin: 0 0 0.9rem; }
     rgba(7, 12, 18, 0.08) 100%
   );
 }
-.hero-copy { max-width: 36rem; padding: 4.4rem 0 3.6rem; }
+.hero-copy { max-width: 40rem; padding: 4.4rem 0 3.6rem; }
 .hero h1 { max-width: 14em; overflow-wrap: normal; }
+.hero-links { margin: 0 0 1rem; }
+.hero-links a { color: #f4f1ea; }
 
 .banner {
   width: min(var(--max), calc(100% - var(--pad) * 2));

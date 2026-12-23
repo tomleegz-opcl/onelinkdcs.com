@@ -82,6 +82,7 @@ export default defineConfig({
         });
         const primary = alternates.find((link) => link.lang === 'zh-HK');
         item.links = primary ? [...alternates, { lang: 'x-default', url: primary.url }] : alternates;
+        item.lastmod = new Date().toISOString();
         return item;
       },
     }),
@@ -91,7 +92,7 @@ export default defineConfig({
         'astro:build:done': async ({ dir }) => {
           const outDir = dir instanceof URL ? fileURLToPath(dir) : String(dir);
           const robots = allowIndexing
-            ? `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}${basePath}/sitemap-index.xml\n`
+            ? `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${siteUrl}${basePath}/sitemap-index.xml\n`
             : 'User-agent: *\nDisallow: /\n';
           await fs.writeFile(path.join(outDir, 'robots.txt'), robots);
           const sitemapIndex = path.join(outDir, 'sitemap-index.xml');

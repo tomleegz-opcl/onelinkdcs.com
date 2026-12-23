@@ -1,0 +1,40 @@
+---
+import LandingPage from '../../../components/pages/LandingPage.astro';
+import Base from '../../../layouts/Base.astro';
+import { isLandingSlug } from '../../../data/catalog';
+import { landingPaths, loadLocale } from '../../../i18n/load';
+
+export function getStaticPaths() {
+  return landingPaths();
+}
+
+const page = loadLocale(Astro.params.locale);
+const slug = Astro.params.slug;
+if (!isLandingSlug(slug)) {
+  throw new Error('Unknown landing page');
+}
+const landing = page.dict.landing[slug];
+const crumbs =
+  slug === 'third-party-maintenance-hong-kong'
+    ? [{ name: landing.name, path: `maintenance/${slug}` }]
+    : [
+        { name: page.dict.crumbs.maintenance, path: 'maintenance/third-party-maintenance-hong-kong' },
+        { name: landing.name, path: `maintenance/${slug}` },
+      ];
+---
+
+<Base
+  dict={page.dict}
+  code={page.code}
+  localePath={page.localePath}
+  htmlLang={page.htmlLang}
+  ogLocale={page.ogLocale}
+  title={landing.seoTitle}
+  description={landing.seoDescription}
+  crumbs={crumbs}
+  faqs={landing.faqs}
+  service={{ name: landing.name, description: landing.seoDescription, serviceType: landing.serviceType }}
+  ogImageAlt={landing.seoTitle}
+>
+  <LandingPage dict={page.dict} code={page.code} slug={slug} />
+</Base>

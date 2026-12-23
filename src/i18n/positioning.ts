@@ -3,6 +3,7 @@ export type LocaleKey = 'zh-hk' | 'zh-cn' | 'en';
 export interface Positioning {
   line: string;
   intro: string;
+  tpmIntro: string;
   ctaServices: string;
   ctaContact: string;
   pillars: { title: string; text: string; href: string }[];
@@ -24,12 +25,18 @@ export interface Positioning {
   philosophy: string;
   industriesTitle: string;
   industriesLead: string;
+  industriesSeoTitle: string;
+  industriesSeoDescription: string;
   industries: { title: string; items: string[]; services: string[] }[];
   capabilitiesTitle: string;
   capabilitiesLead: string;
+  capabilitiesSeoTitle: string;
+  capabilitiesSeoDescription: string;
   flowTitle: string;
   flow: { title: string; text: string }[];
   projectsTitle: string;
+  projectsSeoTitle: string;
+  projectsSeoDescription: string;
   servicesPath: string;
 }
 
@@ -37,6 +44,8 @@ const hk: Positioning = {
   line: '專業數據中心服務夥伴 · 從測試驗收到持續營運',
   intro:
     'ONE LINK DCS 專注數據中心市場，為數據中心營運商、電訊商、雲端服務供應商及企業客戶，提供測試及驗收、機房建置、IT 設備部署、營運管理及設備維保服務。結合專業工程技術、營運管理經驗及靈活服務模式，協助客戶提升數據中心的營運可靠性、服務效率及成本效益。',
+  tpmIntro:
+    '同時提供伺服器、儲存、交換機及防火牆在原廠支援結束後的第三方維保。這是獨立第三方服務，並非原廠授權。',
   ctaServices: '了解專業服務',
   ctaContact: '聯絡我們',
   pillars: [
@@ -77,6 +86,8 @@ const hk: Positioning = {
   philosophy: '專業技術 · 可靠營運 · 靈活服務 · 長期合作',
   industriesTitle: '行業方案',
   industriesLead: '按客戶所屬行業，對應可以討論的服務。',
+  industriesSeoTitle: '香港數據中心行業方案｜營運商、金融及企業 | ONE LINK',
+  industriesSeoDescription: '香港數據中心行業方案：營運商、電訊、金融及企業可討論設施營運、機電維保及 IT 設備第三方維保。',
   industries: [
     { title: '數據中心營運商', items: ['設施營運管理', '關鍵機電維保', '測試及驗收', '機房擴容', '現場技術支援'], services: ['facilities-management', 'critical-facilities-maintenance', 'testing-commissioning', 'white-space-fit-out', 'it-managed-services'] },
     { title: '電訊營運商', items: ['機房營運', '設備維保', '綜合佈線', 'IT 運維'], services: ['facilities-management', 'it-hardware-maintenance', 'white-space-fit-out', 'it-managed-services'] },
@@ -88,6 +99,8 @@ const hk: Positioning = {
   ],
   capabilitiesTitle: '服務能力',
   capabilitiesLead: '由項目交付認識客戶的設施，再到持續的營運與維保。已在營運的數據中心也可以直接由設施營運、關鍵機電維保或 IT 設備維保開始。',
+  capabilitiesSeoTitle: '香港數據中心服務能力｜營運、維保及第三方維保 | ONE LINK',
+  capabilitiesSeoDescription: '香港數據中心服務能力：測試驗收、機房建置、營運管理，以及原廠過保後的 IT 設備第三方維保。',
   flowTitle: '服務如何延續',
   flow: [
     { title: '項目交付', text: '測試及驗收、機房建置及 IT 設備部署。' },
@@ -96,6 +109,8 @@ const hk: Positioning = {
     { title: '服務延伸', text: '關鍵機電維保、IT 設備維保、備件及設備更新。' },
   ],
   projectsTitle: '項目案例',
+  projectsSeoTitle: '香港數據中心項目案例｜交付、營運及設備維保 | ONE LINK',
+  projectsSeoDescription: 'ONE LINK 數據中心項目案例：節點維保、機房營運、綜合佈線及設備部署。客戶名稱保密。',
   servicesPath: '項目切入 → 建立客戶關係 → 長期營運及維保合約',
 };
 
@@ -103,6 +118,8 @@ const cn: Positioning = {
   line: '专业数据中心服务伙伴 · 从测试验收到持续营运',
   intro:
     'ONE LINK DCS 专注数据中心市场，为数据中心营运商、电讯商、云端服务供应商及企业客户，提供测试及验收、机房建置、IT 设备部署、营运管理及设备维保服务。结合专业工程技术、营运管理经验及灵活服务模式，协助客户提升数据中心的营运可靠性、服务效率及成本效益。',
+  tpmIntro:
+    '同时提供服务器、储存、交换机及防火墙在原厂支援结束后的第三方维保。这是独立第三方服务，并非原厂授权。',
   ctaServices: '了解专业服务',
   ctaContact: '联络我们',
   pillars: [
@@ -143,6 +160,8 @@ const cn: Positioning = {
   philosophy: '专业技术 · 可靠营运 · 灵活服务 · 长期合作',
   industriesTitle: '行业方案',
   industriesLead: '按客户所属行业，对应可以讨论的服务。',
+  industriesSeoTitle: '香港数据中心行业方案｜营运商、金融及企业 | ONE LINK',
+  industriesSeoDescription: '香港数据中心行业方案：营运商、电讯、金融及企业可讨论设施营运、机电维保及 IT 设备第三方维保。',
   industries: hk.industries.map((item, index) => ({
     title: ['数据中心营运商', '电讯营运商', '国际设施管理及管理服务供应商', '银行及金融机构', '大型企业', '设备厂商及系统整合商', '云端及 AI 算力服务商'][index],
     items: item.items.map((text) => text
@@ -174,6 +193,8 @@ const cn: Positioning = {
   })),
   capabilitiesTitle: '服务能力',
   capabilitiesLead: '由项目交付认识客户的设施，再到持续的营运与维保。已在营运的数据中心也可以直接由设施营运、关键机电维保或 IT 设备维保开始。',
+  capabilitiesSeoTitle: '香港数据中心服务能力｜营运、维保及第三方维保 | ONE LINK',
+  capabilitiesSeoDescription: '香港数据中心服务能力：测试验收、机房建置、营运管理，以及原厂过保后的 IT 设备第三方维保。',
   flowTitle: '服务如何延续',
   flow: [
     { title: '项目交付', text: '测试及验收、机房建置及 IT 设备部署。' },
@@ -182,6 +203,8 @@ const cn: Positioning = {
     { title: '服务延伸', text: '关键机电维保、IT 设备维保、备件及设备更新。' },
   ],
   projectsTitle: '项目案例',
+  projectsSeoTitle: '香港数据中心项目案例｜交付、营运及设备维保 | ONE LINK',
+  projectsSeoDescription: 'ONE LINK 数据中心项目案例：节点维保、机房营运、综合布线及设备部署。客户名称保密。',
   servicesPath: '项目切入 → 建立客户关系 → 长期营运及维保合约',
 };
 
@@ -189,6 +212,8 @@ const en: Positioning = {
   line: 'A professional data centre services partner · From commissioning to mission-critical operations',
   intro:
     'ONE LINK DCS focuses on the data centre market. We provide testing and commissioning, white-space fit-out, IT equipment deployment, managed operations and equipment maintenance for data centre operators, carriers, cloud providers and enterprise customers. Engineering, operating experience and a flexible service model support reliability, efficiency and cost.',
+  tpmIntro:
+    'We also provide third-party maintenance for servers, storage, switches and firewalls after OEM support ends. This is independent third-party cover, not an OEM-authorised service.',
   ctaServices: 'Our services',
   ctaContact: 'Contact us',
   pillars: [
@@ -229,6 +254,9 @@ const en: Positioning = {
   philosophy: 'Professional engineering · Reliable operations · Flexible service · A long-term relationship',
   industriesTitle: 'Industry solutions',
   industriesLead: 'Services that can be discussed for each kind of customer.',
+  industriesSeoTitle: 'Hong Kong Data Centre Industry Solutions | ONE LINK',
+  industriesSeoDescription:
+    'Industry solutions in Hong Kong for operators, carriers, banks and enterprises, including facilities work and third-party IT maintenance.',
   industries: [
     { title: 'Data centre operators', items: ['Facilities management', 'Critical plant maintenance', 'Testing and commissioning', 'White-space expansion', 'Remote Hands'], services: ['facilities-management', 'critical-facilities-maintenance', 'testing-commissioning', 'white-space-fit-out', 'it-managed-services'] },
     { title: 'Carriers', items: ['Hall operations', 'Equipment maintenance', 'Structured cabling', 'IT operations'], services: ['facilities-management', 'it-hardware-maintenance', 'white-space-fit-out', 'it-managed-services'] },
@@ -240,6 +268,9 @@ const en: Positioning = {
   ],
   capabilitiesTitle: 'Our capabilities',
   capabilitiesLead: 'A project is one way to learn a customer’s facility. A data centre that is already operating can also start with facilities management, critical plant maintenance or IT equipment maintenance.',
+  capabilitiesSeoTitle: 'Hong Kong Data Centre Capabilities | Operations and TPM | ONE LINK',
+  capabilitiesSeoDescription:
+    'Hong Kong data centre capabilities: commissioning, fit-out, operations, and third-party IT maintenance after OEM support ends.',
   flowTitle: 'How the work can continue',
   flow: [
     { title: 'Project delivery', text: 'Testing and commissioning, white-space fit-out and IT equipment deployment.' },
@@ -248,6 +279,9 @@ const en: Positioning = {
     { title: 'Further services', text: 'Critical plant maintenance, IT equipment maintenance, spare parts and equipment refresh.' },
   ],
   projectsTitle: 'Project references',
+  projectsSeoTitle: 'Hong Kong Data Centre Project References | ONE LINK',
+  projectsSeoDescription:
+    'ONE LINK data centre project references covering node maintenance, hall operations, cabling and deployment. Customer names stay confidential.',
   servicesPath: 'Project entry → A working relationship → A long-term operations and maintenance contract',
 };
 

@@ -6,6 +6,9 @@ function page(input: {
   eyebrow: string;
   title: string;
   lead: string;
+  seoTitle: string;
+  seoDescription: string;
+  serviceType: string;
   scope: string[];
   faqs: ServiceCopy['faqs'];
   sections?: ServiceCopy['sections'];
@@ -13,8 +16,9 @@ function page(input: {
   return {
     name: input.name,
     menu: input.menu,
-    seoTitle: `${input.name} | ONE LINK`,
-    seoDescription: input.lead,
+    seoTitle: input.seoTitle,
+    seoDescription: input.seoDescription,
+    serviceType: input.serviceType,
     eyebrow: input.eyebrow,
     title: input.title,
     lead: input.lead,
@@ -37,6 +41,9 @@ export const services: Dict['services'] = {
     eyebrow: technical,
     title: '测试及验收',
     lead: '为新建、扩容及升级中的数据中心提供设备测试、系统验收及营运准备支援，确保基础设施符合项目要求，并顺利移交营运团队。',
+    seoTitle: '香港数据中心测试及验收｜Testing & Commissioning | ONE LINK',
+    seoDescription: '香港数据中心测试及验收：设备测试、系统验收及营运准备，协助新建、扩容及升级项目移交营运。',
+    serviceType: 'Data centre testing and commissioning in Hong Kong',
     scope: ['测试及验收计划与协调', '设备功能测试', '系统整合测试', '综合系统测试支援', '缺陷整改及跟进管理', '测试记录及验收文件管理', '营运准备及交接管理'],
     faqs: [
       {
@@ -67,6 +74,9 @@ export const services: Dict['services'] = {
     eyebrow: technical,
     title: '机房建置及综合布线',
     lead: '为数据中心营运商及企业客户提供机房内部基础设施建置、设备安装及综合布线服务，配合客户的机房交付及扩容需求。',
+    seoTitle: '香港机房建置及综合布线｜White Space Fit-out | ONE LINK',
+    seoDescription: '香港数据中心机房建置及综合布线：机柜、冷热通道、配电及光纤铜缆，配合交付及扩容。',
+    serviceType: 'Data centre white-space fit-out and structured cabling in Hong Kong',
     scope: ['机柜安装及配置', '冷热通道封闭系统', '机柜配电设备安装', '线槽及线缆管理系统', '光纤及铜缆综合布线', '网络互连线路安装', '线路测试及标签管理', '机房扩容及改造工程'],
     faqs: [
       {
@@ -97,6 +107,9 @@ export const services: Dict['services'] = {
     eyebrow: technical,
     title: 'IT 及 AI 基础设施部署',
     lead: '为传统数据中心及 AI 算力平台提供 IT 设备安装、系统部署、网络连接及测试交付服务，协助客户加快基础设施投入营运。',
+    seoTitle: '香港 IT 及 AI 基础设施部署｜GPU 服务器安装 | ONE LINK',
+    seoDescription: '香港 IT 及 AI 基础设施部署：服务器、储存、网络及 GPU 服务器安装、连接及测试交付。',
+    serviceType: 'IT and AI infrastructure deployment in Hong Kong',
     scope: ['服务器及储存设备部署', 'IT 设备上架及安装', '网络设备部署', 'GPU 服务器安装及部署', 'AI 算力集群部署支援', '高速运算网络部署支援', '液冷设备安装及部署支援', '设备测试及交付验收'],
     faqs: [
       {
@@ -127,6 +140,9 @@ export const services: Dict['services'] = {
     eyebrow: operations,
     title: '数据中心设施营运管理',
     lead: '为数据中心提供专业的关键设施营运管理及驻场服务，透过标准化营运流程、专业技术团队及服务水平管理，提升设施可靠性及营运效率。',
+    seoTitle: '香港数据中心设施营运管理｜驻场及 FM | ONE LINK',
+    seoDescription: '香港数据中心设施营运管理：驻场服务、巡检监控、事故处理及服务水平管理。',
+    serviceType: 'Data centre facilities management in Hong Kong',
     scope: ['营运筹备及服务接管', '全天候设施营运管理', '日常巡检及设施监控', '预防性保养管理', '标准、维护及紧急操作流程管理', '故障及紧急事故管理', '原厂及专业分包商管理', '能源效益及营运优化', '服务水平及绩效管理'],
     faqs: [
       {
@@ -157,6 +173,9 @@ export const services: Dict['services'] = {
     eyebrow: operations,
     title: 'IT 运维及现场技术支援',
     lead: '为数据中心营运商、电讯商及企业客户提供专业 IT 运维、驻场技术人员及按需现场支援服务，灵活配合不同规模的营运需求。',
+    seoTitle: '香港 IT 运维及现场技术支援｜Remote Hands | ONE LINK',
+    seoDescription: '香港数据中心 IT 运维及现场技术支援：驻场人员、Remote Hands、故障处理及资产盘点。',
+    serviceType: 'IT managed services and onsite technical support in Hong Kong',
     scope: ['专属 IT 运维团队', 'IT 技术人员外判服务', '远端指示及现场技术支援', '服务器及网络设备运维', 'AI 算力设备运维支援', '故障诊断及处理', '设备迁移、增设及变更管理', 'IT 资产盘点及管理'],
     faqs: [
       {
@@ -187,6 +206,9 @@ export const services: Dict['services'] = {
     eyebrow: assets,
     title: '关键机电设施维保',
     lead: '为数据中心关键机电设施提供定期保养、故障维修及零部件更换服务，整合原厂及专业维保资源，确保设备维持良好运作状态。',
+    seoTitle: '香港关键机电设施维保｜供电、制冷、消防、给排水 | ONE LINK',
+    seoDescription: '香港数据中心关键机电维保：供配电、UPS、发电机、制冷、消防及给排水的保养与维修。',
+    serviceType: 'Critical data centre facilities maintenance in Hong Kong',
     scope: ['高低压供配电系统', '不间断电源及电池系统', '后备发电机系统', '冷水机组、精密空调及冷却系统', '消防及火警侦测系统', '给排水及漏水侦测系统', '楼宇管理、基础设施管理及环境监控系统', '液冷及冷却液分配系统维保支援'],
     sections: [{ heading: '三种安排', paragraphs: ['只做设施营运管理、只做关键机电维保，或两者一并的综合服务。不少客户保留自己的营运团队，并把维保外判。'] }],
     faqs: [
@@ -222,6 +244,9 @@ export const services: Dict['services'] = {
     eyebrow: assets,
     title: 'IT 设备维保及备件管理',
     lead: '为多品牌 IT 设备提供第三方维保、备件供应及设备生命周期管理服务，协助客户延长设备使用年期及优化 IT 营运成本。',
+    seoTitle: '服务器・储存・网络设备第三方维保 香港｜备件及上门换件 | ONE LINK',
+    seoDescription: '香港 IT 设备第三方维保：服务器、储存、网络过保后继续维保，本地备件及上门换件。',
+    serviceType: 'Third-party IT hardware maintenance and spare parts in Hong Kong',
     scope: ['第三方设备维保', '多品牌设备技术支援', '服务器、储存及网络设备维保', 'GPU 设备维保', '备件供应及库存管理', '原厂服务终止设备支援', '设备维修及零部件更换', 'IT 设备租赁', '设备退役及资产处置支援'],
     sections: [{
       heading: '香港维保安排',
@@ -242,7 +267,7 @@ export const services: Dict['services'] = {
       },
       {
         q: '第三方维保支持哪些 IT 品牌？',
-        a: '官网“品牌”页列出的 IT 设备品牌包括 Cisco、Huawei、H3C、Dell、Lenovo、Inspur、Fortinet、Dell EMC、Juniper、NetApp、F5。型号清单在盘点设备时确认。',
+        a: '官网“品牌”页列出的 IT 设备品牌包括 Cisco、Huawei、H3C、Dell、HPE、Lenovo、Inspur、Fortinet、Dell EMC、Juniper、NetApp、F5。型号清单在盘点设备时确认。',
       },
       {
         q: '香港 IT 设备维保的上门时效是多久？',

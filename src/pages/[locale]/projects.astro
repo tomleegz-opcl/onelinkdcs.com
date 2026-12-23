@@ -29,8 +29,9 @@ function featureIndex(highlights: string[]) {
   localePath={page.localePath}
   htmlLang={page.htmlLang}
   ogLocale={page.ogLocale}
-  title={copy.projectsTitle}
-  description={projects.lead}
+  title={copy.projectsSeoTitle}
+  description={copy.projectsSeoDescription}
+  ogImageAlt={copy.projectsSeoTitle}
   crumbs={[{ name: copy.projectsTitle, path: 'projects' }]}
 >
   <header class="proj-hero">

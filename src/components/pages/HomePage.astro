@@ -6,6 +6,7 @@ import type { Dict } from '../../content/types';
 import { withBase } from '../../config';
 import { hrefFor } from '../../i18n/href';
 import { copyFor } from '../../i18n/positioning';
+import { landingSlugs } from '../../data/catalog';
 
 interface Props {
   dict: Dict;
@@ -46,6 +47,17 @@ const copy = copyFor(localePath);
       </h1>
       <p class="lede light">{copy.line}</p>
       <p class="lede light">{copy.intro}</p>
+      <p class="lede light">{copy.tpmIntro}</p>
+      <p class="hero-links">
+        {
+          landingSlugs.slice(0, 4).map((slug, index) => (
+            <>
+              {index > 0 && ' · '}
+              <a href={hrefFor(code, `maintenance/${slug}`)}>{dict.landing[slug].menu}</a>
+            </>
+          ))
+        }
+      </p>
       <div class="btn-row">
         <a class="btn btn-primary" href={hrefFor(code, 'services')}>{copy.ctaServices}</a>
         <a class="btn btn-ghost" href={hrefFor(code, 'contact')}>{copy.ctaContact}</a>
@@ -95,6 +107,11 @@ const copy = copyFor(localePath);
   <div class="wrap narrow">
     <h2>{copy.hkTitle}</h2>
     <p>{copy.hkBody}</p>
+    <p>
+      <a href={hrefFor(code, 'services/it-ai-deployment')}>{dict.services['it-ai-deployment'].menu}</a>
+      {' · '}
+      <a href={hrefFor(code, 'maintenance/third-party-maintenance-hong-kong')}>{dict.landing['third-party-maintenance-hong-kong'].menu}</a>
+    </p>
     <p><a class="btn btn-primary" href={hrefFor(code, 'contact')}>{copy.ctaContact}</a></p>
   </div>
 </section>

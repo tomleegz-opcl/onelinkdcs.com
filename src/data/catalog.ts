@@ -44,11 +44,26 @@ export const legacyRedirects: Record<string, string> = {
   'locations/hong-kong': 'contact',
 };
 
+export const landingSlugs = [
+  'third-party-maintenance-hong-kong',
+  'eosl-end-of-support-maintenance',
+  'server-maintenance',
+  'storage-maintenance',
+  'network-firewall-maintenance',
+  'onsite-parts-replacement',
+  'hardware-support-contract-sla',
+  'gpu-equipment-maintenance',
+  'hpe-maintenance',
+] as const;
+
+export type LandingSlug = (typeof landingSlugs)[number];
+
 export const brandIds = [
   'cisco',
   'huawei',
   'h3c',
   'dell',
+  'hpe',
   'lenovo',
   'inspur',
   'fortinet',
@@ -92,7 +107,7 @@ export type FacilityBrandId = (typeof facilityBrandGroups)[number]['ids'][number
 export const facilityBrandIds = facilityBrandGroups.flatMap((group) => group.ids) as readonly FacilityBrandId[];
 
 /** A short home strip. The full lists live on the Brands page. */
-export const homeBrandIds = ['cisco', 'huawei', 'h3c', 'dell', 'lenovo', 'fortinet'] as const satisfies readonly BrandId[];
+export const homeBrandIds = ['cisco', 'huawei', 'h3c', 'dell', 'hpe', 'lenovo', 'fortinet'] as const satisfies readonly BrandId[];
 
 export const homeFacilityBrandIds = ['vertiv', 'schneider-apc', 'stulz', 'daikin', 'cummins', 'caterpillar'] as const satisfies readonly FacilityBrandId[];
 
@@ -115,6 +130,10 @@ export type ActiveLocationId = (typeof activeLocationIds)[number];
 
 export function isServiceSlug(value: string | undefined): value is ServiceSlug {
   return (serviceSlugs as readonly string[]).includes(value ?? '');
+}
+
+export function isLandingSlug(value: string | undefined): value is LandingSlug {
+  return (landingSlugs as readonly string[]).includes(value ?? '');
 }
 
 export function isActiveLocation(value: string | undefined): value is ActiveLocationId {

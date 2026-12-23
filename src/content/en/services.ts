@@ -6,6 +6,9 @@ function page(input: {
   eyebrow: string;
   title: string;
   lead: string;
+  seoTitle: string;
+  seoDescription: string;
+  serviceType: string;
   scope: string[];
   faqs: ServiceCopy['faqs'];
   sections?: ServiceCopy['sections'];
@@ -13,8 +16,9 @@ function page(input: {
   return {
     name: input.name,
     menu: input.menu,
-    seoTitle: `${input.name} | ONE LINK`,
-    seoDescription: input.lead,
+    seoTitle: input.seoTitle,
+    seoDescription: input.seoDescription,
+    serviceType: input.serviceType,
     eyebrow: input.eyebrow,
     title: input.title,
     lead: input.lead,
@@ -37,6 +41,10 @@ export const services: Dict['services'] = {
     eyebrow: technical,
     title: 'Testing & Commissioning',
     lead: 'Equipment testing, system acceptance and operational-readiness support for data centres that are being built, expanded or upgraded, so the infrastructure meets the project requirements and can be handed to the operations team.',
+    seoTitle: 'Hong Kong Data Centre Testing & Commissioning | ONE LINK',
+    seoDescription:
+      'Testing and commissioning in Hong Kong for new, expanding and upgraded data centres, from equipment tests through handover to operations.',
+    serviceType: 'Data centre testing and commissioning in Hong Kong',
     scope: [
       'T&C planning and coordination',
       'Equipment functional testing',
@@ -75,6 +83,10 @@ export const services: Dict['services'] = {
     eyebrow: technical,
     title: 'White Space Fit-out & Structured Cabling',
     lead: 'In-hall infrastructure, equipment installation and structured cabling for data centre operators and enterprise customers, aligned to hall delivery and expansion.',
+    seoTitle: 'Hong Kong White Space Fit-out & Structured Cabling | ONE LINK',
+    seoDescription:
+      'White-space fit-out and structured cabling in Hong Kong: racks, containment, power and fibre or copper for hall delivery and expansion.',
+    serviceType: 'Data centre white-space fit-out and structured cabling in Hong Kong',
     scope: [
       'Rack installation and configuration',
       'Aisle containment',
@@ -114,6 +126,10 @@ export const services: Dict['services'] = {
     eyebrow: technical,
     title: 'IT & AI Infrastructure Deployment',
     lead: 'IT equipment installation, system deployment, network connection and test handover for conventional data centres and AI compute platforms, so infrastructure can enter service sooner.',
+    seoTitle: 'Hong Kong IT & AI Infrastructure Deployment | GPU Servers | ONE LINK',
+    seoDescription:
+      'IT and AI deployment in Hong Kong: server, storage, network and GPU server installation, connection and test handover.',
+    serviceType: 'IT and AI infrastructure deployment in Hong Kong',
     scope: [
       'Server and storage deployment',
       'Rack and stack',
@@ -153,6 +169,10 @@ export const services: Dict['services'] = {
     eyebrow: operations,
     title: 'Data Centre Facilities Management',
     lead: 'Managed operations and on-site cover for critical data centre facilities, using stated operating procedures, a technical team and service-level management.',
+    seoTitle: 'Hong Kong Data Centre Facilities Management | ONE LINK',
+    seoDescription:
+      'Facilities management in Hong Kong: resident cover, inspections, incident handling and service-level management for data centre plant.',
+    serviceType: 'Data centre facilities management in Hong Kong',
     scope: [
       'Operational mobilisation and service takeover',
       'Round-the-clock facilities operations',
@@ -193,6 +213,10 @@ export const services: Dict['services'] = {
     eyebrow: operations,
     title: 'IT Managed Services & Technical Support',
     lead: 'IT operations, resident technicians and on-demand site support for data centre operators, carriers and enterprise customers, scaled to the operation.',
+    seoTitle: 'Hong Kong IT Managed Services & Remote Hands | ONE LINK',
+    seoDescription:
+      'IT managed services in Hong Kong: resident technicians, Remote Hands, fault handling and IT asset inventory for data centre sites.',
+    serviceType: 'IT managed services and onsite technical support in Hong Kong',
     scope: [
       'Dedicated IT operations team',
       'Outsourced IT technicians',
@@ -232,6 +256,10 @@ export const services: Dict['services'] = {
     eyebrow: assets,
     title: 'Critical Facilities Maintenance',
     lead: 'Planned maintenance, fault repair and parts replacement for critical data centre mechanical and electrical plant, drawing on OEM and specialist maintenance resources.',
+    seoTitle: 'Hong Kong Critical Facilities Maintenance | Power, Cooling | ONE LINK',
+    seoDescription:
+      'Critical facilities maintenance in Hong Kong for power, UPS, generators, cooling, fire protection and water systems.',
+    serviceType: 'Critical data centre facilities maintenance in Hong Kong',
     scope: [
       'High and low voltage power distribution',
       'UPS and battery systems',
@@ -281,6 +309,10 @@ export const services: Dict['services'] = {
     eyebrow: assets,
     title: 'IT Hardware Maintenance & Spare Parts',
     lead: 'Third-party maintenance, spare parts and lifecycle support for multi-vendor IT equipment, so customers can keep equipment in service and manage IT operating cost.',
+    seoTitle: 'Hong Kong IT Hardware Third-Party Maintenance & Spare Parts | ONE LINK',
+    seoDescription:
+      'Third-party maintenance in Hong Kong for servers, storage and networks after OEM support ends, with local spares and onsite parts replacement.',
+    serviceType: 'Third-party IT hardware maintenance and spare parts in Hong Kong',
     scope: [
       'Third-party maintenance',
       'Multi-vendor technical support',
@@ -311,7 +343,7 @@ export const services: Dict['services'] = {
       },
       {
         q: 'Which IT brands does third-party maintenance support?',
-        a: 'The IT equipment brands listed on the Brands page are Cisco, Huawei, H3C, Dell, Lenovo, Inspur, Fortinet, Dell EMC, Juniper, NetApp and F5. The model list is confirmed when the equipment is inventoried.',
+        a: 'The IT equipment brands listed on the Brands page are Cisco, Huawei, H3C, Dell, HPE, Lenovo, Inspur, Fortinet, Dell EMC, Juniper, NetApp and F5. The model list is confirmed when the equipment is inventoried.',
       },
       {
         q: 'How quickly can an engineer be on site for IT hardware maintenance in Hong Kong?',

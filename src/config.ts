@@ -104,21 +104,21 @@ export const introVideos: Record<
 > = {
   en: {
     src: clean(import.meta.env.PUBLIC_INTRO_VIDEO_EN, '/videos/intro-en.mp4'),
-    poster: clean(import.meta.env.PUBLIC_INTRO_POSTER_EN, '/videos/poster-en.jpg'),
+    poster: clean(import.meta.env.PUBLIC_INTRO_POSTER_EN, '/videos/poster-en.webp'),
     captions: clean(import.meta.env.PUBLIC_INTRO_CAPTIONS_EN, '/videos/intro-en.vtt'),
     youtubeId: import.meta.env.PUBLIC_INTRO_YOUTUBE_EN?.trim() ?? '',
     duration: 'PT1M3S',
   },
   yue: {
     src: clean(import.meta.env.PUBLIC_INTRO_VIDEO_YUE, '/videos/intro-yue.mp4'),
-    poster: clean(import.meta.env.PUBLIC_INTRO_POSTER_YUE, '/videos/poster-yue.jpg'),
+    poster: clean(import.meta.env.PUBLIC_INTRO_POSTER_YUE, '/videos/poster-yue.webp'),
     captions: clean(import.meta.env.PUBLIC_INTRO_CAPTIONS_YUE, '/videos/intro-yue.vtt'),
     youtubeId: import.meta.env.PUBLIC_INTRO_YOUTUBE_YUE?.trim() ?? '',
     duration: 'PT1M2S',
   },
   cmn: {
     src: clean(import.meta.env.PUBLIC_INTRO_VIDEO_CMN, '/videos/intro-cmn.mp4'),
-    poster: clean(import.meta.env.PUBLIC_INTRO_POSTER_CMN, '/videos/poster-cmn.jpg'),
+    poster: clean(import.meta.env.PUBLIC_INTRO_POSTER_CMN, '/videos/poster-cmn.webp'),
     captions: clean(import.meta.env.PUBLIC_INTRO_CAPTIONS_CMN, '/videos/intro-cmn.vtt'),
     youtubeId: import.meta.env.PUBLIC_INTRO_YOUTUBE_CMN?.trim() ?? '',
     duration: 'PT1M4S',

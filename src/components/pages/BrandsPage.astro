@@ -31,7 +31,7 @@ const facilityHref = hrefFor(code, 'services/critical-facilities-maintenance');
       {
         brandIds.map((id) => (
           <li id={id}>
-            <a href={itHref}>
+            <a href={id === 'hpe' ? hrefFor(code, 'maintenance/hpe-maintenance') : itHref}>
               <strong>{dict.brands[id].name}</strong>
             </a>
           </li>

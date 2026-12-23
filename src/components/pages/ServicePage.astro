@@ -5,7 +5,7 @@ import PageBanner from '../PageBanner.astro';
 import ServiceCard from '../ServiceCard.astro';
 import SlaTable from '../SlaTable.astro';
 import { serviceImage } from '../../data/images';
-import { serviceSlugs, slaServiceSlugs, type ServiceSlug } from '../../data/catalog';
+import { landingSlugs, serviceSlugs, slaServiceSlugs, type ServiceSlug } from '../../data/catalog';
 import type { Dict } from '../../content/types';
 import { hrefFor } from '../../i18n/href';
 
@@ -78,11 +78,36 @@ const showSla = (slaServiceSlugs as readonly string[]).includes(slug);
 {
   slug === 'it-hardware-maintenance' && (
     <section class="section section-tight">
-      <div class="wrap narrow">
+      <div class="wrap">
+        <h2>{dict.landingIndex.title}</h2>
+        <p class="lede">{dict.landingIndex.lead}</p>
+        <ul class="card-grid">
+          {landingSlugs.map((item) => (
+            <li>
+              <a class="card" href={hrefFor(code, `maintenance/${item}`)}>
+                <strong>{dict.landing[item].name}</strong>
+                <span>{dict.landing[item].answer}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
         <p>
           <a href={hrefFor(code, 'brands')}>{dict.nav.brands}</a>
           {' · '}
           <a href={hrefFor(code, 'eosl-health-check')}>{dict.nav.eosl}</a>
+          {' · '}
+          <a href={hrefFor(code, 'services/it-ai-deployment')}>{dict.services['it-ai-deployment'].menu}</a>
+        </p>
+      </div>
+    </section>
+  )
+}
+{
+  slug !== 'it-hardware-maintenance' && slug !== 'it-ai-deployment' && (
+    <section class="section section-tight">
+      <div class="wrap narrow">
+        <p>
+          <a href={hrefFor(code, 'services/it-ai-deployment')}>{dict.services['it-ai-deployment'].name}</a>
         </p>
       </div>
     </section>

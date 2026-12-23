@@ -5,8 +5,8 @@ import Header from '../components/Header.astro';
 import type { Dict, Faq } from '../content/types';
 import { localeDefs } from '../i18n/locales';
 import { absoluteUrl, allowIndexing, basePath, siteUrl, withBase } from '../config';
-import { altFor } from '../data/images';
-import { breadcrumbNode, faqNode, graph, jsonLdScript, organizationNode, serviceNode } from '../lib/jsonld';
+import { images } from '../data/images';
+import { breadcrumbNode, faqNode, graph, jsonLdScript, organizationNode, serviceNode, websiteId, websiteNode } from '../lib/jsonld';
 
 interface Crumb {
   name: string;
@@ -25,6 +25,8 @@ interface Props {
   crumbs?: Crumb[];
   faqs?: Faq[];
   service?: { name: string; description: string; serviceType: string };
+  ogImageAlt?: string;
+  lcpImage?: string;
   /** Always noindex, including after ALLOW_INDEXING is turned on. */
   noindex?: boolean;
 }
@@ -41,6 +43,8 @@ const {
   crumbs = [],
   faqs = [],
   service,
+  ogImageAlt,
+  lcpImage,
   noindex = false,
 } = Astro.props;
 
@@ -71,14 +75,15 @@ const crumbItems = [
   })),
 ];
 const nodes: object[] = [
-  organizationNode(dict.meta.description),
+  organizationNode(dict.meta.description, localePath),
+  websiteNode(),
   {
     '@type': 'WebPage',
     name: title,
     description,
     url: canonical,
     inLanguage: htmlLang,
-    isPartOf: { '@id': `${absoluteUrl('/')}#organization` },
+    isPartOf: { '@id': websiteId() },
   },
   breadcrumbNode(crumbItems),
 ];
@@ -106,15 +111,9 @@ const tawkWelcomeByLocale = {
   },
 } as const;
 const tawkWelcome = tawkWelcomeByLocale[localePath as keyof typeof tawkWelcomeByLocale] ?? tawkWelcomeByLocale['zh-hk'];
-const tawkScript = `var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-(function(){
-var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-s1.async=true;
-s1.src='https://embed.tawk.to/6b21ed7677a576440cf760e9/${tawkWidgetId}';
-s1.charset='UTF-8';
-s1.setAttribute('crossorigin','*');
-s0.parentNode.insertBefore(s1,s0);
-})();`;
+const tawkSrc = `https://embed.tawk.to/6b21ed7677a576440cf760e9/${tawkWidgetId}`;
+const pageOgAlt = ogImageAlt ?? `${title} — ONE LINK`;
+const heroPreload = lcpImage ?? (localePath && Astro.url.pathname.replace(/\/+$/, '').endsWith(`/${localePath}`) ? images['home-hero'].src : undefined);
 ---
 
 <!doctype html>
@@ -141,15 +140,36 @@ s0.parentNode.insertBefore(s1,s0);
     <meta property="og:image" content={absoluteUrl('/og.png')} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={altFor('home-hero', localePath)} />
+    <meta property="og:image:alt" content={pageOgAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={absoluteUrl('/og.png')} />
+    <meta name="twitter:image:alt" content={pageOgAlt} />
     <meta name="theme-color" content="#121a21" />
+    <link rel="preload" href={withBase('/fonts/noto-sans-hk-400.woff2')} as="font" type="font/woff2" crossorigin />
+    {heroPreload && <link rel="preload" href={withBase(heroPreload)} as="image" type="image/webp" fetchpriority="high" />}
     <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
     <link rel="icon" href={withBase('/favicon-32.png')} type="image/png" sizes="32x32" />
     <link rel="icon" href={withBase('/favicon-16.png')} type="image/png" sizes="16x16" />
     <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
     <script type="application/ld+json" set:html={jsonLdScript(graph(nodes))} />
-    <script async is:inline src="https://www.googletagmanager.com/gtag/js?id=G-007EKKNFQ7"></script>
-    <script is:inline>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-007EKKNFQ7');</script>
+    <script is:inline>
+      window.dataLayer=window.dataLayer||[];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config','G-007EKKNFQ7');
+      function loadGa(){
+        if (window.__gaLoaded) return;
+        window.__gaLoaded = true;
+        var s=document.createElement('script');
+        s.src='https://www.googletagmanager.com/gtag/js?id=G-007EKKNFQ7';
+        s.defer=true;
+        document.head.appendChild(s);
+      }
+      if (document.readyState==='complete') setTimeout(loadGa, 1);
+      else window.addEventListener('load', function(){ setTimeout(loadGa, 1); });
+    </script>
   </head>
   <body>
     <Header dict={dict} code={code} localePath={localePath} />
@@ -399,7 +419,34 @@ s0.parentNode.insertBefore(s1,s0);
       })();
     </script>
     <!--Start of Tawk.to Script-->
-    <script is:inline type="text/javascript" set:html={tawkScript}></script>
+    <script is:inline define:vars={{ tawkSrc }}>
+      (function () {
+        var loaded = false;
+        function loadTawk() {
+          if (loaded) return;
+          loaded = true;
+          window.Tawk_API = window.Tawk_API || {};
+          window.Tawk_LoadStart = new Date();
+          var s1 = document.createElement('script');
+          var s0 = document.getElementsByTagName('script')[0];
+          s1.async = true;
+          s1.src = tawkSrc;
+          s1.charset = 'UTF-8';
+          s1.setAttribute('crossorigin', '*');
+          s0.parentNode.insertBefore(s1, s0);
+        }
+        var idleTimer;
+        function armIdle() {
+          clearTimeout(idleTimer);
+          idleTimer = setTimeout(loadTawk, 5000);
+        }
+        ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) {
+          window.addEventListener(ev, loadTawk, { once: true, passive: true });
+        });
+        if (document.readyState === 'complete') armIdle();
+        else window.addEventListener('load', armIdle);
+      })();
+    </script>
     <!--End of Tawk.to Script-->
     <style>
       .tawk-welcome {

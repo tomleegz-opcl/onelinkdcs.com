@@ -1,7 +1,8 @@
 ---
 import ServiceCard from '../ServiceCard.astro';
-import { serviceGroups } from '../../data/catalog';
+import { landingSlugs, serviceGroups } from '../../data/catalog';
 import type { Dict } from '../../content/types';
+import { hrefFor } from '../../i18n/href';
 
 interface Props {
   dict: Dict;
@@ -36,3 +37,24 @@ const { dict, code } = Astro.props;
     </section>
   ))
 }
+<section class="section">
+  <div class="wrap">
+    <h2>{dict.landingIndex.title}</h2>
+    <p class="lede">{dict.landingIndex.lead}</p>
+    <ul class="card-grid">
+      {
+        landingSlugs.map((slug) => (
+          <li>
+            <a class="card" href={hrefFor(code, `maintenance/${slug}`)}>
+              <strong>{dict.landing[slug].name}</strong>
+              <span>{dict.landing[slug].answer}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p>
+      <a href={hrefFor(code, 'services/it-ai-deployment')}>{dict.services['it-ai-deployment'].name}</a>
+    </p>
+  </div>
+</section>

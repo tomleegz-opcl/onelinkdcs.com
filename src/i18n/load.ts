@@ -1,4 +1,4 @@
-import { activeLocationIds, serviceSlugs } from '../data/catalog';
+import { activeLocationIds, landingSlugs, serviceSlugs } from '../data/catalog';
 import { getDict } from './content';
 import { isLocalePath, localeByPath, localeDefs, localeStaticPaths } from './locales';
 
@@ -24,6 +24,12 @@ export function localePaths() {
 export function servicePaths() {
   return localeDefs.flatMap((locale) =>
     serviceSlugs.map((slug) => ({ params: { locale: locale.path, slug } })),
+  );
+}
+
+export function landingPaths() {
+  return localeDefs.flatMap((locale) =>
+    landingSlugs.map((slug) => ({ params: { locale: locale.path, slug } })),
   );
 }
 

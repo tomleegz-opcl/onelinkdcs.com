@@ -1,20 +1,32 @@
 import { absoluteUrl, officePhone, officePostalAddress, sameAs } from '../config';
 import type { Faq } from '../content/types';
 
+const homePath = '/zh-hk/';
+
+export function organizationId(): string {
+  return `${absoluteUrl(homePath)}#organization`;
+}
+
+export function websiteId(): string {
+  return `${absoluteUrl(homePath)}#website`;
+}
+
 export function jsonLdScript(data: unknown): string {
   return JSON.stringify(data).replace(/</g, '\\u003c');
 }
 
-export function organizationNode(description: string) {
+export function organizationNode(description: string, localePath: string) {
+  const contactUrl = absoluteUrl(`/${localePath}/contact/`);
   return {
     '@type': ['Organization', 'LocalBusiness'],
-    '@id': `${absoluteUrl('/')}#organization`,
+    '@id': organizationId(),
     name: 'ONE LINK Data Centre Service',
     legalName: 'ONE LINK (HK) TECHNOLOGY CO., LIMITED',
     alternateName: ['ONE LINK Data Centre Service', 'ONE LINK DCS', 'ONE LINK'],
     brand: { '@type': 'Brand', name: 'ONE LINK Data Centre Service' },
-    url: absoluteUrl('/'),
+    url: absoluteUrl(homePath),
     logo: absoluteUrl('/logo.svg'),
+    image: absoluteUrl('/og.png'),
     telephone: officePhone.schema,
     sameAs: [...sameAs],
     address: {
@@ -25,14 +37,27 @@ export function organizationNode(description: string) {
       '@type': 'ContactPoint',
       contactType: 'customer support',
       telephone: officePhone.schema,
-      url: absoluteUrl('/zh-hk/contact/'),
+      url: contactUrl,
+      availableLanguage: ['zh-HK', 'zh-CN', 'en'],
     },
+    availableLanguage: ['zh-HK', 'zh-CN', 'en'],
     description,
     // Hong Kong and Asia. Do not narrow this to Hong Kong only.
     areaServed: [
       { '@type': 'AdministrativeArea', name: 'Hong Kong' },
       { '@type': 'Place', name: 'Asia' },
     ],
+  };
+}
+
+export function websiteNode() {
+  return {
+    '@type': 'WebSite',
+    '@id': websiteId(),
+    url: absoluteUrl(homePath),
+    name: 'ONE LINK Data Centre Service',
+    inLanguage: ['zh-HK', 'zh-CN', 'en'],
+    publisher: { '@id': organizationId() },
   };
 }
 
@@ -66,7 +91,7 @@ export function serviceNode(input: { name: string; description: string; url: str
     serviceType: input.serviceType,
     description: input.description,
     url: input.url,
-    provider: { '@id': `${absoluteUrl('/')}#organization` },
+    provider: { '@id': organizationId() },
     // Hong Kong and Asia. Do not narrow this to Hong Kong only.
     areaServed: [
       { '@type': 'AdministrativeArea', name: 'Hong Kong' },

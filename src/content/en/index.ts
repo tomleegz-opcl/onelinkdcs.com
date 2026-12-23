@@ -1,4 +1,5 @@
 import type { Dict } from '../types';
+import { landing, landingIndex } from './landing';
 import { services } from './services';
 
 const en = {
@@ -27,6 +28,7 @@ const en = {
     brands: 'Brands',
     locations: 'Locations',
     eosl: 'EOSL check',
+    maintenance: 'Third-party maintenance',
     about: 'About Us',
     contact: 'Contact Us',
     menu: 'Menu',
@@ -115,9 +117,9 @@ const en = {
     },
   ],
   home: {
-    seoTitle: 'Data centre services Hong Kong | ONE LINK',
+    seoTitle: 'Hong Kong Data Centre Services & Third-Party Maintenance | ONE LINK',
     seoDescription:
-      'Data centre services in Hong Kong and Asia: operations, facility maintenance for power, cooling, fire and water, and third party IT maintenance. GPU equipment maintenance, rental and multi-vendor support.',
+      'Hong Kong data centre services and third-party maintenance for servers, storage, switches and firewalls after OEM support ends.',
     eyebrow: 'Data centre services · Hong Kong and Asia',
     title: 'One Link to Your AI Data Center Journey',
     lead: 'ONE LINK Data Centre Service operates and maintains data centres for Hong Kong and Asia. Hong Kong is the first market. The work covers daily operations, infrastructure maintenance for power, cooling, fire and water, then third party maintenance, spare parts, rental, GPU equipment maintenance and multi-vendor technical support.',
@@ -162,9 +164,9 @@ const en = {
     ctaBody: 'An infrastructure list, an IT estate, or a cluster. We reply within one business day.',
   },
   servicesIndex: {
-    seoTitle: 'Our services | ONE LINK',
+    seoTitle: 'Hong Kong Data Centre Services | Operations and TPM | ONE LINK',
     seoDescription:
-      'Testing and commissioning, white-space fit-out, IT deployment, facilities management, IT operations, and maintenance of critical plant and IT equipment.',
+      'Hong Kong data centre services: commissioning, fit-out, operations, plant maintenance and third-party IT hardware maintenance.',
     eyebrow: 'Our services',
     title: 'Our services',
     lead: 'Start with a project, then stay for operations and maintenance.',
@@ -176,12 +178,14 @@ const en = {
     },
   },
   services,
+  landingIndex,
+  landing,
   brandsPage: {
-    seoTitle: 'Supported brands for third party maintenance | ONE LINK',
+    seoTitle: 'Hong Kong TPM Supported Brands | Dell, HPE, Cisco | ONE LINK',
     seoDescription:
-      'Third party maintenance in Hong Kong for IT brands and for infrastructure brands covering UPS, power distribution, precision cooling and diesel generators.',
+      'Hong Kong third-party maintenance brands: Cisco, Huawei, H3C, Dell, HPE, Lenovo, Inspur, Fortinet, Dell EMC, Juniper, NetApp, F5, plus plant brands.',
     keywords:
-      'Cisco, Huawei, H3C, Dell, Lenovo, Inspur, Fortinet, Dell EMC, Juniper, NetApp, F5, Vertiv, Emerson Network Power, Liebert, Schneider Electric, APC, Eaton, Huawei Digital Power, Delta, ABB, Socomec, Riello, Legrand, STULZ, Mitsubishi Electric, Daikin, Envicool, Airedale, Rittal, Cummins, Caterpillar, MTU, Kohler, Perkins',
+      'Cisco, Huawei, H3C, Dell, HPE, Lenovo, Inspur, Fortinet, Dell EMC, Juniper, NetApp, F5, Vertiv, Emerson Network Power, Liebert, Schneider Electric, APC, Eaton, Huawei Digital Power, Delta, ABB, Socomec, Riello, Legrand, STULZ, Mitsubishi Electric, Daikin, Envicool, Airedale, Rittal, Cummins, Caterpillar, MTU, Kohler, Perkins',
     eyebrow: 'Brands',
     title: 'Supported brands',
     lead: 'IT equipment brands already in the rack, and infrastructure brands for UPS, power distribution, precision cooling and diesel generators, are listed here. Coverage is third-party. Nothing on this page is a claim that ONE LINK is an authorised partner.',
@@ -198,12 +202,14 @@ const en = {
       'diesel-generators': 'Diesel generators',
     },
     brandsMore: 'All brands',
+    hpeLink: 'HPE maintenance page',
   },
   brands: {
     cisco: { name: 'Cisco（思科）', short: '' },
     huawei: { name: 'Huawei（華為）', short: '' },
     h3c: { name: 'H3C（新華三）', short: '' },
     dell: { name: 'Dell（戴爾）', short: '' },
+    hpe: { name: 'HPE', short: 'ProLiant servers, storage and networking' },
     lenovo: { name: 'Lenovo（聯想）', short: '' },
     inspur: { name: 'Inspur（浪潮）', short: '' },
     fortinet: { name: 'Fortinet（飛塔）', short: '' },
@@ -235,9 +241,9 @@ const en = {
     perkins: { name: 'Perkins（珀金斯）', short: '' },
   },
   locationsIndex: {
-    seoTitle: 'Locations | ONE LINK Data Centre Service',
+    seoTitle: 'Hong Kong Data Centre Service Locations | ONE LINK',
     seoDescription:
-      'ONE LINK locations. Hong Kong is live, with a spare-parts warehouse and onsite maintenance. Further markets in Asia follow.',
+      'ONE LINK locations: Hong Kong is published, with a spare-parts warehouse and onsite maintenance. Area served is Hong Kong and Asia.',
     eyebrow: 'Locations',
     title: 'Hong Kong now. Asia next.',
     lead: 'The published operating location is Hong Kong. Further markets are listed so the footprint is clear. A market without a page does not have an office address on this site.',
@@ -258,9 +264,9 @@ const en = {
   locations: {
     'hong-kong': {
       name: 'Hong Kong',
-      seoTitle: 'Data centre services Hong Kong | Spare parts and SLA | ONE LINK',
+      seoTitle: 'Hong Kong Data Centre Services | Spares, Onsite SLA | ONE LINK',
       seoDescription:
-        "Hong Kong data centre services with a local spare-parts warehouse, on-site response as agreed in the customer's SLA and contract, drive retention as agreed in the contract, and SLA packages from 5×8 NBD to 7×24×4.",
+        'Hong Kong data centre services and third-party maintenance with local spares, onsite timing per contract, and SLAs from 5×8 NBD to 7×24×4.',
       eyebrow: 'Hong Kong',
       title: 'Hong Kong',
       lead: 'The first market. A spare-parts warehouse, onsite engineers, and service levels written for production sites. Pages for further markets in Asia will follow this one.',
@@ -295,9 +301,9 @@ const en = {
     },
   },
   eosl: {
-    seoTitle: 'Free EOSL health check Hong Kong | ONE LINK',
+    seoTitle: 'Free EOSL Health Check Hong Kong | ONE LINK',
     seoDescription:
-      'Free end-of-service-life health check for servers, storage and network equipment in Hong Kong. See what has left OEM support before you choose a maintenance SLA.',
+      'Free EOSL health check in Hong Kong for servers, storage and network equipment. See what has left OEM support before you choose an SLA.',
     eyebrow: 'EOSL',
     title: 'Free end-of-service-life health check',
     lead: 'A no-cost review of equipment that is at, or past, the maker’s end of service life. You receive a written view of coverage gaps and the maintenance options worth discussing. It does not oblige you to sign a contract.',
@@ -332,9 +338,9 @@ const en = {
     ],
   },
   about: {
-    seoTitle: 'About ONE LINK Data Centre Service',
+    seoTitle: 'About ONE LINK | Hong Kong Data Centre Services and TPM',
     seoDescription:
-      'ONE LINK Data Centre Service is a data centre services brand of ONE LINK (HK) TECHNOLOGY CO., LIMITED. Drawing on many years of infrastructure and IT equipment maintenance experience in Mainland China, we serve customers in Hong Kong and across Asia.',
+      'ONE LINK Data Centre Service is a Hong Kong data centre services brand for operations, plant maintenance and third-party IT maintenance.',
     jvTitle: 'About ONE LINK',
     jvBody:
       'ONE LINK Data Centre Service is a data centre services brand of ONE LINK (HK) TECHNOLOGY CO., LIMITED. Drawing on many years of infrastructure and IT equipment maintenance experience in Mainland China, we serve customers in Hong Kong and across Asia.',
@@ -369,9 +375,9 @@ const en = {
       'Based in Hong Kong and serving Asia. Location pages for Singapore, Malaysia, Thailand, Vietnam, Indonesia and the Philippines will follow.',
   },
   contact: {
-    seoTitle: 'Contact ONE LINK | Data centre services Hong Kong',
+    seoTitle: 'Contact ONE LINK | Hong Kong Data Centre Services and TPM',
     seoDescription:
-      'Contact ONE LINK Data Centre Service about infrastructure maintenance, IT maintenance, GPU equipment maintenance, rental or operations. We aim to reply within one business day.',
+      'Use the contact form for Hong Kong data centre services, third-party IT maintenance or GPU equipment maintenance. Reply within one business day.',
     eyebrow: 'Contact',
     title: 'Talk to ONE LINK',
     lead: 'Submit an inquiry with the estate, the site and the timing. We aim to reply within one business day.',
@@ -385,8 +391,9 @@ const en = {
     thanksBack: 'Back to contact',
   },
   privacy: {
+    seoTitle: 'Privacy Policy | ONE LINK Hong Kong Data Centre Services',
     seoDescription:
-      'How ONE LINK (HK) TECHNOLOGY CO., LIMITED handles personal data from enquiry forms and Google Analytics 4 on this website.',
+      'How ONE LINK (HK) TECHNOLOGY CO., LIMITED handles personal data from enquiry forms and analytics on this website.',
     title: 'Privacy Policy',
     updated: 'Last updated: 16 December 2026',
     sections: [
@@ -529,6 +536,7 @@ const en = {
     services: 'Services',
     locations: 'Locations',
     brands: 'Brands',
+    maintenance: 'Maintenance',
   },
 } satisfies Dict;
 

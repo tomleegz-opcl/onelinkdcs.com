@@ -1,4 +1,4 @@
-import type { ServiceSlug } from './catalog';
+import type { LandingSlug, ServiceSlug } from './catalog';
 
 export const imageIds = [
   'home-hero',
@@ -128,5 +128,22 @@ export function altFor(id: ImageId, locale: string): string {
 
 export function serviceImage(slug: ServiceSlug) {
   const id = serviceImageIds[slug];
+  return { id, ...images[id] };
+}
+
+const landingImageIds: Record<LandingSlug, ImageId> = {
+  'third-party-maintenance-hong-kong': 'maintenance-spares',
+  'eosl-end-of-support-maintenance': 'eosl-health-check',
+  'server-maintenance': 'maintenance-spares',
+  'storage-maintenance': 'maintenance-spares',
+  'network-firewall-maintenance': 'technical-support',
+  'onsite-parts-replacement': 'maintenance-spares',
+  'hardware-support-contract-sla': 'operations',
+  'gpu-equipment-maintenance': 'gpu-repair',
+  'hpe-maintenance': 'maintenance-spares',
+};
+
+export function landingImage(slug: LandingSlug) {
+  const id = landingImageIds[slug];
   return { id, ...images[id] };
 }
