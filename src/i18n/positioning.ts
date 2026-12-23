@@ -14,6 +14,7 @@ export interface Positioning {
   models: { title: string; text: string }[];
   hkTitle: string;
   hkBody: string;
+  parentSite: string;
   aboutMore: string;
   visionTitle: string;
   vision: string;
@@ -65,6 +66,7 @@ const hk: Positioning = {
   ],
   hkTitle: '立足香港 · 專業本地服務',
   hkBody: 'ONE LINK DCS 以香港為核心服務市場，結合本地工程技術團隊及專業合作夥伴，為客戶提供靈活的項目交付、駐場營運及設備維保服務。',
+  parentSite: '一鍵連接 One Link 集團網站',
   aboutMore:
     'ONE LINK DCS 是一家專注於數據中心技術支援、營運管理及設備維保的專業服務供應商，以香港為核心服務市場。我們為數據中心營運商、電訊商、雲端及算力服務供應商，以及企業客戶提供由測試驗收、機房建置、設備部署到持續營運管理的綜合服務。我們透過專業管理團隊、工程技術人員、設備製造商及專業合作夥伴，為客戶提供可靠、靈活及具成本效益的服務方案。',
   visionTitle: '我們的願景',
@@ -130,6 +132,7 @@ const cn: Positioning = {
   ],
   hkTitle: '立足香港 · 专业本地服务',
   hkBody: 'ONE LINK DCS 以香港为核心服务市场，结合本地工程技术团队及专业合作伙伴，为客户提供灵活的项目交付、驻场营运及设备维保服务。',
+  parentSite: '一键连接 One Link 集团网站',
   aboutMore:
     'ONE LINK DCS 是一家专注于数据中心技术支援、营运管理及设备维保的专业服务供应商，以香港为核心服务市场。我们为数据中心营运商、电讯商、云端及算力服务供应商，以及企业客户提供由测试验收、机房建置、设备部署到持续营运管理的综合服务。我们透过专业管理团队、工程技术人员、设备制造商及专业合作伙伴，为客户提供可靠、灵活及具成本效益的服务方案。',
   visionTitle: '我们的愿景',
@@ -215,6 +218,7 @@ const en: Positioning = {
   ],
   hkTitle: 'Based in Hong Kong',
   hkBody: 'ONE LINK DCS serves the Hong Kong data centre market, with a local engineering team and specialist partners, for project delivery, resident operations and equipment maintenance.',
+  parentSite: 'Visit the One Link Group website',
   aboutMore:
     'ONE LINK DCS is a specialist provider of data centre technical support, managed operations and equipment maintenance, focused on Hong Kong. We work with data centre operators, carriers, cloud and compute providers, and enterprise customers, from testing and commissioning, white-space fit-out and equipment deployment through to ongoing operations. A management team, engineers, equipment manufacturers and specialist partners support reliable, flexible and cost-conscious service.',
   visionTitle: 'Vision',

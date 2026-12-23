@@ -233,9 +233,6 @@ export interface Dict {
   about: {
     seoTitle: string;
     seoDescription: string;
-    eyebrow: string;
-    title: string;
-    lead: string;
     jvTitle: string;
     jvBody: string;
     visionTitle: string;

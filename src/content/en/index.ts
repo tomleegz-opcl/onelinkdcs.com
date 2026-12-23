@@ -335,9 +335,6 @@ const en = {
     seoTitle: 'About ONE LINK Data Centre Service',
     seoDescription:
       'ONE LINK Data Centre Service is a data centre services brand of ONE LINK (HK) TECHNOLOGY CO., LIMITED. Drawing on many years of infrastructure and IT equipment maintenance experience in Mainland China, we serve customers in Hong Kong and across Asia.',
-    eyebrow: 'About',
-    title: 'The partner for the life of a data centre.',
-    lead: 'ONE LINK Data Centre Service operates live halls, maintains the facility systems and the IT equipment, and delivers GPU clusters for customers in Hong Kong and across Asia.',
     jvTitle: 'About ONE LINK',
     jvBody:
       'ONE LINK Data Centre Service is a data centre services brand of ONE LINK (HK) TECHNOLOGY CO., LIMITED. Drawing on many years of infrastructure and IT equipment maintenance experience in Mainland China, we serve customers in Hong Kong and across Asia.',
