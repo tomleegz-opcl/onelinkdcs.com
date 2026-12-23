@@ -1,0 +1,65 @@
+---
+import { withBase } from '../config';
+
+interface Props {
+  src: string;
+  width: number;
+  height: number;
+  title: string;
+  lead: string;
+}
+
+const { src, width, height, title, lead } = Astro.props;
+---
+
+<header class="proj-hero">
+  <img
+    src={withBase(src)}
+    alt=""
+    width={width}
+    height={height}
+    decoding="async"
+    fetchpriority="high"
+    aria-hidden="true"
+  />
+  <div class="proj-hero-shade" aria-hidden="true"></div>
+  <div class="wrap">
+    <h1>{title}</h1>
+    <p class="lede light">{lead}</p>
+  </div>
+</header>
+
+<style>
+  .proj-hero {
+    position: relative;
+    min-height: 22rem;
+    display: grid;
+    align-items: end;
+    overflow: hidden;
+    background: var(--night);
+  }
+  .proj-hero img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+  }
+  .proj-hero-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(7, 12, 18, 0.88) 0%, rgba(7, 12, 18, 0.72) 42%, rgba(7, 12, 18, 0.28) 100%);
+  }
+  .proj-hero .wrap { position: relative; padding: 4.2rem 0 2.4rem; }
+  .proj-hero h1, .proj-hero .lede { max-width: 38rem; color: var(--white); }
+  .proj-hero .lede { color: #d5e2df; }
+
+  @media (max-width: 680px) {
+    .proj-hero { min-height: 0; }
+    .proj-hero-shade {
+      background: linear-gradient(180deg, rgba(7, 12, 18, 0.55), rgba(7, 12, 18, 0.82));
+    }
+    .proj-hero .wrap { padding: 3.2rem 0 1.8rem; }
+  }
+</style>
