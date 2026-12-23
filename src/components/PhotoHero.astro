@@ -7,9 +7,10 @@ interface Props {
   height: number;
   title: string;
   lead: string;
+  eyebrow?: string;
 }
 
-const { src, width, height, title, lead } = Astro.props;
+const { src, width, height, title, lead, eyebrow } = Astro.props;
 ---
 
 <header class="proj-hero">
@@ -24,6 +25,7 @@ const { src, width, height, title, lead } = Astro.props;
   />
   <div class="proj-hero-shade" aria-hidden="true"></div>
   <div class="wrap">
+    {eyebrow && <p class="eyebrow light">{eyebrow}</p>}
     <h1>{title}</h1>
     <p class="lede light">{lead}</p>
   </div>
@@ -52,7 +54,8 @@ const { src, width, height, title, lead } = Astro.props;
     background: linear-gradient(90deg, rgba(7, 12, 18, 0.88) 0%, rgba(7, 12, 18, 0.72) 42%, rgba(7, 12, 18, 0.28) 100%);
   }
   .proj-hero .wrap { position: relative; padding: 4.2rem 0 2.4rem; }
-  .proj-hero h1, .proj-hero .lede { max-width: 38rem; color: var(--white); }
+  .proj-hero h1, .proj-hero .lede, .proj-hero .eyebrow { max-width: 38rem; }
+  .proj-hero h1, .proj-hero .lede { color: var(--white); }
   .proj-hero .lede { color: #d5e2df; }
 
   @media (max-width: 680px) {
