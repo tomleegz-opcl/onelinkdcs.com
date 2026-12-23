@@ -1,5 +1,6 @@
 ---
 import Lifecycle from '../../components/Lifecycle.astro';
+import PhotoHero from '../../components/PhotoHero.astro';
 import Base from '../../layouts/Base.astro';
 import { loadLocale, localePaths } from '../../i18n/load';
 import { copyFor } from '../../i18n/positioning';
@@ -22,12 +23,13 @@ const copy = copyFor(page.localePath);
   description={copy.capabilitiesLead}
   crumbs={[{ name: copy.capabilitiesTitle, path: 'capabilities' }]}
 >
-  <header class="page-hero">
-    <div class="wrap narrow">
-      <h1>{copy.capabilitiesTitle}</h1>
-      <p class="lede">{copy.capabilitiesLead}</p>
-    </div>
-  </header>
+  <PhotoHero
+    src="/images/capabilities-hero.webp"
+    width={1280}
+    height={720}
+    title={copy.capabilitiesTitle}
+    lead={copy.capabilitiesLead}
+  />
   <Lifecycle copy={copy} />
   <section class="section section-tight">
     <div class="wrap">

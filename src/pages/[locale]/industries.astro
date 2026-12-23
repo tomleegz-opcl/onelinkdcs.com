@@ -1,4 +1,5 @@
 ---
+import PhotoHero from '../../components/PhotoHero.astro';
 import Base from '../../layouts/Base.astro';
 import { loadLocale, localePaths } from '../../i18n/load';
 import { copyFor } from '../../i18n/positioning';
@@ -22,12 +23,13 @@ const copy = copyFor(page.localePath);
   description={copy.industriesLead}
   crumbs={[{ name: copy.industriesTitle, path: 'industries' }]}
 >
-  <header class="page-hero">
-    <div class="wrap narrow">
-      <h1>{copy.industriesTitle}</h1>
-      <p class="lede">{copy.industriesLead}</p>
-    </div>
-  </header>
+  <PhotoHero
+    src="/images/industries-hero.webp"
+    width={1280}
+    height={720}
+    title={copy.industriesTitle}
+    lead={copy.industriesLead}
+  />
   <section class="section">
     <div class="wrap">
       <ul class="card-grid">
