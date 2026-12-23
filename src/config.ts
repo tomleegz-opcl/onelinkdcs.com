@@ -28,11 +28,9 @@ export function absoluteUrl(urlPath = '/'): string {
 }
 
 /**
- * FormSubmit endpoint for GitHub Pages (no server functions).
- * Set PUBLIC_FORM_ENDPOINT to a hashed FormSubmit alias when the plain address
- * should be replaced. The default posts to tom@one-link.net.
+ * Forms post to the company's own server handler (163.227.14.204) which emails tom@one-link.net.
  */
-const defaultFormEndpoint = 'https://formsubmit.co/tom@one-link.net';
+const defaultFormEndpoint = 'https://www.onelinkdcs.com/api/contact';
 export const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT?.trim() || defaultFormEndpoint;
 
 /** Cloudflare Turnstile site key. Empty until the owner creates a widget. */

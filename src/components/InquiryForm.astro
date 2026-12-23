@@ -16,13 +16,12 @@ const localeCode = localeByPath(localePath)?.code ?? 'zh-HK';
 const privacyHref = hrefFor(localeCode, 'privacy');
 const subject = variant === 'eosl' ? 'ONE LINK EOSL health check' : 'ONE LINK website inquiry';
 const nextUrl = absoluteUrl(`/${localePath}/contact/thanks/`);
-// The visitor's address input is named "email" so FormSubmit sets Reply-To.
+// The visitor's address input is named "email" so the contact handler can set Reply-To.
 const requestedTopic = Astro.url.searchParams.get('topic');
 ---
 
 <form class="form" method="POST" action={formEndpoint}>
   <input type="hidden" name="_subject" value={subject} />
-  <input type="hidden" name="_template" value="table" />
   <input type="hidden" name="_next" value={nextUrl} />
   <input type="hidden" name="locale" value={localePath} />
   <input type="hidden" name="page" value={Astro.url.pathname} />
