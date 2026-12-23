@@ -15,22 +15,17 @@ const { dict, code, localePath } = Astro.props;
 const copy = copyFor(localePath);
 ---
 
-<PageBanner id="about" locale={localePath} />
-<header class="page-hero">
-  <div class="wrap narrow">
-    <p class="eyebrow">{dict.about.eyebrow}</p>
-    <h1>{dict.about.title}</h1>
-    <p class="lede">{dict.about.lead}</p>
-  </div>
-</header>
-<section class="section section-tight">
+<section class="section about-intro">
   <div class="wrap split about-split">
     <div class="prose">
-      <h2>{dict.about.jvTitle}</h2>
+      <h1>{dict.about.jvTitle}</h1>
       <p>{dict.about.jvBody}</p>
       <p>{copy.aboutMore}</p>
+      <p class="parent-site-link">
+        <a class="btn btn-ghost" href="https://www.one-link.net/" target="_blank" rel="noopener">{copy.parentSite}</a>
+      </p>
     </div>
-    <PageBanner id="about" locale={localePath} eager={false} />
+    <PageBanner id="about" locale={localePath} />
   </div>
 </section>
 <IntroVideo dict={dict} localePath={localePath} id="about-intro" />
@@ -99,9 +94,6 @@ const copy = copyFor(localePath);
   <div class="wrap narrow">
     <h2>{copy.hkTitle}</h2>
     <p>{copy.hkBody}</p>
-    <p class="parent-site-link">
-      <a class="btn btn-ghost" href="https://www.one-link.net/" target="_blank" rel="noopener">{copy.parentSite}</a>
-    </p>
     <p class="btn-row">
       <a class="btn btn-primary" href={hrefFor(code, 'contact')}>{dict.actions.contact}</a>
     </p>

@@ -296,9 +296,6 @@ const zhHk = {
   about: {
     seoTitle: '關於 ONE LINK Data Centre Service',
     seoDescription: 'ONE LINK Data Centre Service 是 ONE LINK (HK) TECHNOLOGY CO., LIMITED 旗下的數據中心服務品牌，依託在中國內地多年的基礎設施以及 IT 設備維保經驗，為香港及亞洲客戶提供服務。',
-    eyebrow: '關於',
-    title: '陪伴數據中心整個生命周期的夥伴。',
-    lead: 'ONE LINK Data Centre Service 為香港及亞洲正在營運機房的團隊，提供日常營運、基礎設施維保、IT 設備維保與 GPU 叢集交付。',
     jvTitle: '關於 ONE LINK',
     jvBody:
       'ONE LINK Data Centre Service 是 ONE LINK (HK) TECHNOLOGY CO., LIMITED 旗下的數據中心服務品牌，依託在中國內地多年的基礎設施以及 IT 設備維保經驗，為香港及亞洲客戶提供服務。',
