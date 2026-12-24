@@ -90,7 +90,7 @@ const alts: Record<ImageId, Record<LocaleKey, string>> = {
   },
   'eosl-health-check': {
     'zh-hk': '工程師手持平板電腦，在舊一代伺服器機櫃前查看設備健康檢查圖表',
-    'zh-cn': '工程师手持平板电脑，在旧一代服务器机柜前查看设备健康检查图表',
+    'zh-cn': '工程师手持平板电脑，在旧一代服务器机柜前查看设备过保体检图表',
     en: "Engineer's hand holding a tablet showing health-check gauges in front of older server racks",
   },
   brands: {
