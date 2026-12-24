@@ -27,7 +27,6 @@ const videoObject =
         description: copy.lead,
         thumbnailUrl: absoluteUrl(media.poster),
         contentUrl: absoluteUrl(media.src),
-        embedUrl: absoluteUrl(Astro.url.pathname),
         inLanguage,
         uploadDate: '2026-12-11',
         ...(media.duration ? { duration: media.duration } : {}),

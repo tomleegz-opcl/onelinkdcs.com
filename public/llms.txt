@@ -14,6 +14,8 @@
 - [IT 運維及現場技術支援 IT Managed Services & Technical Support](https://www.onelinkdcs.com/zh-hk/services/it-managed-services/): IT 運維、駐場技術人員及遠端指示及現場技術支援（Remote Hands / Smart Hands）。 [English](https://www.onelinkdcs.com/en/services/it-managed-services/)
 - [關鍵機電設施維保 Critical Facilities Maintenance](https://www.onelinkdcs.com/zh-hk/services/critical-facilities-maintenance/): 供配電、UPS 及電池、後備發電機、製冷、消防、給排水、監控及液冷系統的定期保養、故障維修及零部件更換。 [English](https://www.onelinkdcs.com/en/services/critical-facilities-maintenance/)
 - [IT 設備維保及備件管理 IT Hardware Maintenance & Spare Parts](https://www.onelinkdcs.com/zh-hk/services/it-hardware-maintenance/): 多品牌伺服器、儲存、網絡及 GPU 設備的第三方維保、備件供應及生命週期管理，包括原廠服務終止（EOSL）設備支援。 [English](https://www.onelinkdcs.com/en/services/it-hardware-maintenance/)
+- [香港第三方維保 Third-party maintenance in Hong Kong](https://www.onelinkdcs.com/zh-hk/maintenance/third-party-maintenance-hong-kong/): 伺服器、儲存、交換機及防火牆在原廠支援結束後的第三方維保。 [English](https://www.onelinkdcs.com/en/maintenance/third-party-maintenance-hong-kong/)
+- [EOSL 過保維保](https://www.onelinkdcs.com/zh-hk/maintenance/eosl-end-of-support-maintenance/) · [伺服器維保](https://www.onelinkdcs.com/zh-hk/maintenance/server-maintenance/) · [HPE 維保](https://www.onelinkdcs.com/zh-hk/maintenance/hpe-maintenance/)
 - [免費 EOSL 健康檢查 Free EOSL Health Check](https://www.onelinkdcs.com/zh-hk/eosl-health-check/): 對已到或已過原廠服務終止時點的設備做一次不收費的檢視。 [English](https://www.onelinkdcs.com/en/eosl-health-check/)
 
 ## 公司 Company

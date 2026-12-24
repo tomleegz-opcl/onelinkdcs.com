@@ -1,0 +1,100 @@
+---
+import FaqList from '../FaqList.astro';
+import PageBanner from '../PageBanner.astro';
+import SlaTable from '../SlaTable.astro';
+import { landingImage } from '../../data/images';
+import { brandIds, landingSlugs, type LandingSlug } from '../../data/catalog';
+import type { Dict } from '../../content/types';
+import { hrefFor } from '../../i18n/href';
+
+interface Props {
+  dict: Dict;
+  code: string;
+  slug: LandingSlug;
+}
+
+const { dict, code, slug } = Astro.props;
+const page = dict.landing[slug];
+const related = landingSlugs.filter((item) => item !== slug).slice(0, 4);
+const contactHref = `${hrefFor(code, 'contact')}?topic=it-hardware-maintenance`;
+const eoslHref = hrefFor(code, 'eosl-health-check');
+---
+
+<PageBanner id={landingImage(slug).id} locale={code} />
+<header class="page-hero">
+  <div class="wrap narrow">
+    <p class="eyebrow">{page.eyebrow}</p>
+    <h1>{page.title}</h1>
+    <p class="lede">{page.answer}</p>
+    <p>{page.lead}</p>
+  </div>
+</header>
+<section class="section">
+  <div class="wrap">
+    <ul class="card-grid">
+      {
+        page.highlights.map((item) => (
+          <li class="card">
+            <strong>{item.title}</strong>
+            <span>{item.text}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+{
+  page.sections.map((section) => (
+    <section class="section section-tight">
+      <div class="wrap narrow prose">
+        <h2>{section.heading}</h2>
+        {section.paragraphs.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+      </div>
+    </section>
+  ))
+}
+<section class="section section-tight">
+  <div class="wrap narrow prose">
+    <h2>{page.brandsTitle}</h2>
+    <p>{page.brandsLead}</p>
+    <ul>
+      {brandIds.map((id) => <li>{dict.brands[id].name}</li>)}
+    </ul>
+    <p>
+      <a href={hrefFor(code, 'brands')}>{dict.nav.brands}</a>
+      {' · '}
+      <a href={hrefFor(code, 'maintenance/hpe-maintenance')}>{dict.brandsPage.hpeLink}</a>
+    </p>
+  </div>
+</section>
+<section class="section section-tight">
+  <div class="wrap narrow prose">
+    <h2>{page.arrangementTitle}</h2>
+    {page.arrangement.map((paragraph) => <p>{paragraph}</p>)}
+  </div>
+</section>
+<SlaTable dict={dict} />
+<FaqList title={dict.home.faqTitle} faqs={page.faqs} />
+<section class="section">
+  <div class="wrap">
+    <h2>{dict.landingIndex.title}</h2>
+    <ul class="card-grid">
+      {
+        related.map((item) => (
+          <li>
+            <a class="card" href={hrefFor(code, `maintenance/${item}`)}>
+              <strong>{dict.landing[item].name}</strong>
+              <span>{dict.landing[item].answer}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="btn-row">
+      <a class="btn btn-primary" href={eoslHref}>{dict.actions.eosl}</a>
+      <a class="btn btn-ghost" href={contactHref}>{dict.actions.contact}</a>
+    </p>
+  </div>
+</section>

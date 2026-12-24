@@ -1,4 +1,4 @@
-import type { ServiceSlug } from './catalog';
+import type { LandingSlug, ServiceSlug } from './catalog';
 
 export const imageIds = [
   'home-hero',
@@ -90,7 +90,7 @@ const alts: Record<ImageId, Record<LocaleKey, string>> = {
   },
   'eosl-health-check': {
     'zh-hk': '工程師手持平板電腦，在舊一代伺服器機櫃前查看設備健康檢查圖表',
-    'zh-cn': '工程师手持平板电脑，在旧一代服务器机柜前查看设备健康检查图表',
+    'zh-cn': '工程师手持平板电脑，在旧一代服务器机柜前查看设备过保体检图表',
     en: "Engineer's hand holding a tablet showing health-check gauges in front of older server racks",
   },
   brands: {
@@ -128,5 +128,22 @@ export function altFor(id: ImageId, locale: string): string {
 
 export function serviceImage(slug: ServiceSlug) {
   const id = serviceImageIds[slug];
+  return { id, ...images[id] };
+}
+
+const landingImageIds: Record<LandingSlug, ImageId> = {
+  'third-party-maintenance-hong-kong': 'maintenance-spares',
+  'eosl-end-of-support-maintenance': 'eosl-health-check',
+  'server-maintenance': 'maintenance-spares',
+  'storage-maintenance': 'maintenance-spares',
+  'network-firewall-maintenance': 'technical-support',
+  'onsite-parts-replacement': 'maintenance-spares',
+  'hardware-support-contract-sla': 'operations',
+  'gpu-equipment-maintenance': 'gpu-repair',
+  'hpe-maintenance': 'maintenance-spares',
+};
+
+export function landingImage(slug: LandingSlug) {
+  const id = landingImageIds[slug];
   return { id, ...images[id] };
 }

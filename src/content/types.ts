@@ -3,6 +3,7 @@ import type {
   BrandId,
   FacilityBrandGroupId,
   FacilityBrandId,
+  LandingSlug,
   LocationId,
   ServiceGroupId,
   ServiceSlug,
@@ -43,6 +44,7 @@ export interface ServiceCopy {
   menu: string;
   seoTitle: string;
   seoDescription: string;
+  serviceType: string;
   eyebrow: string;
   title: string;
   subtitle?: string;
@@ -52,6 +54,25 @@ export interface ServiceCopy {
   sections: ProseSection[];
   stepsTitle: string;
   steps: Step[];
+  faqs: Faq[];
+}
+
+export interface LandingCopy {
+  name: string;
+  menu: string;
+  seoTitle: string;
+  seoDescription: string;
+  serviceType: string;
+  eyebrow: string;
+  title: string;
+  answer: string;
+  lead: string;
+  highlights: Card[];
+  sections: ProseSection[];
+  brandsTitle: string;
+  brandsLead: string;
+  arrangementTitle: string;
+  arrangement: string[];
   faqs: Faq[];
 }
 
@@ -105,6 +126,7 @@ export interface Dict {
     brands: string;
     locations: string;
     eosl: string;
+    maintenance: string;
     about: string;
     contact: string;
     menu: string;
@@ -186,6 +208,11 @@ export interface Dict {
     groups: Record<ServiceGroupId, { title: string; text: string }>;
   };
   services: Record<ServiceSlug, ServiceCopy>;
+  landingIndex: {
+    title: string;
+    lead: string;
+  };
+  landing: Record<LandingSlug, LandingCopy>;
   brandsPage: {
     seoTitle: string;
     seoDescription: string;
@@ -201,6 +228,7 @@ export interface Dict {
     facilityLead: string;
     facilityGroups: Record<FacilityBrandGroupId, string>;
     brandsMore: string;
+    hpeLink: string;
   };
   brands: Record<BrandId, BrandCopy>;
   facilityBrands: Record<FacilityBrandId, FacilityBrandCopy>;
@@ -265,6 +293,7 @@ export interface Dict {
     thanksBack: string;
   };
   privacy: {
+    seoTitle: string;
     seoDescription: string;
     title: string;
     updated: string;
@@ -282,5 +311,6 @@ export interface Dict {
     services: string;
     locations: string;
     brands: string;
+    maintenance: string;
   };
 }

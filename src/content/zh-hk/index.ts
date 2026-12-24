@@ -1,4 +1,5 @@
 import type { Dict } from '../types';
+import { landing, landingIndex } from './landing';
 import { services } from './services';
 
 const zhHk = {
@@ -26,6 +27,7 @@ const zhHk = {
     brands: '品牌',
     locations: '地區',
     eosl: 'EOSL 檢查',
+    maintenance: '第三方維保',
     about: '關於我們',
     contact: '聯絡我們',
     menu: '選單',
@@ -97,9 +99,9 @@ const zhHk = {
     { title: '免費 EOSL 健康檢查', text: '對即將或已經離開原廠支援的設備，做一次不收費的檢視。' },
   ],
   home: {
-    seoTitle: '數據中心服務 香港 | ONE LINK',
+    seoTitle: '香港數據中心服務及第三方維保｜伺服器、儲存、網絡設備過保維保 | ONE LINK',
     seoDescription:
-      '香港及亞洲的數據中心服務：營運、基礎設施維保（供電、製冷、消防、給排水），以及第三方 IT 維保。包括 GPU 設備維保、設備租賃與多品牌技術支援。',
+      '香港數據中心服務及 IT 設備第三方維保。伺服器、儲存、交換機、防火牆過保後可繼續維保。',
     eyebrow: '數據中心服務 · 香港與亞洲',
     title: 'AI 數據中心，壹 Link 搞掂',
     lead: 'ONE LINK Data Centre Service 為香港及亞洲的數據中心提供營運與維保。香港是第一個市場。工作涵蓋日常營運、基礎設施維保（供電、製冷、消防、給排水），然後是第三方維保、備件、租賃、GPU 設備維保，以及多品牌技術支援。',
@@ -142,8 +144,8 @@ const zhHk = {
     ctaBody: '一份基礎設施清單、一份 IT 設備清單，或一個叢集。我們力求一個工作天內回覆。',
   },
   servicesIndex: {
-    seoTitle: '專業服務 | ONE LINK',
-    seoDescription: '測試及驗收、機房建置、IT 設備部署、設施營運管理、IT 運維，以及關鍵機電與 IT 設備維保。',
+    seoTitle: '香港數據中心專業服務｜營運、維保及第三方維保 | ONE LINK',
+    seoDescription: '香港數據中心服務：測試驗收、機房建置、營運管理、機電維保，以及 IT 設備第三方維保。',
     eyebrow: '專業服務',
     title: '專業服務',
     lead: '由項目交付進入，再到長期營運及維保。',
@@ -155,12 +157,14 @@ const zhHk = {
     },
   },
   services,
+  landingIndex,
+  landing,
   brandsPage: {
-    seoTitle: '第三方維保支援品牌 | ONE LINK',
+    seoTitle: '香港第三方維保支援品牌｜Dell、HPE、Cisco | ONE LINK',
     seoDescription:
-      '香港第三方維保品牌：IT 設備包括 Cisco、Huawei、H3C、Dell、Lenovo、Inspur、Fortinet、Dell EMC、Juniper、NetApp 與 F5；基礎設施維保涵蓋 UPS、配電、精密製冷與柴油發電機。',
+      '香港第三方維保品牌：Dell、HPE、Cisco、Fortinet、NetApp 等，以及機電維保品牌。',
     keywords:
-      'Cisco, Huawei, H3C, Dell, Lenovo, Inspur, Fortinet, Dell EMC, Juniper, NetApp, F5, Vertiv, 維諦, Schneider Electric, APC, 施耐德, Eaton, 伊頓, Huawei Digital Power, 華為數字能源, Delta, 台達, ABB, Socomec, 溯高美, Riello, 力博, Legrand, 羅格朗, STULZ, 世圖茲, Mitsubishi Electric, 三菱電機, Daikin, 大金, Envicool, 英維克, Airedale, Rittal, 威圖, Cummins, 康明斯, Caterpillar, 卡特彼勒, MTU, Kohler, 科勒, Perkins, 珀金斯',
+      'Cisco, Huawei, H3C, Dell, HPE, Lenovo, Inspur, Fortinet, Dell EMC, Juniper, NetApp, F5, Vertiv, 維諦, Schneider Electric, APC, 施耐德, Eaton, 伊頓, Huawei Digital Power, 華為數字能源, Delta, 台達, ABB, Socomec, 溯高美, Riello, 力博, Legrand, 羅格朗, STULZ, 世圖茲, Mitsubishi Electric, 三菱電機, Daikin, 大金, Envicool, 英維克, Airedale, Rittal, 威圖, Cummins, 康明斯, Caterpillar, 卡特彼勒, MTU, Kohler, 科勒, Perkins, 珀金斯',
     eyebrow: '品牌',
     title: '支援品牌',
     lead: '本頁分兩組：機櫃內的 IT 設備品牌，以及 UPS、配電、精密製冷與柴油發電機的基礎設施維保品牌。範圍是第三方維保。本頁沒有任何原廠授權夥伴的聲明。',
@@ -176,12 +180,14 @@ const zhHk = {
       'diesel-generators': '柴油發電機',
     },
     brandsMore: '查看全部品牌',
+    hpeLink: 'HPE 維保專頁',
   },
   brands: {
     cisco: { name: 'Cisco（思科）', short: '' },
     huawei: { name: 'Huawei（華為）', short: '' },
     h3c: { name: 'H3C（新華三）', short: '' },
     dell: { name: 'Dell（戴爾）', short: '' },
+    hpe: { name: 'HPE', short: 'ProLiant 伺服器、儲存及網絡' },
     lenovo: { name: 'Lenovo（聯想）', short: '' },
     inspur: { name: 'Inspur（浪潮）', short: '' },
     fortinet: { name: 'Fortinet（飛塔）', short: '' },
@@ -213,8 +219,8 @@ const zhHk = {
     perkins: { name: 'Perkins（珀金斯）', short: '' },
   },
   locationsIndex: {
-    seoTitle: '服務地區 | ONE LINK Data Centre Service',
-    seoDescription: 'ONE LINK 的服務地區。香港已經公布，設有備件倉與現場維保。亞洲其他市場隨後。',
+    seoTitle: '香港數據中心服務地區｜備件倉與現場維保 | ONE LINK',
+    seoDescription: 'ONE LINK 服務地區：香港已公布，設有備件倉與現場維保。服務範圍為香港及亞洲。',
     eyebrow: '地區',
     title: '現在是香港。並面向亞洲。',
     lead: '已公布的營運地點是香港。其他市場列在這裏，讓版圖清楚。尚未有專頁的市場，本網站不刊登辦公室地址。',
@@ -235,9 +241,9 @@ const zhHk = {
   locations: {
     'hong-kong': {
       name: '香港',
-      seoTitle: '數據中心服務 香港 | 備件與服務水平 | ONE LINK',
+      seoTitle: '香港數據中心服務｜備件倉、上門維保及 SLA | ONE LINK',
       seoDescription:
-        '香港數據中心服務：本地備件倉、上門時效按客戶 SLA 及合約約定、硬碟留存可按合約約定提供，以及由 5×8 NBD 至 7×24×4 的服務水平套餐。',
+        '香港數據中心服務及第三方維保：本地備件倉、上門時效按合約，以及 5×8 NBD 至 7×24×4。',
       eyebrow: '香港',
       title: '香港',
       lead: '第一個市場。備件倉、現場工程師，以及為生產機房而寫的服務水平。亞洲其他市場的專頁會沿用這一頁的方式。',
@@ -272,8 +278,8 @@ const zhHk = {
     },
   },
   eosl: {
-    seoTitle: '免費 EOSL 健康檢查 香港 | ONE LINK',
-    seoDescription: '為香港的伺服器、儲存與網絡設備提供免費的服務終止健康檢查。在選擇維保套餐之前，先看哪些設備已離開原廠支援。',
+    seoTitle: '免費 EOSL 健康檢查 香港｜過保設備盤點 | ONE LINK',
+    seoDescription: '香港伺服器、儲存與網絡設備免費 EOSL 健康檢查。先看哪些設備已離開原廠支援，再選維保套餐。',
     eyebrow: 'EOSL',
     title: '免費服務終止健康檢查',
     lead: '對已到或已過原廠服務終止時點的設備，做一次不收費的檢視。你會收到一份書面說明：覆蓋缺口，以及值得討論的維保選項。這不構成必須簽約。',
@@ -294,8 +300,8 @@ const zhHk = {
     ],
   },
   about: {
-    seoTitle: '關於 ONE LINK Data Centre Service',
-    seoDescription: 'ONE LINK Data Centre Service 是 ONE LINK (HK) TECHNOLOGY CO., LIMITED 旗下的數據中心服務品牌，依託在中國內地多年的基礎設施以及 IT 設備維保經驗，為香港及亞洲客戶提供服務。',
+    seoTitle: '關於 ONE LINK｜香港數據中心服務及第三方維保',
+    seoDescription: 'ONE LINK Data Centre Service 是香港數據中心服務品牌，提供營運、機電維保及 IT 設備第三方維保。',
     jvTitle: '關於 ONE LINK',
     jvBody:
       'ONE LINK Data Centre Service 是 ONE LINK (HK) TECHNOLOGY CO., LIMITED 旗下的數據中心服務品牌，依託在中國內地多年的基礎設施以及 IT 設備維保經驗，為香港及亞洲客戶提供服務。',
@@ -328,8 +334,8 @@ const zhHk = {
     regionBody: '立足香港，服務亞洲。後續將陸續推出新加坡、馬來西亞、泰國、越南、印尼及菲律賓的地區專頁。',
   },
   contact: {
-    seoTitle: '聯絡 ONE LINK | 數據中心服務 香港',
-    seoDescription: '就基礎設施維保、IT 維保、GPU 設備維保、租賃或營運聯絡 ONE LINK Data Centre Service。我們力求一個工作天內回覆。',
+    seoTitle: '聯絡 ONE LINK｜香港數據中心服務及第三方維保',
+    seoDescription: '以聯絡表格查詢香港數據中心服務、IT 第三方維保或 GPU 設備維保。力求一個工作天內回覆。',
     eyebrow: '聯絡',
     title: '聯絡 ONE LINK',
     lead: '請填寫詢價表格，說明設備、場地與時間。我們力求一個工作天內回覆。',
@@ -343,7 +349,8 @@ const zhHk = {
     thanksBack: '返回聯絡頁',
   },
   privacy: {
-    seoDescription: 'ONE LINK (HK) TECHNOLOGY CO., LIMITED 如何處理本網站查詢表格及 Google Analytics 4 所收集的個人資料。',
+    seoTitle: '隱私政策｜ONE LINK 香港數據中心服務',
+    seoDescription: 'ONE LINK (HK) TECHNOLOGY CO., LIMITED 如何處理本網站查詢表格及分析工具所收集的個人資料。',
     title: '隱私政策',
     updated: '最後更新：2026年12月16日',
     sections: [
@@ -476,6 +483,7 @@ const zhHk = {
     services: '服務',
     locations: '地區',
     brands: '品牌',
+    maintenance: '第三方維保',
   },
 } satisfies Dict;
 

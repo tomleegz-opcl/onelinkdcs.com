@@ -1,5 +1,5 @@
 ---
-import { serviceSlugs } from '../data/catalog';
+import { landingSlugs, serviceSlugs } from '../data/catalog';
 import type { Dict } from '../content/types';
 import { officeAddress, officeLocale, officePhone, socialProfiles, withBase } from '../config';
 import { hrefFor } from '../i18n/href';
@@ -42,6 +42,13 @@ const year = 2026;
           serviceSlugs.map((slug) => (
             <li>
               <a href={hrefFor(code, `services/${slug}`)}>{dict.services[slug].name}</a>
+            </li>
+          ))
+        }
+        {
+          landingSlugs.map((slug) => (
+            <li>
+              <a href={hrefFor(code, `maintenance/${slug}`)}>{dict.landing[slug].menu}</a>
             </li>
           ))
         }

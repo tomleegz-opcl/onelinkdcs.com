@@ -23,8 +23,9 @@ const page = loadLocale(Astro.params.locale);
   service={{
     name: page.dict.eosl.title,
     description: page.dict.eosl.seoDescription,
-    serviceType: 'EOSL health check',
+    serviceType: 'Free EOSL health check for servers, storage and network equipment in Hong Kong',
   }}
+  ogImageAlt={page.dict.eosl.seoTitle}
 >
   <EoslPage dict={page.dict} localePath={page.localePath} />
 </Base>

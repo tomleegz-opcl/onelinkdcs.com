@@ -19,8 +19,9 @@ const copy = copyFor(page.localePath);
   localePath={page.localePath}
   htmlLang={page.htmlLang}
   ogLocale={page.ogLocale}
-  title={copy.capabilitiesTitle}
-  description={copy.capabilitiesLead}
+  title={copy.capabilitiesSeoTitle}
+  description={copy.capabilitiesSeoDescription}
+  ogImageAlt={copy.capabilitiesSeoTitle}
   crumbs={[{ name: copy.capabilitiesTitle, path: 'capabilities' }]}
 >
   <PhotoHero
