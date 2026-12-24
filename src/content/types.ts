@@ -265,6 +265,7 @@ export interface Dict {
     thanksBack: string;
   };
   privacy: {
+    seoTitle?: string;
     seoDescription: string;
     title: string;
     updated: string;

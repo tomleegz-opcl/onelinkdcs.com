@@ -16,7 +16,7 @@ const page = loadLocale(Astro.params.locale);
   localePath={page.localePath}
   htmlLang={page.htmlLang}
   ogLocale={page.ogLocale}
-  title={page.dict.privacy.title}
+  title={page.dict.privacy.seoTitle ?? page.dict.privacy.title}
   description={page.dict.privacy.seoDescription}
   crumbs={[{ name: page.dict.privacy.title, path: 'privacy' }]}
 >
