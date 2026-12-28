@@ -2,7 +2,7 @@
 import PhotoHero from '../PhotoHero.astro';
 import ServiceCard from '../ServiceCard.astro';
 import { landingSlugs, serviceGroups } from '../../data/catalog';
-import { images } from '../../data/images';
+import { localeKey } from '../../data/images';
 import type { Dict } from '../../content/types';
 import { hrefFor } from '../../i18n/href';
 
@@ -12,12 +12,18 @@ interface Props {
 }
 
 const { dict, code } = Astro.props;
+const heroAlt = {
+  'zh-hk': '兩名技術人員在數據中心機房內，於伺服器機櫃及配電設備前查看平板電腦',
+  'zh-cn': '两名技术人员在数据中心机房内，于服务器机柜及配电设备前查看平板电脑',
+  en: 'Two technicians reviewing a tablet beside server racks and power equipment in a data centre hall',
+}[localeKey(code)];
 ---
 
 <PhotoHero
-  src={images['home-hero'].src}
-  width={images['home-hero'].width}
-  height={images['home-hero'].height}
+  src="/images/services-hero.webp"
+  width={1280}
+  height={720}
+  alt={heroAlt}
   eyebrow={dict.servicesIndex.eyebrow}
   title={dict.servicesIndex.title}
   lead={dict.servicesIndex.lead}

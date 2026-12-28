@@ -10,20 +10,21 @@ interface Props {
   eyebrow?: string;
   subtitle?: string;
   note?: string;
+  alt?: string;
 }
 
-const { src, width, height, title, lead, eyebrow, subtitle, note } = Astro.props;
+const { src, width, height, title, lead, eyebrow, subtitle, note, alt = '' } = Astro.props;
 ---
 
 <header class="proj-hero">
   <img
     src={withBase(src)}
-    alt=""
+    alt={alt}
     width={width}
     height={height}
     decoding="async"
     fetchpriority="high"
-    aria-hidden="true"
+    aria-hidden={alt ? undefined : 'true'}
   />
   <div class="proj-hero-shade" aria-hidden="true"></div>
   <div class="wrap">
