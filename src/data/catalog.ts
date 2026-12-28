@@ -3,10 +3,10 @@
 export const serviceSlugs = [
   'testing-commissioning',
   'white-space-fit-out',
-  'it-ai-deployment',
   'facilities-management',
-  'it-managed-services',
   'critical-facilities-maintenance',
+  'it-ai-deployment',
+  'it-managed-services',
   'it-hardware-maintenance',
 ] as const;
 
