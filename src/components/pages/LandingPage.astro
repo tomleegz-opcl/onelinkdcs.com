@@ -1,8 +1,8 @@
 ---
 import FaqList from '../FaqList.astro';
-import PageBanner from '../PageBanner.astro';
+import PhotoHero from '../PhotoHero.astro';
 import SlaTable from '../SlaTable.astro';
-import { landingImage } from '../../data/images';
+import { altFor, landingImage } from '../../data/images';
 import { brandIds, landingSlugs, type LandingSlug } from '../../data/catalog';
 import type { Dict } from '../../content/types';
 import { hrefFor } from '../../i18n/href';
@@ -18,17 +18,19 @@ const page = dict.landing[slug];
 const related = landingSlugs.filter((item) => item !== slug).slice(0, 4);
 const contactHref = `${hrefFor(code, 'contact')}?topic=it-hardware-maintenance`;
 const eoslHref = hrefFor(code, 'eosl-health-check');
+const hero = landingImage(slug);
 ---
 
-<PageBanner id={landingImage(slug).id} locale={code} />
-<header class="page-hero">
-  <div class="wrap narrow">
-    <p class="eyebrow">{page.eyebrow}</p>
-    <h1>{page.title}</h1>
-    <p class="lede">{page.answer}</p>
-    <p>{page.lead}</p>
-  </div>
-</header>
+<PhotoHero
+  src={hero.src}
+  width={hero.width}
+  height={hero.height}
+  alt={altFor(hero.id, code)}
+  eyebrow={page.eyebrow}
+  title={page.title}
+  lead={page.answer}
+  note={page.lead}
+/>
 <section class="section">
   <div class="wrap">
     <ul class="card-grid">

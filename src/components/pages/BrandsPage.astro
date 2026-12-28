@@ -1,6 +1,7 @@
 ---
-import PageBanner from '../PageBanner.astro';
+import PhotoHero from '../PhotoHero.astro';
 import { brandIds, facilityBrandGroups } from '../../data/catalog';
+import { altFor, images } from '../../data/images';
 import type { Dict } from '../../content/types';
 import { hrefFor } from '../../i18n/href';
 
@@ -12,17 +13,19 @@ interface Props {
 const { dict, code } = Astro.props;
 const itHref = hrefFor(code, 'services/it-hardware-maintenance');
 const facilityHref = hrefFor(code, 'services/critical-facilities-maintenance');
+const hero = images.brands;
 ---
 
-<PageBanner id="brands" locale={code} />
-<header class="page-hero">
-  <div class="wrap">
-    <p class="eyebrow">{dict.brandsPage.eyebrow}</p>
-    <h1>{dict.brandsPage.title}</h1>
-    <p class="lede">{dict.brandsPage.lead}</p>
-    <p>{dict.brandsPage.disclaimer}</p>
-  </div>
-</header>
+<PhotoHero
+  src={hero.src}
+  width={hero.width}
+  height={hero.height}
+  alt={altFor('brands', code)}
+  eyebrow={dict.brandsPage.eyebrow}
+  title={dict.brandsPage.title}
+  lead={dict.brandsPage.lead}
+  note={dict.brandsPage.disclaimer}
+/>
 <section class="section section-tight">
   <div class="wrap">
     <h2>{dict.brandsPage.itTitle}</h2>
