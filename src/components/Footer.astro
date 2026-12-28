@@ -51,11 +51,13 @@ const year = 2026;
       <h2>{dict.footer.maintenance}</h2>
       <ul>
         {
-          landingSlugs.map((slug) => (
-            <li>
-              <a href={hrefFor(code, `maintenance/${slug}`)}>{dict.landing[slug].menu}</a>
-            </li>
-          ))
+          landingSlugs
+            .filter((slug) => slug !== 'hpe-maintenance')
+            .map((slug) => (
+              <li>
+                <a href={hrefFor(code, `maintenance/${slug}`)}>{dict.landing[slug].menu}</a>
+              </li>
+            ))
         }
       </ul>
     </div>
