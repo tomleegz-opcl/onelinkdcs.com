@@ -1,7 +1,7 @@
 ---
 import FacilityIcon from '../FacilityIcon.astro';
 import FaqList from '../FaqList.astro';
-import PageBanner from '../PageBanner.astro';
+import PhotoHero from '../PhotoHero.astro';
 import ServiceCard from '../ServiceCard.astro';
 import SlaTable from '../SlaTable.astro';
 import { serviceImage } from '../../data/images';
@@ -17,21 +17,23 @@ interface Props {
 
 const { dict, code, slug } = Astro.props;
 const service = dict.services[slug];
+const hero = serviceImage(slug);
 const related = serviceSlugs.filter((item) => item !== slug).slice(0, 3);
 const contactHref = `${hrefFor(code, 'contact')}?topic=${slug}`;
 const showSla = (slaServiceSlugs as readonly string[]).includes(slug);
 ---
 
-<PageBanner id={serviceImage(slug).id} locale={code} />
-<header class="page-hero">
-  <div class="wrap narrow">
-    {slug === 'critical-facilities-maintenance' && <FacilityIcon />}
-    <p class="eyebrow">{service.eyebrow}</p>
-    <h1>{service.title}</h1>
-    {service.subtitle && <p class="subtitle">{service.subtitle}</p>}
-    <p class="lede">{service.lead}</p>
-  </div>
-</header>
+<PhotoHero
+  src={hero.src}
+  width={hero.width}
+  height={hero.height}
+  eyebrow={service.eyebrow}
+  title={service.title}
+  subtitle={service.subtitle}
+  lead={service.lead}
+>
+  {slug === 'critical-facilities-maintenance' && <FacilityIcon slot="icon" />}
+</PhotoHero>
 <section class="section">
   <div class="wrap">
     <ul class="card-grid">

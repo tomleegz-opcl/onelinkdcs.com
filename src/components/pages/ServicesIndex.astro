@@ -1,6 +1,8 @@
 ---
+import PhotoHero from '../PhotoHero.astro';
 import ServiceCard from '../ServiceCard.astro';
 import { landingSlugs, serviceGroups } from '../../data/catalog';
+import { images } from '../../data/images';
 import type { Dict } from '../../content/types';
 import { hrefFor } from '../../i18n/href';
 
@@ -12,14 +14,15 @@ interface Props {
 const { dict, code } = Astro.props;
 ---
 
-<header class="page-hero">
-  <div class="wrap">
-    <p class="eyebrow">{dict.servicesIndex.eyebrow}</p>
-    <h1>{dict.servicesIndex.title}</h1>
-    <p class="lede">{dict.servicesIndex.lead}</p>
-    <p>{dict.servicesIndex.path}</p>
-  </div>
-</header>
+<PhotoHero
+  src={images['home-hero'].src}
+  width={images['home-hero'].width}
+  height={images['home-hero'].height}
+  eyebrow={dict.servicesIndex.eyebrow}
+  title={dict.servicesIndex.title}
+  lead={dict.servicesIndex.lead}
+  note={dict.servicesIndex.path}
+/>
 {
   serviceGroups.map((group) => (
     <section class="section">
