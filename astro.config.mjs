@@ -105,7 +105,7 @@ export default defineConfig({
           const baiduVerifySrc = path.join(path.dirname(fileURLToPath(import.meta.url)), baiduVerifyName);
           await fs.copyFile(baiduVerifySrc, path.join(outDir, baiduVerifyName));
           const baiduMeta = '<meta name="baidu-site-verification" content="codeva-I8YkqPare0">';
-          const skipHtml = new Set([baiduVerifyName, 'googleb09477e61c6afbe7.html']);
+          const skipHtml = new Set([baiduVerifyName, 'googleb09477e61c6afbe7.html', 'ByteDanceVerify.html']);
           async function walkHtml(dir) {
             const entries = await fs.readdir(dir, { withFileTypes: true });
             const files = [];
