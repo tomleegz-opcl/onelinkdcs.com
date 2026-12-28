@@ -1,6 +1,7 @@
 ---
 import IntroVideo from '../IntroVideo.astro';
-import PageBanner from '../PageBanner.astro';
+import PhotoHero from '../PhotoHero.astro';
+import { altFor, images } from '../../data/images';
 import type { Dict } from '../../content/types';
 import { hrefFor } from '../../i18n/href';
 import { copyFor } from '../../i18n/positioning';
@@ -13,19 +14,23 @@ interface Props {
 
 const { dict, code, localePath } = Astro.props;
 const copy = copyFor(localePath);
+const hero = images.about;
 ---
 
+<PhotoHero
+  src={hero.src}
+  width={hero.width}
+  height={hero.height}
+  alt={altFor('about', localePath)}
+  title={dict.about.jvTitle}
+  lead={dict.about.jvBody}
+/>
 <section class="section about-intro">
-  <div class="wrap split about-split">
-    <div class="prose">
-      <h1>{dict.about.jvTitle}</h1>
-      <p>{dict.about.jvBody}</p>
-      <p>{copy.aboutMore}</p>
-      <p class="parent-site-link">
-        <a class="btn btn-ghost" href="https://www.one-link.net/" target="_blank" rel="noopener">{copy.parentSite}</a>
-      </p>
-    </div>
-    <PageBanner id="about" locale={localePath} />
+  <div class="wrap narrow prose">
+    <p>{copy.aboutMore}</p>
+    <p class="parent-site-link">
+      <a class="btn btn-ghost" href="https://www.one-link.net/" target="_blank" rel="noopener">{copy.parentSite}</a>
+    </p>
   </div>
 </section>
 <IntroVideo dict={dict} localePath={localePath} id="about-intro" />
