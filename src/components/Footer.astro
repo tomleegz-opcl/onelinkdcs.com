@@ -41,10 +41,15 @@ const year = 2026;
         {
           serviceSlugs.map((slug) => (
             <li>
-              <a href={hrefFor(code, `services/${slug}`)}>{dict.services[slug].name}</a>
+              <a href={hrefFor(code, `services/${slug}`)}>{dict.services[slug].menu}</a>
             </li>
           ))
         }
+      </ul>
+    </div>
+    <div>
+      <h2>{dict.footer.maintenance}</h2>
+      <ul>
         {
           landingSlugs.map((slug) => (
             <li>

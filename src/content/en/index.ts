@@ -44,6 +44,7 @@ const en = {
     blurb:
       'Data centre technical support, managed operations and equipment maintenance.',
     services: 'Services',
+    maintenance: 'Maintenance',
     company: 'Company',
     contact: 'Contact',
     inquiry: 'Submit an inquiry',

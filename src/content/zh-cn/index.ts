@@ -42,6 +42,7 @@ const zhCn = {
   footer: {
     blurb: '专注数据中心的技术支持、运营管理及设备维保。',
     services: '服务',
+    maintenance: '维保',
     company: '公司',
     contact: '联系',
     inquiry: '填写咨询表单',

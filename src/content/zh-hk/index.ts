@@ -42,6 +42,7 @@ const zhHk = {
   footer: {
     blurb: '專注數據中心的技術支援、營運管理及設備維保。',
     services: '服務',
+    maintenance: '維保',
     company: '公司',
     contact: '聯絡',
     inquiry: '填寫詢價表格',
