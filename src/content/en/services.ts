@@ -165,7 +165,7 @@ export const services: Dict['services'] = {
   }),
   'facilities-management': page({
     name: 'Facilities Management',
-    menu: 'Facilities Management',
+    menu: 'Data Centre Facilities Management',
     eyebrow: operations,
     title: 'Data Centre Facilities Management',
     lead: 'Managed operations and on-site cover for critical data centre facilities, using stated operating procedures, a technical team and service-level management.',

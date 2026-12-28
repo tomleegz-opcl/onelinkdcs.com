@@ -136,7 +136,7 @@ export const services: Dict['services'] = {
   }),
   'facilities-management': page({
     name: '数据中心设施运营管理',
-    menu: '设施运营管理',
+    menu: '数据中心设施运营管理',
     seoTitle: '香港数据中心设施运营管理与驻场运维 | ONE LINK',
     seoDescription: '为香港数据中心提供专业的关键设施运营管理及驻场运维服务，通过标准化运维流程、专业团队与 SLA 管理，提升机房可靠性与运营效率。',
     serviceType: 'Data centre facilities management in Hong Kong',

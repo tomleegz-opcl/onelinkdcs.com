@@ -162,7 +162,7 @@ export const services: Dict['services'] = {
   }),
   'facilities-management': page({
     name: '數據中心設施營運管理',
-    menu: '設施營運管理',
+    menu: '數據中心設施營運管理',
     eyebrow: operations,
     title: '數據中心設施營運管理',
     lead: '為數據中心提供專業的關鍵設施營運管理及駐場服務，透過標準化營運流程、專業技術團隊及服務水平管理，提升設施可靠性及營運效率。',
