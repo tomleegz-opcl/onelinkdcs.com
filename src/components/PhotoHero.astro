@@ -8,9 +8,11 @@ interface Props {
   title: string;
   lead: string;
   eyebrow?: string;
+  subtitle?: string;
+  note?: string;
 }
 
-const { src, width, height, title, lead, eyebrow } = Astro.props;
+const { src, width, height, title, lead, eyebrow, subtitle, note } = Astro.props;
 ---
 
 <header class="proj-hero">
@@ -25,9 +27,12 @@ const { src, width, height, title, lead, eyebrow } = Astro.props;
   />
   <div class="proj-hero-shade" aria-hidden="true"></div>
   <div class="wrap">
+    <slot name="icon" />
     {eyebrow && <p class="eyebrow light">{eyebrow}</p>}
     <h1>{title}</h1>
+    {subtitle && <p class="subtitle">{subtitle}</p>}
     <p class="lede light">{lead}</p>
+    {note && <p class="hero-note">{note}</p>}
   </div>
 </header>
 
@@ -54,9 +59,12 @@ const { src, width, height, title, lead, eyebrow } = Astro.props;
     background: linear-gradient(90deg, rgba(7, 12, 18, 0.88) 0%, rgba(7, 12, 18, 0.72) 42%, rgba(7, 12, 18, 0.28) 100%);
   }
   .proj-hero .wrap { position: relative; padding: 4.2rem 0 2.4rem; }
-  .proj-hero h1, .proj-hero .lede, .proj-hero .eyebrow { max-width: 38rem; }
+  .proj-hero h1, .proj-hero .lede, .proj-hero .eyebrow, .proj-hero .subtitle, .proj-hero .hero-note { max-width: 38rem; }
   .proj-hero h1, .proj-hero .lede { color: var(--white); }
   .proj-hero .lede { color: #d5e2df; }
+  .proj-hero .subtitle { color: #e0b08a; font-weight: 650; letter-spacing: 0.04em; }
+  .proj-hero .hero-note { margin: 0; color: #d5e2df; }
+  .proj-hero :global(.facility-icon) { display: block; margin-bottom: 0.55rem; color: #d5e2df; }
 
   @media (max-width: 680px) {
     .proj-hero { min-height: 0; }
