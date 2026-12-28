@@ -141,6 +141,7 @@ export interface Dict {
   footer: {
     blurb: string;
     services: string;
+    maintenance: string;
     company: string;
     contact: string;
     inquiry: string;
