@@ -101,7 +101,7 @@ p { margin: 0 0 0.9rem; }
 .utility-row, .header-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .utility-row { min-height: 2.2rem; }
 .utility p { margin: 0; }
-.header-row { min-height: 4.4rem; }
+.header-row { min-height: 4.4rem; position: relative; }
 
 .logo { display: inline-flex; align-items: center; text-decoration: none; }
 .logo img { height: 44px; width: auto; display: block; }
@@ -333,14 +333,30 @@ th { font-weight: 680; }
   .nav-desktop { display: none; }
   .nav-drawer { display: block; }
   .nav-drawer summary { cursor: pointer; font-weight: 680; min-height: 2.75rem; display: flex; align-items: center; }
-  .nav-drawer nav { display: grid; gap: 0.35rem; padding-bottom: 0.8rem; max-width: 100%; }
+  .nav-drawer nav {
+    display: none;
+    gap: 0.35rem;
+    padding: 0.4rem 0 0.8rem;
+    max-width: 100%;
+  }
+  .nav-drawer[open] nav {
+    display: grid;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    width: 100%;
+    background: var(--paper-2);
+    border-bottom: 1px solid var(--line);
+    z-index: 11;
+  }
   .nav-drawer a { color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
   .nav-drawer a.sub { padding-left: 0.8rem; color: var(--muted); }
 }
 
 @media (max-width: 680px) {
   .split, .steps, .card-grid, .card-grid.four, .card-grid.three, .brand-grid, .form-grid { grid-template-columns: 1fr; }
-  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
   .span-2 { grid-column: auto; }
   .hero { min-height: 0; }
   .hero-bg { object-position: 72% center; }
