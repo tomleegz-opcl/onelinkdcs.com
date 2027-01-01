@@ -27,6 +27,7 @@ const zhHk = {
     brands: '品牌',
     locations: '地區',
     eosl: 'EOSL 檢查',
+    faq: '常見問題',
     maintenance: '第三方維保',
     about: '關於我們',
     contact: '聯絡我們',
@@ -300,6 +301,18 @@ const zhHk = {
       { q: '哪些設備可以檢查？', a: '我們維保的品牌旗下的伺服器、儲存、網絡及相關硬件。若平台不在清單內，我們會說明。' },
     ],
   },
+  faqPage: {
+    seoTitle: '常見問題｜香港數據中心服務及第三方維保 | ONE LINK',
+    seoDescription:
+      '香港數據中心測試驗收、機房建置、設施營運、關鍵機電及 IT 設備第三方維保（TPM），以及 EOSL 過保安排的常見問題。',
+    eyebrow: '數據中心服務 · 香港與亞洲',
+    title: '常見問題',
+    lead: '匯總專業服務、原廠過保維保及免費 EOSL 健康檢查頁面的常見問題。',
+    jump: '按服務查看',
+    viewDetails: '查看服務詳情',
+    ctaTitle: '告訴我們場地、設備與時鐘。',
+    ctaBody: '可透過聯絡表格查詢，或致電辦公室。我們力求一個工作天內回覆。',
+  },
   about: {
     seoTitle: '關於 ONE LINK｜香港數據中心服務及第三方維保',
     seoDescription: 'ONE LINK Data Centre Service 是香港數據中心服務品牌，提供營運、機電維保及 IT 設備第三方維保。',
@@ -484,6 +497,7 @@ const zhHk = {
     services: '服務',
     locations: '地區',
     brands: '品牌',
+    faq: '常見問題',
     maintenance: '第三方維保',
   },
 } satisfies Dict;

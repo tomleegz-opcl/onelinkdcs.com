@@ -126,6 +126,7 @@ export interface Dict {
     brands: string;
     locations: string;
     eosl: string;
+    faq: string;
     maintenance: string;
     about: string;
     contact: string;
@@ -259,6 +260,17 @@ export interface Dict {
     formLead: string;
     faqs: Faq[];
   };
+  faqPage: {
+    seoTitle: string;
+    seoDescription: string;
+    eyebrow: string;
+    title: string;
+    lead: string;
+    jump: string;
+    viewDetails: string;
+    ctaTitle: string;
+    ctaBody: string;
+  };
   about: {
     seoTitle: string;
     seoDescription: string;
@@ -312,6 +324,7 @@ export interface Dict {
     services: string;
     locations: string;
     brands: string;
+    faq: string;
     maintenance: string;
   };
 }

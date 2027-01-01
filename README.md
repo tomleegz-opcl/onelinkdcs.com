@@ -29,6 +29,7 @@ For a watch server while editing: `npm run dev`.
 - Supported brands (one section per brand)
 - Locations, and Hong Kong
 - Free EOSL health check (booking form)
+- FAQ hub
 - About
 - Contact (inquiry form)
 

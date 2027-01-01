@@ -1,0 +1,80 @@
+---
+import PhotoHero from '../PhotoHero.astro';
+import { faqHubGroups } from '../../data/faq-hub';
+import { officePhone } from '../../config';
+import type { Dict } from '../../content/types';
+import { hrefFor } from '../../i18n/href';
+import { localeKey } from '../../data/images';
+
+interface Props {
+  dict: Dict;
+  code: string;
+}
+
+const { dict, code } = Astro.props;
+const groups = faqHubGroups(dict);
+const heroAlt = {
+  'zh-hk': '兩名技術人員在數據中心機房內，於伺服器機櫃及配電設備前查看平板電腦',
+  'zh-cn': '两名技术人员在数据中心机房内，于服务器机柜及配电设备前查看平板电脑',
+  en: 'Two technicians reviewing a tablet beside server racks and power equipment in a data centre hall',
+}[localeKey(code)];
+---
+
+<PhotoHero
+  src="/images/services-hero.webp"
+  width={1280}
+  height={720}
+  alt={heroAlt}
+  eyebrow={dict.faqPage.eyebrow}
+  title={dict.faqPage.title}
+  lead={dict.faqPage.lead}
+/>
+<section class="section section-tight">
+  <div class="wrap">
+    <p class="jump-label" id="faq-jump">{dict.faqPage.jump}</p>
+    <ul class="jump" aria-labelledby="faq-jump">
+      {
+        groups.map((group) => (
+          <li>
+            <a href={`#${group.id}`}>{group.title}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+{
+  groups.map((group) => (
+    <section class="section faq-hub-group" id={group.id} aria-labelledby={`${group.id}-heading`}>
+      <div class="wrap">
+        <h2 id={`${group.id}-heading`}>{group.title}</h2>
+        <p>
+          <a href={hrefFor(code, group.path)}>{dict.faqPage.viewDetails}</a>
+        </p>
+        <div class="faqs">
+          {group.faqs.map((faq, index) => (
+            <details open={index === 0}>
+              <summary>{faq.q}</summary>
+              <p>{faq.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))
+}
+<section class="cta">
+  <div class="wrap">
+    <h2>{dict.faqPage.ctaTitle}</h2>
+    <p>{dict.faqPage.ctaBody}</p>
+    <p>
+      {dict.contact.phoneLabel}
+      {' '}
+      <a href={`tel:${officePhone.tel}`}>{officePhone.display}</a>
+    </p>
+    <p class="btn-row">
+      <a class="btn btn-primary" href={hrefFor(code, 'contact')}>{dict.actions.contact}</a>
+      <a class="btn btn-ghost" href={hrefFor(code, 'eosl-health-check')}>{dict.actions.eosl}</a>
+    </p>
+  </div>
+</section>

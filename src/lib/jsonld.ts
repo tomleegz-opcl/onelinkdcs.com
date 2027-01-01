@@ -73,9 +73,19 @@ export function breadcrumbNode(items: { name: string; url: string }[]) {
   };
 }
 
-export function faqNode(faqs: Faq[]) {
+export function faqNode(
+  faqs: Faq[],
+  page?: { url: string; inLanguage: string; name: string },
+) {
   return {
     '@type': 'FAQPage',
+    ...(page
+      ? {
+          url: page.url,
+          inLanguage: page.inLanguage,
+          name: page.name,
+        }
+      : {}),
     mainEntity: faqs.map((faq) => ({
       '@type': 'Question',
       name: faq.q,

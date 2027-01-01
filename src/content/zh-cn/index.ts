@@ -27,6 +27,7 @@ const zhCn = {
     brands: '品牌',
     locations: '地区',
     eosl: 'EOSL 过保体检',
+    faq: '常见问题',
     maintenance: '第三方维保',
     about: '关于我们',
     contact: '联系我们',
@@ -300,6 +301,18 @@ const zhCn = {
       { q: '哪些设备可以检查？', a: '我们维保的品牌旗下的服务器、存储、网络及相关硬件。若平台不在清单内，我们会说明。' },
     ],
   },
+  faqPage: {
+    seoTitle: '常见问题｜香港数据中心运维与第三方IT维保 | ONE LINK',
+    seoDescription:
+      '香港数据中心测试验收、机房建设、设施运营、关键机电及 IT 设备第三方维保（TPM），以及 EOSL 过保安排的常见问题。',
+    eyebrow: '数据中心服务 · 香港与亚洲',
+    title: '常见问题',
+    lead: '汇总专业服务、原厂过保维保及免费 EOSL 过保体检页面的常见问题。',
+    jump: '按服务查看',
+    viewDetails: '查看服务详情',
+    ctaTitle: '告诉我们场地、设备与时钟。',
+    ctaBody: '可通过联系表单咨询，或拨打办公室电话。我们力求一个工作日内回复。',
+  },
   about: {
     seoTitle: '关于 ONE LINK Data Centre Service',
     seoDescription: 'ONE LINK Data Centre Service 是 ONE LINK (HK) TECHNOLOGY CO., LIMITED 旗下的数据中心服务品牌，依托在中国内地多年的基础设施以及 IT 设备维保经验，为香港及亚洲客户提供服务。',
@@ -484,6 +497,7 @@ const zhCn = {
     services: '服务',
     locations: '地区',
     brands: '品牌',
+    faq: '常见问题',
     maintenance: '第三方维保',
   },
 } satisfies Dict;

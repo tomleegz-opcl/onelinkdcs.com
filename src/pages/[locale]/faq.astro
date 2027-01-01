@@ -1,0 +1,30 @@
+---
+import FaqHubPage from '../../components/pages/FaqHubPage.astro';
+import Base from '../../layouts/Base.astro';
+import { faqHubFaqs } from '../../data/faq-hub';
+import { loadLocale, localePaths } from '../../i18n/load';
+
+export function getStaticPaths() {
+  return localePaths();
+}
+
+const page = loadLocale(Astro.params.locale);
+const faqs = faqHubFaqs(page.dict);
+---
+
+<Base
+  dict={page.dict}
+  code={page.code}
+  localePath={page.localePath}
+  htmlLang={page.htmlLang}
+  ogLocale={page.ogLocale}
+  title={page.dict.faqPage.seoTitle}
+  description={page.dict.faqPage.seoDescription}
+  crumbs={[{ name: page.dict.crumbs.faq, path: 'faq' }]}
+  faqs={faqs}
+  faqSchemaName={page.dict.faqPage.title}
+  ogImageAlt={page.dict.faqPage.seoTitle}
+  lcpImage="/images/services-hero.webp"
+>
+  <FaqHubPage dict={page.dict} code={page.code} />
+</Base>
