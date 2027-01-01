@@ -24,6 +24,8 @@ interface Props {
   keywords?: string;
   crumbs?: Crumb[];
   faqs?: Faq[];
+  /** When set, FAQPage JSON-LD includes url, inLanguage and name. */
+  faqSchemaName?: string;
   service?: { name: string; description: string; serviceType: string };
   ogImageAlt?: string;
   lcpImage?: string;
@@ -42,6 +44,7 @@ const {
   keywords,
   crumbs = [],
   faqs = [],
+  faqSchemaName,
   service,
   ogImageAlt,
   lcpImage,
@@ -87,7 +90,14 @@ const nodes: object[] = [
   },
   breadcrumbNode(crumbItems),
 ];
-if (faqs.length) nodes.push(faqNode(faqs));
+if (faqs.length) {
+  nodes.push(
+    faqNode(
+      faqs,
+      faqSchemaName ? { url: canonical, inLanguage: htmlLang, name: faqSchemaName } : undefined,
+    ),
+  );
+}
 if (service) nodes.push(serviceNode({ ...service, url: canonical }));
 const otherOg = localeDefs.filter((locale) => locale.ogLocale !== ogLocale);
 const tawkWidgets: Record<string, string> = {

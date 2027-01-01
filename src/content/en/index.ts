@@ -28,6 +28,7 @@ const en = {
     brands: 'Brands',
     locations: 'Locations',
     eosl: 'EOSL check',
+    faq: 'FAQ',
     maintenance: 'Third-party maintenance',
     about: 'About Us',
     contact: 'Contact Us',
@@ -338,6 +339,18 @@ const en = {
       },
     ],
   },
+  faqPage: {
+    seoTitle: 'FAQ | Hong Kong Data Centre Services & Third-Party Maintenance | ONE LINK',
+    seoDescription:
+      'Answers on Hong Kong data centre testing, fit-out, facilities operations, critical plant and IT hardware third-party maintenance (TPM), and EOSL cover.',
+    eyebrow: 'Data centre services · Hong Kong and Asia',
+    title: 'Frequently Asked Questions',
+    lead: 'Questions from the service pages, EOSL maintenance and the free EOSL health check.',
+    jump: 'Jump to a topic',
+    viewDetails: 'View details',
+    ctaTitle: 'Tell us the site, the estate and the clock.',
+    ctaBody: 'Use the contact form or call the office. We aim to reply within one business day.',
+  },
   about: {
     seoTitle: 'About ONE LINK | Hong Kong Data Centre Services and TPM',
     seoDescription:
@@ -537,6 +550,7 @@ const en = {
     services: 'Services',
     locations: 'Locations',
     brands: 'Brands',
+    faq: 'FAQ',
     maintenance: 'Maintenance',
   },
 } satisfies Dict;
