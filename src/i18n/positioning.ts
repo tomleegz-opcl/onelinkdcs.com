@@ -109,8 +109,8 @@ const hk: Positioning = {
     { title: '服務延伸', text: '關鍵機電維保、IT 設備維保、備件及設備更新。' },
   ],
   projectsTitle: '項目案例',
-  projectsSeoTitle: '香港數據中心項目案例｜交付、營運及設備維保 | ONE LINK',
-  projectsSeoDescription: 'ONE LINK 數據中心項目案例：節點維保、機房營運、綜合佈線及設備部署。客戶名稱保密。',
+  projectsSeoTitle: '香港數據中心項目案例｜機房營運、機電及 IT 設備維保 | ONE LINK',
+  projectsSeoDescription: 'ONE LINK Data Centre Service 香港數據中心項目案例：涵蓋節點維保、機房營運、綜合佈線及設備部署（客戶名稱保密）。',
   servicesPath: '項目切入 → 建立客戶關係 → 長期營運及維保合約',
 };
 
@@ -160,7 +160,7 @@ const cn: Positioning = {
   philosophy: '专业技术 · 可靠运营 · 灵活服务 · 长期合作',
   industriesTitle: '行业方案',
   industriesLead: '按客户所属行业，对应可以讨论的服务。',
-  industriesSeoTitle: '行业解决方案（金融、运营商、数据中心） | ONE LINK',
+  industriesSeoTitle: '香港数据中心行业解决方案｜金融、运营商与企业机房 | ONE LINK',
   industriesSeoDescription:
     '面向香港金融机构、电信运营商、数据中心运营商及企业客户，提供数据中心机电运维、过保服务器第三方维保及现场技术支持方案。',
   industries: [
@@ -237,7 +237,7 @@ const en: Positioning = {
   philosophy: 'Professional engineering · Reliable operations · Flexible service · A long-term relationship',
   industriesTitle: 'Industry solutions',
   industriesLead: 'Services that can be discussed for each kind of customer.',
-  industriesSeoTitle: 'Hong Kong Data Centre Industry Solutions | ONE LINK',
+  industriesSeoTitle: 'Hong Kong Data Centre Industry Solutions | Finance, Telecom & Enterprise | ONE LINK',
   industriesSeoDescription:
     'Industry solutions in Hong Kong for operators, carriers, banks and enterprises, including facilities work and third-party IT maintenance.',
   industries: [
@@ -251,7 +251,7 @@ const en: Positioning = {
   ],
   capabilitiesTitle: 'Our capabilities',
   capabilitiesLead: 'A project is one way to learn a customer’s facility. A data centre that is already operating can also start with facilities management, critical plant maintenance or IT equipment maintenance.',
-  capabilitiesSeoTitle: 'Hong Kong Data Centre Capabilities | Operations and TPM | ONE LINK',
+  capabilitiesSeoTitle: 'Hong Kong Data Centre Capabilities | Operations & Third-Party Maintenance | ONE LINK',
   capabilitiesSeoDescription:
     'Hong Kong data centre capabilities: commissioning, fit-out, operations, and third-party IT maintenance after OEM support ends.',
   flowTitle: 'How the work can continue',
@@ -262,9 +262,9 @@ const en: Positioning = {
     { title: 'Further services', text: 'Critical plant maintenance, IT equipment maintenance, spare parts and equipment refresh.' },
   ],
   projectsTitle: 'Project references',
-  projectsSeoTitle: 'Hong Kong Data Centre Project References | ONE LINK',
+  projectsSeoTitle: 'Hong Kong Data Centre Project References | Operations & Maintenance | ONE LINK',
   projectsSeoDescription:
-    'ONE LINK data centre project references covering node maintenance, hall operations, cabling and deployment. Customer names stay confidential.',
+    'ONE LINK Hong Kong data centre project references covering node maintenance, hall operations, structured cabling and IT deployment. Customer names stay confidential.',
   servicesPath: 'Project entry → A working relationship → A long-term operations and maintenance contract',
 };
 

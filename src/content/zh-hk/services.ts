@@ -166,8 +166,8 @@ export const services: Dict['services'] = {
     eyebrow: operations,
     title: '數據中心設施營運管理',
     lead: '為數據中心提供專業的關鍵設施營運管理及駐場服務，透過標準化營運流程、專業技術團隊及服務水平管理，提升設施可靠性及營運效率。',
-    seoTitle: '香港數據中心設施營運管理｜駐場及 FM | ONE LINK',
-    seoDescription: '香港數據中心設施營運管理：駐場服務、巡檢監控、事故處理及服務水平管理。',
+    seoTitle: '香港數據中心設施營運管理（FM）｜駐場運維及日常巡檢 | ONE LINK',
+    seoDescription: '香港數據中心設施營運管理（FM）：駐場工程團隊、機房日常巡檢監控、事故處理及按合約約定的 SLA 服務水平管理。',
     serviceType: 'Data centre facilities management in Hong Kong',
     scope: [
       '營運籌備及服務接管',
@@ -251,8 +251,8 @@ export const services: Dict['services'] = {
     eyebrow: assets,
     title: '關鍵機電設施維保',
     lead: '為數據中心關鍵機電設施提供定期保養、故障維修及零部件更換服務，整合原廠及專業維保資源，確保設備維持良好運作狀態。',
-    seoTitle: '香港關鍵機電設施維保｜供電、製冷、消防、給排水 | ONE LINK',
-    seoDescription: '香港數據中心關鍵機電維保：供配電、UPS、發電機、製冷、消防及給排水的保養與維修。',
+    seoTitle: '香港數據中心關鍵機電維保｜UPS 供電、精密空調、消防及給排水 | ONE LINK',
+    seoDescription: '香港企業級數據中心關鍵機電維保：UPS、供配電、發電機、精密空調製冷、機房消防及漏水監測的定期保養、故障維修與備件更換。',
     serviceType: 'Critical data centre facilities maintenance in Hong Kong',
     scope: [
       '高低壓供配電系統',
@@ -305,8 +305,8 @@ export const services: Dict['services'] = {
     eyebrow: assets,
     title: 'IT 設備維保及備件管理',
     lead: '為多品牌 IT 設備提供第三方維保、備件供應及設備生命週期管理服務，協助客戶延長設備使用年期及優化 IT 營運成本。',
-    seoTitle: '伺服器・儲存・網絡設備第三方維保 香港｜備件及上門換件 | ONE LINK',
-    seoDescription: '香港 IT 設備第三方維保：伺服器、儲存、網絡過保後繼續維保，本地備件及上門換件。',
+    seoTitle: '香港第三方 IT 設備維保及備件｜過保 EOSL 伺服器・儲存・網絡 | ONE LINK',
+    seoDescription: '香港 IT 設備第三方維保（TPM）：原廠過保及 EOSL 伺服器、儲存、交換機、防火牆與 GPU 設備維保，本地備件及上門換件。',
     serviceType: 'Third-party IT hardware maintenance and spare parts in Hong Kong',
     scope: [
       '第三方設備維保',

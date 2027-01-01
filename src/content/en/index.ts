@@ -165,9 +165,9 @@ const en = {
     ctaBody: 'An infrastructure list, an IT estate, or a cluster. We reply within one business day.',
   },
   servicesIndex: {
-    seoTitle: 'Hong Kong Data Centre Services | Operations and TPM | ONE LINK',
+    seoTitle: 'Hong Kong Data Centre Services | Operations & Third-Party Maintenance | ONE LINK',
     seoDescription:
-      'Hong Kong data centre services: commissioning, fit-out, operations, plant maintenance and third-party IT hardware maintenance.',
+      'Hong Kong data centre services by ONE LINK: commissioning, fit-out, facilities operations, critical plant maintenance and EOSL third-party IT maintenance (TPM).',
     eyebrow: 'Our services',
     title: 'Our services',
     lead: 'Start with a project, then stay for operations and maintenance.',

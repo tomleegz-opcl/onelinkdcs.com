@@ -38,8 +38,8 @@ export const services: Dict['services'] = {
   'testing-commissioning': page({
     name: '测试及验收',
     menu: '测试及验收',
-    seoTitle: '数据中心测试及验收（T&C） | ONE LINK',
-    seoDescription: '为新建、扩容及升级中的数据中心提供设备测试、系统验收及运营准备支持，确保基础设施符合项目要求，并顺利移交运营团队。',
+    seoTitle: '香港数据中心测试及验收（T&C） | ONE LINK',
+    seoDescription: '为香港新建、扩容及升级中的数据中心提供设备测试、系统验收及运营准备支持，协助基础设施顺利移交运营团队。',
     serviceType: 'Data centre testing and commissioning in Hong Kong',
     eyebrow: technical,
     title: '测试及验收',
@@ -71,8 +71,8 @@ export const services: Dict['services'] = {
   'white-space-fit-out': page({
     name: '机房建设及综合布线',
     menu: '机房建设及综合布线',
-    seoTitle: '数据中心机房建设及综合布线 | ONE LINK',
-    seoDescription: '为数据中心运营商及企业客户提供机房内部基础设施建设、设备安装及综合布线服务，配合客户的机房交付及扩容需求。',
+    seoTitle: '香港数据中心机房建设及综合布线（White Space Fit-out） | ONE LINK',
+    seoDescription: '为香港数据中心运营商及企业客户提供机柜、冷热通道、配电及光纤铜缆综合布线服务，配合机房交付与扩容。',
     serviceType: 'Data centre white-space fit-out and structured cabling in Hong Kong',
     eyebrow: technical,
     title: '机房建设及综合布线',
@@ -104,8 +104,8 @@ export const services: Dict['services'] = {
   'it-ai-deployment': page({
     name: 'IT 及 AI 基础设施部署',
     menu: 'IT 及 AI 基础设施部署',
-    seoTitle: '香港 IT 及 AI 基础设施部署 | ONE LINK',
-    seoDescription: '为传统数据中心及 AI 算力平台提供 IT 设备安装、系统部署、网络连接及测试交付服务，协助客户加快基础设施投入运营。',
+    seoTitle: '香港 IT 及 AI 基础设施部署｜GPU 服务器安装与交付 | ONE LINK',
+    seoDescription: '为香港数据中心及 AI 算力平台提供服务器、存储、网络及 GPU 服务器安装、连接与测试交付服务。',
     serviceType: 'IT and AI infrastructure deployment in Hong Kong',
     eyebrow: technical,
     title: 'IT 及 AI 基础设施部署',
@@ -170,7 +170,7 @@ export const services: Dict['services'] = {
   'it-managed-services': page({
     name: 'IT 运维及现场技术支持',
     menu: 'IT 运维及现场支持',
-    seoTitle: '香港数据中心 IT 运维及现场技术支持 | ONE LINK',
+    seoTitle: '香港数据中心 IT 运维及现场技术支持（Remote Hands） | ONE LINK',
     seoDescription: '为香港数据中心运营商、电信运营商及企业客户提供专业 IT 运维、驻场技术人员及按需现场技术支持（Remote Hands）服务。',
     serviceType: 'IT managed services and onsite technical support in Hong Kong',
     eyebrow: operations,
@@ -241,8 +241,8 @@ export const services: Dict['services'] = {
   'it-hardware-maintenance': page({
     name: 'IT 设备维保及备件管理',
     menu: 'IT 设备维保及备件',
-    seoTitle: '香港第三方IT维保：过保服务器、存储与网络设备维保 | ONE LINK',
-    seoDescription: '面向香港及亚洲企业提供多品牌服务器、存储、交换机、防火墙及 GPU 设备第三方维保与备件供应，帮助过保/EOSL 设备延长使用寿命并优化运维成本。',
+    seoTitle: '香港第三方 IT 维保（TPM）｜过保/EOSL 服务器・存储・网络及备件 | ONE LINK',
+    seoDescription: '面向香港及亚洲企业提供多品牌过保/EOSL 服务器、存储、交换机、防火墙及 GPU 设备第三方维保、本地备件与上门换件服务。',
     serviceType: 'Third-party IT hardware maintenance and spare parts in Hong Kong',
     eyebrow: assets,
     title: 'IT 设备维保及备件管理',
