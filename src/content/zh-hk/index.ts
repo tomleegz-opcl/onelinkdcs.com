@@ -145,8 +145,8 @@ const zhHk = {
     ctaBody: '一份基礎設施清單、一份 IT 設備清單，或一個叢集。我們力求一個工作天內回覆。',
   },
   servicesIndex: {
-    seoTitle: '香港數據中心專業服務｜營運、維保及第三方維保 | ONE LINK',
-    seoDescription: '香港數據中心服務：測試驗收、機房建置、營運管理、機電維保，以及 IT 設備第三方維保。',
+    seoTitle: '香港數據中心專業服務｜機電維保、營運及 IT 第三方維保 | ONE LINK',
+    seoDescription: 'ONE LINK Data Centre Service 提供香港數據中心測試驗收、機房建置、設施營運、關鍵機電維保及過保 IT 設備第三方維保（TPM）。',
     eyebrow: '專業服務',
     title: '專業服務',
     lead: '由項目交付進入，再到長期營運及維保。',

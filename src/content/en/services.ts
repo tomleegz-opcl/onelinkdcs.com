@@ -169,9 +169,9 @@ export const services: Dict['services'] = {
     eyebrow: operations,
     title: 'Data Centre Facilities Management',
     lead: 'Managed operations and on-site cover for critical data centre facilities, using stated operating procedures, a technical team and service-level management.',
-    seoTitle: 'Hong Kong Data Centre Facilities Management | ONE LINK',
+    seoTitle: 'Hong Kong Data Centre Facilities Management (FM) & Resident Ops | ONE LINK',
     seoDescription:
-      'Facilities management in Hong Kong: resident cover, inspections, incident handling and service-level management for data centre plant.',
+      'Data centre facilities management in Hong Kong: resident operations, routine plant inspections, incident handling and SLA management.',
     serviceType: 'Data centre facilities management in Hong Kong',
     scope: [
       'Operational mobilisation and service takeover',
@@ -256,9 +256,9 @@ export const services: Dict['services'] = {
     eyebrow: assets,
     title: 'Critical Facilities Maintenance',
     lead: 'Planned maintenance, fault repair and parts replacement for critical data centre mechanical and electrical plant, drawing on OEM and specialist maintenance resources.',
-    seoTitle: 'Hong Kong Critical Facilities Maintenance | Power, Cooling | ONE LINK',
+    seoTitle: 'Hong Kong Critical Facilities Maintenance | UPS, Cooling & Fire Systems | ONE LINK',
     seoDescription:
-      'Critical facilities maintenance in Hong Kong for power, UPS, generators, cooling, fire protection and water systems.',
+      'Critical facilities maintenance in Hong Kong data centres: preventive maintenance, fault repair and spares for UPS, power, generators, CRAC cooling, fire and water systems.',
     serviceType: 'Critical data centre facilities maintenance in Hong Kong',
     scope: [
       'High and low voltage power distribution',
@@ -309,9 +309,9 @@ export const services: Dict['services'] = {
     eyebrow: assets,
     title: 'IT Hardware Maintenance & Spare Parts',
     lead: 'Third-party maintenance, spare parts and lifecycle support for multi-vendor IT equipment, so customers can keep equipment in service and manage IT operating cost.',
-    seoTitle: 'Hong Kong IT Hardware Third-Party Maintenance & Spare Parts | ONE LINK',
+    seoTitle: 'Hong Kong IT Third-Party Maintenance (TPM) | EOSL Servers, Storage & Network | ONE LINK',
     seoDescription:
-      'Third-party maintenance in Hong Kong for servers, storage and networks after OEM support ends, with local spares and onsite parts replacement.',
+      'Third-party maintenance (TPM) in Hong Kong for post-warranty & EOSL servers, storage, switches, firewalls and GPU equipment, with local spares and onsite replacement.',
     serviceType: 'Third-party IT hardware maintenance and spare parts in Hong Kong',
     scope: [
       'Third-party maintenance',

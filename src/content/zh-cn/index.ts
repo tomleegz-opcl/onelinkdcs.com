@@ -145,8 +145,8 @@ const zhCn = {
     ctaBody: '一份基础设施清单、一份 IT 设备清单，或一个集群。我们力求一个工作日内回复。',
   },
   servicesIndex: {
-    seoTitle: '香港数据中心运维与IT维保服务 | ONE LINK',
-    seoDescription: '测试及验收、机房建设、IT 设备部署、设施运营管理、IT 运维，以及关键机电与 IT 设备维保。',
+    seoTitle: '香港数据中心运维与 IT 第三方维保服务 | ONE LINK',
+    seoDescription: '香港数据中心全周期服务：测试验收、机房建设、IT 部署、设施运营管理、关键机电维保及过保 IT 设备第三方维保（TPM）。',
     eyebrow: '专业服务',
     title: '专业服务',
     lead: '由项目交付进入，再到长期运营及维保。',
